@@ -1,0 +1,214 @@
+# Connecting your stores
+
+Questkeep finds the games of these stores by itself:
+
+| Store | Windows | Linux | Installed games | Owned games (not installed) | Playtime imported |
+|---|:-:|:-:|---|---|:-:|
+| [Steam](#steam) | ✔ | ✔ | Automatic | Sign in, or a Steam Web API key | ✔ |
+| [Epic Games](#epic-games) | ✔ | ✔ (Heroic, Legendary) | Automatic | Sign in (Linux: also from Heroic) | ✔ (signed in) |
+| [GOG](#gog) | ✔ | ✔ (Heroic) | Automatic | Sign in (Linux: also from Heroic) | ✔ (GOG Galaxy, Windows) |
+| [Xbox / Microsoft Store](#xbox--microsoft-store) | ✔ | | Automatic | Sign in | ✔ (signed in) |
+| [Ubisoft Connect](#ubisoft-connect) | ✔ | | Automatic | Option (from Ubisoft Connect's list) | |
+| [EA app](#ea-app) | ✔ | | Automatic | Sign in | |
+| [Battle.net](#battlenet) | ✔ | | Automatic | Sign in | |
+| [Amazon Games](#amazon-games) | ✔ | ✔ (Heroic) | Automatic | Sign in (Linux: from Heroic) | |
+| [Prism Launcher](#prism-launcher-minecraft) (Minecraft) | ✔ | ✔ | Every instance | — | ✔ |
+| [Lutris](#lutris) | | ✔ | Automatic | Lutris' service libraries | ✔ |
+| [Heroic (sideloaded)](#heroic-sideloaded) | | ✔ | Games added by hand in Heroic | — | |
+
+Games from anywhere else can be [added by hand](Managing-Games#adding-a-game-by-hand), and
+[plugins](Using-Plugins) can add more stores.
+
+## How it works
+
+- **Installed games** are read from the stores' own files on your PC. No sign-in, no internet
+  needed. A store whose app is not on your PC shows "Not installed on this PC".
+- **Owned games** that aren't installed need access to your account: you **sign in** in a
+  window that shows the store's own login page, or (Steam) enter a key. They appear in your
+  library with an **Install** button instead of Play.
+- **Install and uninstall** are always handed to the store's app, which asks you to confirm.
+  Questkeep never downloads or deletes games itself. After an install started from Questkeep, it
+  notices when the game is ready.
+- **Syncing** reads every store again: new games are added, changed ones updated. A game that is
+  no longer installed is marked as not installed; Questkeep **never deletes** games from your
+  library by itself, so your playtime, favorites and categories are safe.
+
+## Settings → Stores and accounts
+
+![Stores and accounts](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/settings-stores.png)
+
+Each store has a row with:
+
+- its status: "Signed in as …", "Not signed in", "Imports the games installed on this PC",
+  "Not installed on this PC", "API key", …
+- **Sign in** / **Sign out**,
+- **Sync {store}** to sync just this store,
+- **Show settings**: the store's options, if it has any,
+- a handle to **reorder** the stores (drag, or Alt+Up/Down). Every list of stores in Questkeep
+  follows this order, and for games in several stores it is the order in which copies are
+  preferred.
+
+### Signing in
+
+**Sign in** opens a window with the store's own login page. Sign in as usual (including two-factor
+authentication); the window closes by itself and Questkeep imports your library ("Signed in to
+{store}. Importing your library…").
+
+- The login window is a private browser window: it has no access to Questkeep, and nothing you
+  type there is seen by Questkeep. Questkeep only receives the sign-in code the store hands out at
+  the end.
+- Sign-in tokens are stored in your **system's credential store** (Windows Credential Manager, the
+  Linux keyring), not in Questkeep's data folder.
+- Steam, Battle.net and EA only offer a website sign-in. For these, Questkeep keeps the browser
+  session in its data folder and renews it before each sync; **Sign out** deletes it.
+- **Sign in with a code instead** (Epic, GOG, Xbox, Amazon): if the window doesn't work for you,
+  open the sign-in page in your normal browser, sign in, copy the code (or the whole address of the
+  final page) and paste it into Questkeep.
+
+If a store signs you out on its side, the sync panel shows **Accounts signed out** with a **Sign
+in…** button, and the sync button gets a yellow dot.
+
+### Syncing
+
+- Questkeep syncs when it starts and then every 15 minutes in the background (it waits while a
+  game is running). Change this in [Settings → General](Settings-Reference#general).
+- It also notices when a store installs or uninstalls a game and syncs that store.
+- To sync by hand: the **Sync** button in the title bar → **Sync all**, or a store's own button
+  there or in Settings.
+
+![The sync panel](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/sync-panel.png)
+
+After a sync, a message sums up what changed ("Sync finished: 3 added, 12 updated"). Covers and
+details are then downloaded in the background; the sync button shows what's going on.
+
+---
+
+## Steam
+
+**Windows and Linux.** Finds installed games in every Steam library folder (also the Flatpak
+Steam on Linux). Tools and runtimes (Proton, Steam Linux Runtime, Steamworks redistributables,
+SteamVR) are left out; software is marked as an app.
+
+- **Owned games:** either **Sign in** (works with private profiles too), or **Use a Steam Web
+  API key instead**: create a key at [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey),
+  enter it and optionally your SteamID64 (empty: the account last signed in to the Steam client).
+  A key only works if your profile's **game details are public**.
+- **Playtime and last played** are read from Steam itself.
+- **Categories:** your Steam collections become Questkeep categories of the same name
+  (see [Categories](Categories#categories-from-your-stores)).
+- **Game details:** description, genres, tags, features (controller support, cloud saves, …),
+  Steam review score, Metacritic score, covers and backgrounds.
+- **On the game page:** how many people are playing right now, the latest news, and your
+  achievements.
+- Games start through Steam; **Install** and **Uninstall** use Steam's own dialogs; **Show in
+  Steam** opens the game in your Steam library.
+- Launch profiles can pass extra arguments through Steam (Steam asks once to allow it).
+
+## Epic Games
+
+**Windows** (Epic Games Launcher) and **Linux** (Heroic Games Launcher or Legendary).
+
+- **Owned games and playtime:** **Sign in**. On Linux, the libraries Heroic and Lutris have
+  cached are used even without signing in.
+- **Covers, backgrounds and descriptions** come from Epic's catalog, also without signing in.
+  Epic has no genres; with an IGDB key, IGDB fills them in.
+- **Uninstall:** Epic has no way to uninstall a single game from outside, so Questkeep opens the
+  launcher's library, where you choose Uninstall. (Standalone Legendary on Linux uninstalls
+  directly.)
+- Game ids are the same on Windows and Linux.
+
+## GOG
+
+**Windows** (GOG Galaxy or offline installers) and **Linux** (Heroic).
+
+- Installed games are found with or without GOG Galaxy, including offline installers.
+- **Owned games:** **Sign in**. On Linux, Heroic's cached library works without signing in.
+- **Playtime** and **tags**: read from GOG Galaxy's local database (Windows, with Galaxy). Your
+  Galaxy tags become categories.
+- **Game details** from GOG's catalog: description, genres, tags, age ratings, developers.
+- **Option: Launch GOG games through GOG Galaxy.** Galaxy adds cloud saves, its overlay and
+  playtime tracking. Off by default: games start directly.
+- **Install** opens Galaxy's install dialog; **Uninstall** runs the game's own uninstaller.
+
+## Xbox / Microsoft Store
+
+**Windows only.** Finds installed PC Game Pass and Microsoft Store games (the Xbox app doesn't
+need to be running).
+
+- **Owned games, playtime and achievements:** **Sign in** with your Microsoft account. Questkeep
+  lists the PC games in your Xbox title history, which includes Game Pass games you've played.
+- **Covers, backgrounds and details** come from the Microsoft Store, without signing in.
+- **Option: Don't import Game Pass games from my Xbox account.** Xbox can't tell a bought game
+  from a Game Pass one, so with this on, games you bought that are also in Game Pass are left out
+  too. Installed games are always kept.
+- **Install** opens the Microsoft Store page; **Uninstall** opens Windows' "Installed apps",
+  where you pick the game.
+- Older UWP games in the protected `WindowsApps` folder can't be read and are skipped.
+
+## Ubisoft Connect
+
+**Windows only.** Finds installed games. Ubisoft has no sign-in for other apps.
+
+- **Option: Import Ubisoft Connect games that are not installed.** Uses the list Ubisoft Connect
+  keeps on your PC. It can include games you only looked at, played in a free weekend, or test
+  versions. Off by default.
+- Ubisoft provides no game details: add an IGDB key for descriptions and genres, and a SteamGridDB
+  key for better covers (Ubisoft's are small).
+- No playtime import.
+
+## EA app
+
+**Windows only.** Finds installed games.
+
+- **Owned games:** **Sign in** (EA's website sign-in; tick "Remember me").
+- EA provides no details or artwork: IGDB and SteamGridDB fill in.
+- Games start from their own executable (they may hand over to the EA app). **Install** and
+  **Uninstall** go through the EA app.
+- No playtime import.
+
+## Battle.net
+
+**Windows only.** Finds installed games.
+
+- **Owned games:** **Sign in** (Battle.net's website sign-in). Classic games with CD keys are left
+  out.
+- Box art comes from Battle.net; details from IGDB if you have a key.
+- **Install** opens the game in Battle.net; **Uninstall** runs Blizzard's uninstaller.
+- No playtime import.
+
+## Amazon Games
+
+**Windows** (Amazon Games app) and **Linux** (Heroic).
+
+- **Owned games:** on Windows **Sign in** (this registers your PC as an Amazon Games device);
+  on Linux Heroic's library is used. Prime Gaming in-game loot is left out.
+- No game details from Amazon: IGDB and SteamGridDB fill in.
+- **Uninstall** opens the Amazon Games app.
+
+## Prism Launcher (Minecraft)
+
+**Windows and Linux** (also Flatpak and portable Prism). Every Prism instance is a game in
+Questkeep, with its icon, playtime and last played date.
+
+- **+ → New Minecraft instance** opens Prism's "new instance" dialog; the new instance appears in
+  Questkeep once you've created it.
+- Instances start through Prism; playtime is tracked through Minecraft's Java process.
+
+## Lutris
+
+**Linux only.** Finds the games installed in Lutris, with playtime, last played, categories and
+local covers. Games using Lutris' Steam runner are left to the Steam store. Games from Lutris'
+service libraries (other than Steam, Epic, GOG and Amazon, which go to their own stores) are
+added as owned games.
+
+## Heroic (sideloaded)
+
+**Linux only.** Games you added to Heroic by hand ("Add a game"). Epic, GOG and Amazon games in
+Heroic appear under their own stores.
+
+---
+
+## Store websites and price comparison
+
+The **+** menu lists **Buy from {store}** for stores with a shop, and **Compare on {site}** for
+price comparison sites you add in [Settings → Price comparison](Settings-Reference#price-comparison).

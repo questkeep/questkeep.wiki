@@ -1,0 +1,92 @@
+# Keyboard shortcuts
+
+Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout, read Ctrl as Cmd.
+
+## Anywhere
+
+| Keys | Action |
+|---|---|
+| **Ctrl+K** | Find a game (search the whole library) |
+| **Alt+Left** / **Alt+Right** | Back / Forward (also the mouse's back and forward buttons) |
+| **Esc** | Close the open menu, popup or dialog |
+| **Tab** / **Shift+Tab** | Move between controls |
+| **Menu key** or **Shift+F10** | Open the context menu of the focused item |
+
+## Find a game
+
+| Keys | Action |
+|---|---|
+| **Up** / **Down** | Choose a result |
+| **Enter** | Open the game's page |
+| **Ctrl+Enter** | Play (or install) |
+| **Esc** | Close |
+
+## In the library
+
+| Keys | Action |
+|---|---|
+| **Ctrl+F**, **/**, or just start typing | Filter the view by name |
+| **Esc** (in the filter box) | Clear the filter |
+| **Ctrl+G** | Jump to group (while grouped) |
+| **Arrow keys** | Move between games |
+| **Home** / **End** | First / last game |
+| **Page Up** / **Page Down** | One screen up / down |
+| **Shift** + any of the above | Extend the selection |
+| **Ctrl+A** | Select all games in the view |
+| **Ctrl+click** / **Shift+click** | Add to the selection / select a range |
+| **Esc** | Clear the selection, or close the floating details panel |
+| **Enter** | Open the details panel |
+| **Ctrl+Enter** or **F5** | Play (or install) |
+| **F2** | Edit the game |
+| **Del** | Hide (or unhide) the selected games |
+| **Enter** / **Space** on a group header | Collapse or expand the group |
+| **Up** / **Down** / **Home** / **End** in the group list | Choose a group |
+
+## Start page
+
+| Keys | Action |
+|---|---|
+| **Left** / **Right**, **Home** / **End** | Move along a shelf |
+| **Enter** | Open the game's page |
+| **Ctrl+Enter** or **F5** | Play (or install) |
+
+## Menus, pickers and lists
+
+| Keys | Action |
+|---|---|
+| **Up** / **Down**, **Home** / **End** | Move |
+| **Right** / **Left** | Open / close a submenu |
+| **Enter** | Choose |
+| Typing | Narrows search pickers (stores, categories, columns, groups, filter fields) |
+| **Alt+Up** / **Alt+Down** | Move the focused item in reorderable lists: views and sections (Edit views), columns, stores, categories, completion statuses, source priority |
+
+## Editing
+
+| Keys | Action |
+|---|---|
+| **Enter** / **Esc** | Save / undo a name while editing views |
+| **Enter** or **,** | Add a value in a list field (genres, tags, …) of Edit game |
+| **Backspace** (in an empty list field) | Remove the last value |
+| **Up** / **Down** (in number and length fields of the theme editor) | Step the value; with **Shift** ten times as far |
+
+## Resizing
+
+| Keys | Action |
+|---|---|
+| **Left** / **Right** on a splitter (details panel, list width) | Resize; with **Shift** in bigger steps |
+| **Home** / **End** on a splitter | Smallest / largest |
+| **Left** / **Right** on a column edge | Resize the column; with **Shift** in bigger steps |
+
+## Tray popup (Windows)
+
+| Keys | Action |
+|---|---|
+| **Arrow keys**, **Home** / **End** | Move |
+| **Tab** / **Shift+Tab** | Next / previous section |
+| **Enter** / **Space** | Start the game, open the launcher, or choose the button |
+| **Esc** | Close |
+
+## Window
+
+The window buttons are not in the Tab order, but the system shortcuts work: **Win+Up** /
+**Win+Down** to maximize and restore, **Alt+F4** to close (to the tray, if that's on).

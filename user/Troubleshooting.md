@@ -1,0 +1,114 @@
+# Troubleshooting
+
+## The log file
+
+Questkeep writes what it does to a log, one file per day, the last 7 kept:
+
+| System | Folder |
+|---|---|
+| Windows | `%APPDATA%\questkeep\logs` |
+| Linux | `~/.local/share/questkeep/logs` |
+
+**Settings → About → Logs directory → Open folder** takes you there. When you
+[report a problem](https://github.com/MaSch0212/questkeep/issues), attach the relevant part of the
+log: it says which version you run and what went wrong.
+
+For more detail, start Questkeep with the environment variable `QUESTKEEP_LOG=debug` (quit it from
+the tray first).
+
+## Stores
+
+### A store says "Not installed on this PC"
+
+Questkeep didn't find the store's app. It looks in the usual places (Windows registry and program
+folders; on Linux also Flatpak folders of Steam, Heroic, Lutris and Prism). Start the store's app
+once, then sync. Stores that aren't installed are only synced when they can read owned games
+without the app (signed in, or a key).
+
+### A game I installed or uninstalled doesn't show up
+
+Questkeep notices installs and uninstalls by itself and syncs every 15 minutes. To sync now: the
+**Sync** button → **Sync all**, or the store's own Sync button.
+
+### Owned games are missing
+
+- Sign in to the store (Settings → Stores and accounts). Check the sync panel for **Accounts signed
+  out**.
+- **Steam with an API key:** your profile's game details must be public. Signing in instead works
+  with private profiles.
+- **Xbox:** check that **Don't import Game Pass games** is off. Xbox lists games from your title
+  history, so games you never started on PC may be missing.
+- **Ubisoft:** turn on **Import Ubisoft Connect games that are not installed**.
+
+### Signing in doesn't work
+
+- For **Epic, GOG, Xbox and Amazon**, use **Sign in with a code instead**: sign in with your normal
+  browser and paste the code.
+- **Steam** can use a Steam Web API key instead.
+- **EA**: tick "Remember me" when signing in.
+- **Linux:** "Could not store … in the system keyring" means there is no keyring service
+  (GNOME Keyring or KWallet). Install and unlock one.
+
+### A store shows as signed out in a portable copy
+
+The Steam, Battle.net and EA sign-ins keep a browser session in the data folder, so a portable
+copy has its own. Sign in again in that copy.
+
+## Playtime isn't recorded
+
+- Check **Record playtime of games started outside Questkeep** (Settings → General) if you start
+  the game elsewhere, and the same option in the game's **Edit → Playtime tracking**.
+- Sessions shorter than a minute are ignored when the game was started outside Questkeep.
+- Games started through a store are recognized by a program running from the game's **install
+  folder**. If the game runs from somewhere else, create a [launch profile](Managing-Games#launch-profiles)
+  based on its executable.
+- A launcher that keeps running after the game closes makes the session too long: add it to the
+  game's **Ignored programs**.
+
+## Covers and details
+
+- **No cover or an ugly one:** add a SteamGridDB key (Settings → Artwork), then **Refetch artwork**
+  in the game's More actions. Or pick one: **Edit → Images → Pick image…**.
+- **No description or genres:** add an IGDB key (Settings → Metadata), then **Refresh metadata for
+  all games**. IGDB matches names exactly: if you renamed a game (or the store calls it something
+  odd), give it its proper name and **Refresh metadata**.
+- **Wrong details:** edit them (**Edit → Details**); your values stay through every refresh.
+- **No time to beat:** it comes from IGDB, or from HowLongToBeat when IGDB has none. Some games are
+  in neither.
+- Details are downloaded in the background, a little at a time; the sync button shows the
+  progress. A big library takes a while the first time.
+
+## Updates
+
+- **No update offered:** Questkeep checks a few seconds after starting; Settings → Updates →
+  **Check for updates** checks now.
+- **Portable copies** and copies started from a download don't update themselves; they link to the
+  release page.
+
+## The app
+
+### Questkeep starts but no window appears
+
+It was started with your computer and waits in the tray. Click the tray icon, or turn off **Start
+minimized to the tray** (Settings → General).
+
+### Starting Questkeep again does nothing
+
+Only one Questkeep runs at a time; starting it again brings the running one to the front. If
+that's a different copy, choose **Exit** in its tray menu first.
+
+### My settings were reset
+
+A damaged `settings.json` is replaced by the defaults so that Questkeep still starts (the log says
+so). Restore your last [backup](Backups-and-Data#restoring-a-backup) to get your settings back.
+
+### A plugin misbehaves
+
+Disable it in Settings → Plugins and restart Questkeep. If the problem is gone, tell the plugin's
+author.
+
+## Still stuck?
+
+Open an [issue on GitHub](https://github.com/MaSch0212/questkeep/issues) with your Questkeep
+version (Settings → About), your system, what you did, what you expected, what happened, and the
+log.

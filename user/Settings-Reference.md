@@ -1,0 +1,135 @@
+# Settings reference
+
+**Settings** (the gear in the title bar) is one long page with a list of sections on the left.
+Most settings take effect immediately. Plugins with settings add a section of their own, named
+after the plugin.
+
+**Sections:** [General](#general) · [Appearance](#appearance) ·
+[Stores and accounts](#stores-and-accounts) · [Categories](#categories) ·
+[Completion statuses](#completion-statuses) · [Artwork](#artwork) · [Metadata](#metadata) ·
+[Price comparison](#price-comparison) · [Plugins](#plugins) · [Backups](#backups) ·
+[Updates](#updates) · [About](#about)
+
+## General
+
+| Setting | Default | Meaning |
+|---|---|---|
+| **Language** | System language | English, Deutsch, Français, Italiano, Español, Português |
+| **Syncing** | | |
+| Scan stores when the app starts | On | |
+| Notice games installed or uninstalled in the store apps | On | Watches the stores' install folders and syncs a store when a game appears or disappears |
+| Sync stores automatically | Every 15 minutes | Off, every few minutes, or every hour. Runs in the background without a message, and waits while a game is running |
+| Download missing covers | On | |
+| Download store metadata | On | Descriptions, genres, release dates, backgrounds |
+| **Playtime** | | |
+| Record playtime of games started outside Questkeep | On | See [playtime tracking](Game-Page#playtime-tracking) |
+| **Window and tray** | | See [Tray and startup](Tray-and-Startup) |
+| Close to the tray instead of quitting | On | |
+| Minimize to the tray | Off | |
+| Start Questkeep when I sign in to my computer | Off | |
+| Start minimized to the tray | On | Only when started with your computer |
+| **Start page** | | |
+| Show the start page | On | **Home** in the sidebar |
+| Show the statistics page | On | **Statistics** in the sidebar |
+| When Questkeep opens, show | Start page | The start page, one of your views, or the page you had open last |
+| **Sorting** | | |
+| Ignore words at the start of names when sorting | On | "The Witcher" sorts under W |
+| Words to ignore | The, A, An | Add words for other languages ("Der", "Die", "Le", …) |
+
+## Appearance
+
+Mode (System, Light, Dark), the theme, its options and the theme editor. See
+[Appearance and themes](Appearance-and-Themes).
+
+## Stores and accounts
+
+One row per store: status, **Sign in** / **Sign out**, **Sync**, options, and a handle to reorder
+the stores. See [Connecting your stores](Stores).
+
+| Store | Option | Default |
+|---|---|---|
+| GOG | Launch GOG games through GOG Galaxy | Off |
+| Xbox | Don't import Game Pass games from my Xbox account | Off |
+| Ubisoft Connect | Import Ubisoft Connect games that are not installed | Off |
+| Steam | Steam Web API key (instead of signing in) | Not set |
+
+Store plugins can add their own options.
+
+## Categories
+
+Add, rename, reorder, merge and delete categories; set up automatic categories with the wand
+button. See [Categories](Categories).
+
+## Completion statuses
+
+Your list of statuses, their order, the status new games get, and what happens when a game is
+started for the first time. See [Completion statuses](Categories#completion-statuses).
+
+## Artwork
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Download missing covers | On | |
+| **SteamGridDB API key** | Not set | Turns on SteamGridDB: covers and backgrounds for games whose store has none (or only poor ones), and more choices in the image picker |
+
+Get a key: create a free account at [steamgriddb.com](https://www.steamgriddb.com), then
+**Preferences → API** ([direct link](https://www.steamgriddb.com/profile/preferences/api)).
+Paste it and **Save artwork settings**. Leave the field empty to turn SteamGridDB off.
+
+## Metadata
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Download store metadata | On | |
+| **IGDB Client ID** and **Client Secret** | Not set | Turns on IGDB: descriptions, genres, series, age ratings, game modes, themes, time to beat and links, also for games your stores know little about and games you added by hand |
+
+**Getting IGDB keys** (free, a few minutes):
+
+1. Sign in at [dev.twitch.tv/console](https://dev.twitch.tv/console/apps) with any Twitch account
+   (turn on two-factor authentication if Twitch asks).
+2. **Register Your Application**: any name, OAuth redirect URL `http://localhost`, category
+   "Application Integration", client type "Confidential".
+3. Copy the **Client ID**, click **New Secret** and copy the secret. Paste both into Questkeep.
+4. **Test keys** ("The keys work."), then **Save metadata settings**.
+
+IGDB only fills in what the stores don't know, and only uses a game when its name matches exactly
+(a wrong description is worse than none). A renamed game may need its proper name to be found.
+
+**Source priority.** For every field, the first source in this order that knows a value wins. The
+default is IGDB, Steam, HowLongToBeat, then the other stores; for features and scores Steam comes
+first. Your own edits always come first. Under **Fields**, any field can get its own order.
+Links are merged from all sources.
+
+**Refresh metadata for all games** asks every store and IGDB again for every game, in the
+background. Useful after adding the IGDB key.
+
+## Price comparison
+
+Websites that compare game prices across shops (for example IsThereAnyDeal). Each appears in the
+**+** menu as **Compare on {site}**. Add one with a name and an https address, or pick from the
+**Suggestions** for your region. None by default.
+
+## Plugins
+
+Install, update, disable and remove plugins. See [Using plugins](Using-Plugins).
+
+## Backups
+
+Automatic backups, how often, how many to keep, the folder, **Back up now** and **Restore…**. See
+[Backups and data](Backups-and-Data).
+
+## Updates
+
+**Check for updates**. Questkeep also checks by itself a few seconds after every start. See
+[Updates](Installation#updates).
+
+## About
+
+The **version**, the **data folder** and the **logs folder**, each with **Open folder**.
+
+## Where settings are stored
+
+Settings are saved in `settings.json` in the [data folder](Backups-and-Data#the-data-folder). API
+keys (Steam, IGDB, SteamGridDB) and sign-ins are kept in your system's credential store instead.
+A broken `settings.json` is replaced by the defaults (and noted in the log), so Questkeep always
+starts.

@@ -1,0 +1,86 @@
+# Categories and completion statuses
+
+## Categories
+
+Categories are your own labels for games: "Couch co-op", "Comfort games", "With the kids",
+"Finish this year". A game can be in any number of categories.
+
+**Assigning categories**
+
+- On the game page, **Library** card: **Add a category** opens a picker. Type to find a
+  category, or type a new name and press Enter to **create** it.
+- Game menu → **Categories** (tick as many as you like).
+- With several games selected: **Change all** → Categories, to add or take off one category for
+  all of them.
+- Edit game → General.
+
+**Using them:** filter by category (Filters → Category, also "No category"), group by category
+(**Group by → Category**), or add the **Categories** column to a list.
+
+### Managing categories
+
+**Settings → Categories** lists all categories:
+
+- **Add category** creates one.
+- Drag a row by its handle (or Alt+Up/Down) to set the **order**: grouped views and the
+  category filter follow it.
+- Each row can be **renamed**, **merged into** another category (its games move over), or
+  **deleted** (the games stay; they just lose the category).
+
+![Settings → Categories](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/settings-categories.png)
+
+### Categories from your stores
+
+Your groupings in the stores come along:
+
+| Store | Becomes categories |
+|---|---|
+| Steam | Your collections (not dynamic collections, and not "Favorites" / "Hidden") |
+| GOG Galaxy | Your tags |
+| Lutris | Your categories |
+| Store plugins | Whatever the plugin reports |
+
+Each one syncs into a Questkeep category of the same name, marked "Synced with {store}". To
+combine store groupings, **merge** their categories: "Couch" from Steam and "couch co-op" from GOG
+can both feed your "Couch co-op". **Separate {store}'s "…"** gives a store grouping its own
+category again. A deleted synced category comes back with the next sync.
+
+## Automatic categories
+
+A category can fill itself: give it a **filter**, and every game that matches gets the category.
+
+1. Settings → Categories, click the **wand** button of a category.
+2. Set the filters, exactly as in a [view's filter panel](Search-and-Filters#filters). The list on
+   the right shows which games match, live.
+3. **Save and apply**.
+
+![An automatic category](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/auto-category.png)
+
+- Matching games get the category **now**, and **later** whenever games are added or updated (a
+  new purchase, new metadata).
+- A game **keeps** the category when it stops matching.
+- You can still add games **by hand**.
+- A game you **take the category off** is not given it again.
+
+The category is marked **Auto**. Examples: "Short games" (Time to beat < 5 h), "Roguelikes" (Tags:
+any of Roguelike, Roguelite), "VR" (Features: any of VR Support, VR Only).
+
+## Completion statuses
+
+A completion status says how far you got with a game: by default **Not Played**, **Played** and
+**Beaten**. Each game has one (apps have none).
+
+**Setting it:** the **Status** in the game page's header, the game menu → **Completion status**,
+**Change all** for several games, or Edit game → General.
+
+**Using it:** sort by it, group by it, filter by it, or show it as a column.
+
+**Settings → Completion statuses:**
+
+- **Add status** ("Abandoned", "On hold", "100 %", "Endless"), rename, remove (Questkeep asks which
+  status the affected games get instead).
+- Drag to reorder: the order is also the sort order, and when combining games the status further
+  down the list wins.
+- **New games get**: the status new games start with (Not Played).
+- **When a game is started for the first time**: set it to a status (Played), or leave the status
+  alone. Only games that still have the status new games get are changed.

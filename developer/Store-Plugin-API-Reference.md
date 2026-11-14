@@ -1,0 +1,295 @@
+# Store plugin API reference
+
+A store plugin is a Rust crate built for `wasm32-wasip2` with
+[`questkeep-plugin-sdk`](https://github.com/MaSch0212/questkeep/tree/main/crates/questkeep-plugin-sdk).
+It implements the `Provider` trait for a `Default` type and exports it with `export_provider!`.
+
+New to store plugins? Start with the [tutorial](Tutorial-Store-Plugin).
+
+```toml
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+questkeep-plugin-sdk = { git = "https://github.com/MaSch0212/questkeep", tag = "v0.6.0" }
+```
+
+```rust
+use questkeep_plugin_sdk::model::ImportedGame;
+use questkeep_plugin_sdk::{Provider, ProviderError, export_provider};
+
+#[derive(Default)]
+struct MyStore;
+
+impl Provider for MyStore {
+    fn id(&self) -> String { "my-store".into() }
+    fn name(&self) -> String { "My Store".into() }
+    fn scan_installed(&self) -> Result<Vec<ImportedGame>, ProviderError> { Ok(vec![]) }
+}
+
+export_provider!(MyStore);
+```
+
+**Contents:** [The SDK](#the-sdk) · [Provider methods](#the-provider-trait) ·
+[Model types](#model-types) · [Errors](#providererror) · [http](#http) · [log](#log) ·
+[The sandbox](#the-sandbox) · [Wire format](#wire-format)
+
+## The SDK
+
+| Item | Meaning |
+|---|---|
+| `Provider` | The trait a store implements. |
+| `export_provider!(Type)` | Exports `Type` as the plugin's store. One value is created with `Default` when the plugin loads and lives until it unloads. On non-wasm targets it only type-checks, so the crate builds and tests natively. |
+| `ProviderError` | Errors with messages shown to users. |
+| `model` | `ImportedGame`, `PlayAction`, `GameMetadata`, … |
+| `settings` | `StoreSettings`, `StoreOption` |
+| `ImageCandidate` | Where an image can be found. |
+| `http` | Web requests through the app. |
+| `log` | Lines in Questkeep's log. |
+
+## The `Provider` trait
+
+All methods take `&self`. Keep state that changes (what `configure` hands you) in a `Cell` or
+`RefCell`.
+
+### Identity and capabilities
+
+These are asked once when the plugin loads and again after every `configure`; Questkeep remembers
+the answers. The id, name, icon and shop URL are fixed while the plugin is loaded.
+
+| Method | Default | Meaning |
+|---|---|---|
+| `id() -> String` | **required** | Stored with every game. The plugin's id or starting with `<plugin id>-`. Never change it once released. |
+| `name() -> String` | **required** | E.g. `My Store`. |
+| `icon_svg() -> String` | empty | The store's logo: a complete monochrome `<svg>` drawn with `currentColor`. Plain SVG only (no scripts or event handlers), otherwise a generic icon is shown. |
+| `can_scan() -> bool` | `true` | Whether `scan_installed` is meaningful. |
+| `can_scan_owned() -> bool` | `false` | Whether `scan_owned` is implemented. |
+| `can_uninstall() -> bool` | `false` | Whether `uninstall_action` can work on this PC. |
+| `has_launcher_pages() -> bool` | `false` | Whether `launcher_page` can work on this PC. |
+| `shop_url() -> Option<String>` | `None` | The store's website (https), offered in the "+" menu. |
+| `launcher() -> Option<PlayAction>` | `None` | Opens the store's own launcher (tray, apps menu). Must be cheap. |
+| `is_installed() -> bool` | `launcher().is_some()` | Whether the store's client is on this PC. Stores that aren't installed are not synced, unless `has_owned_source`. A store without a client that reads files returns `true`. |
+| `settings() -> StoreSettings` | none | The store's options (switches), shown in its row of Settings → Stores and accounts. |
+| `add_game_options() -> Vec<AddGameOption>` | none | Extra entries in the "+" menu (e.g. "New Minecraft instance"). |
+
+### Syncing
+
+| Method | Default | Meaning |
+|---|---|---|
+| `configure(&config)` | nothing | The store's settings as JSON (`null` when unset), e.g. `{"includeDemos": true}`. Called before every sync. |
+| `scan_installed() -> Result<Vec<ImportedGame>>` | **required** | The games installed on this PC. |
+| `scan_owned(&config) -> Result<Vec<ImportedGame>>` | `Unsupported` | All owned games, installed or not (`installed: false` for the latter). `NotConfigured` silently falls back to installed games only. |
+| `has_owned_source(&config) -> bool` | `false` | Whether owned games can be read without the client (a key in `config`, a cache file). |
+| `scan_categories(&config) -> Result<Option<HashMap<String, Vec<String>>>>` | `Ok(None)` | The user's own grouping in the store: store game id → category names. Synced into categories of the same name. |
+
+What a sync does with the results:
+
+- Games are matched by `(store id, source_game_id)`. New ones are added, known ones updated
+  (install folder, play action, installed flag; the name only if the user hasn't renamed the game).
+- Games of the store that a sync no longer finds are marked **not installed**, never deleted.
+  Playtime, favorites and categories stay.
+- Store playtime is merged as the **maximum** with Questkeep's own tracking, last played as the
+  **later** date.
+
+### Actions
+
+Each returns a `PlayAction` (usually a store URI) or `None` when not possible.
+
+| Method | Meaning |
+|---|---|
+| `install_action(id)` | How to install an owned game. Questkeep watches until the store reports it installed. |
+| `uninstall_action(id)` | Hands the uninstall to the store's client. Questkeep never deletes files itself. |
+| `launcher_page(id)` | Opens the game's page in the launcher ("Show in …"). |
+| `launch_with_args(id, args)` | The launch with extra command line arguments (for launch profiles), or `None` if the store can't pass arguments. |
+| `run_add_game_option(option_id) -> Result<()>` | Runs one of `add_game_options`. |
+
+### Details and images
+
+Called in the background, one store request at a time with a pause between them.
+
+| Method | Default | Meaning |
+|---|---|---|
+| `metadata(id) -> Result<Option<GameMetadata>>` | `Ok(None)` | Description, genres, links, scores, … `Ok(None)` when there is nothing; an error to try again later. |
+| `player_count(id) -> Result<Option<u32>>` | `Ok(None)` | How many people play right now. |
+| `news(id) -> Result<Option<GameNews>>` | `Ok(None)` | The latest news items. |
+| `achievements(&config, id) -> Result<Option<Achievements>>` | `Ok(None)` | The user's achievements. |
+| `cover_candidates(id) -> Vec<ImageCandidate>` | empty | Portrait covers (2:3), best first. |
+| `covers_are_low_quality(id) -> bool` | `false` | The candidates are poor stand-ins for 2:3 box art; SteamGridDB is preferred when the user has a key. |
+| `background_candidates(id)` | empty | Wide background images, best first. |
+| `icon_candidates(id)` | empty | Small square icons, best first (nearly square images only). |
+
+`ImageCandidate::Url(url)` is downloaded by Questkeep (no `http` permission needed);
+`ImageCandidate::File(path)` is a file the plugin can see (`/plugin/…`, `/data/…` or a read
+mount). The first one that loads is cached.
+
+## Model types
+
+All in `questkeep_plugin_sdk::model`, serde-serializable.
+
+### `ImportedGame`
+
+| Field | Type | Meaning |
+|---|---|---|
+| `source_game_id` | `String` | The store's id. Stable across syncs. |
+| `name` | `String` | |
+| `installed` | `bool` | `false` for owned-but-not-installed games. |
+| `install_dir` | `Option<String>` | Real path on the PC. Used for tracking URI launches. |
+| `play_action` | `Option<PlayAction>` | How to start it. |
+| `playtime_seconds` | `Option<u64>` | Playtime known to the store. |
+| `last_played` | `Option<DateTime<Utc>>` | Last played according to the store (chrono). |
+| `app` | `Option<bool>` | `Some(true)` for software and tools, `None` when the store doesn't say. |
+
+`ImportedGame::installed(id, name)` creates one with everything else empty; use
+`..ImportedGame::installed(id, name)` to fill the rest.
+
+### `PlayAction`
+
+| Field | Type | Meaning |
+|---|---|---|
+| `kind` | `ActionKind` | `File` (an executable) or `Uri` (opened by the system) |
+| `target` | `String` | The executable path (real path on the PC) or the URI |
+| `args` | `Option<String>` | Command line arguments |
+| `working_dir` | `Option<String>` | |
+| `tracking` | `TrackingMode` | How Questkeep decides the game is still running |
+| `tracking_path` | `Option<String>` | For `Directory` (a folder) and `Name` (an executable file name) |
+
+`PlayAction::file(path)` and `PlayAction::uri(uri)` create one.
+
+| `TrackingMode` | Running while… |
+|---|---|
+| `Default` | `File`: the process tree; `Uri`: a process in the install folder |
+| `Process` | the started process or any of its descendants runs |
+| `OriginalProcess` | only the started process runs |
+| `Directory` | any process whose executable is under `tracking_path` (or the install folder) |
+| `Name` | any process whose executable file name equals `tracking_path` |
+
+URI launches wait up to 90 seconds for a matching process to appear. Questkeep polls every 2
+seconds while a game runs.
+
+### `GameMetadata`
+
+Every field is optional (`Default` is empty). Fill what you know; Questkeep picks each field from
+the sources in the user's priority order (Settings → Metadata).
+
+| Field | Type | Notes |
+|---|---|---|
+| `description` | `Option<String>` | Plain text (strip HTML) |
+| `release_date` | `Option<String>` | `YYYY-MM-DD`, `YYYY-MM` or `YYYY` |
+| `developers`, `publishers`, `genres`, `tags`, `features`, `series`, `age_ratings`, `platforms`, `game_modes`, `themes`, `perspectives` | `Vec<String>` | `features`: "Single-player", "Co-op", "Controller support", …; `age_ratings`: "PEGI 16", … |
+| `critic_score`, `community_score` | `Option<Score>` | `Score { value: 0..=100, source: "Metacritic" }` |
+| `install_size` | `Option<u64>` | Bytes |
+| `time_to_beat` | `Option<TimeToBeat>` | `main`, `extra`, `complete` in seconds |
+| `links` | `Vec<GameLink>` | `GameLink::new("Website", url)`; merged across sources |
+
+### News and achievements
+
+```rust
+GameNews { items: Vec<NewsItem>, all_url: Option<String> }
+NewsItem { title, url, date: Option<i64> /* unix seconds */, source, snippet, image: Option<String> }
+
+Achievements { total: u32, unlocked: Vec<Achievement> /* most recent first */ }
+Achievement { name, description: Option<String>, icon: Option<String>, unlocked_at: Option<i64>, percent: Option<f32> }
+```
+
+### `AddGameOption`
+
+`AddGameOption { id, label }`: an entry in the "+" menu; selecting it calls
+`run_add_game_option(id)`.
+
+### Store settings
+
+```rust
+use questkeep_plugin_sdk::settings::{StoreOption, StoreSettings};
+
+fn settings(&self) -> StoreSettings {
+    StoreSettings {
+        options: vec![StoreOption {
+            key: "includeDemos".into(),
+            label: "Include demos".into(),
+            hint: "Also add demo versions.".into(),
+        }],
+        credentials: None,
+    }
+}
+```
+
+An option is a checkbox; its value arrives in `config` as `true` when ticked and is missing
+otherwise. Changing an option syncs the store again. `credentials` (a key or account form) are
+**not available to plugin stores** yet and are dropped.
+
+## `ProviderError`
+
+| Variant | Use when |
+|---|---|
+| `NotFound(String)` | The client or its files are missing |
+| `Io(String)` | A file could not be read; say which |
+| `Parse(String)` | Unexpected format |
+| `Unsupported` | The operation is not supported |
+| `NotConfigured(String)` | A needed setting is missing |
+| `Network(String)` | A request failed |
+
+Messages are shown to users. `From<std::io::Error>` and `From<serde_json::Error>` exist, so `?`
+works on file reads and JSON parsing.
+
+## `http`
+
+```rust
+use questkeep_plugin_sdk::http::{self, Request};
+
+let response = http::get("https://api.example.com/games/1")?;
+let response = http::request(
+    Request::new("POST", "https://api.example.com/search")
+        .header("Content-Type", "application/json")
+        .body(r#"{"q":"starfall"}"#),
+)?;
+if response.is_success() {
+    let value: serde_json::Value = response.json()?;
+}
+```
+
+| | |
+|---|---|
+| `Response` | `status: u16`, `headers: Vec<(String, String)>`, `body: Vec<u8>`; `is_success()`, `text()`, `json::<T>()`, `header(name)` |
+| Allowed | Hosts in `permissions.http` only; https (plain http for hosts declared as `http://host`) |
+| Errors | `Err(ProviderError::Network)` when the host is not declared or the request failed. An error status is still `Ok`. |
+| Limits | 20 s timeout, answers up to 16 MB, no redirects |
+| Outside Questkeep | Always an error (native builds and tests) |
+
+## `log`
+
+```rust
+use questkeep_plugin_sdk::log;
+log::info(format!("found {} games", games.len()));
+```
+
+`debug`, `info`, `warn`, `error` write to Questkeep's log, tagged with the plugin. A panic is
+logged as "the plugin panicked: …". Outside Questkeep the lines are dropped.
+
+## The sandbox
+
+| | |
+|---|---|
+| Files | `/plugin` (the installed plugin, read-only), `/data` (`<data>/plugin-data/<id>/`, read-write, kept across updates), declared `read` mounts (read-only). Nothing else. |
+| Network | Only `http`, only declared hosts. No sockets. |
+| Environment | No environment variables, arguments, stdin/stdout. No threads. |
+| Time | 120 s per call for scans (installed, owned, categories), metadata, player count, news, achievements and image candidates; 10 s for everything else. |
+| Memory | 256 MB per instance. |
+| Failures | A call that runs over or traps fails with a readable error; the instance is dropped and the next call starts a fresh one (the last `configure` is replayed). |
+| Paths | Paths you **return** for launching must be real paths on the PC, not sandbox paths. Image files may be sandbox paths. |
+| Accounts | No sign-in or credentials for plugin stores yet. |
+
+## Wire format
+
+You never deal with this when you use the SDK, but for the curious (or for writing a store in
+another language that targets the WebAssembly component model): the component implements the
+world in [`wit/plugin.wit`](https://github.com/MaSch0212/questkeep/blob/main/crates/questkeep-plugin-sdk/wit/plugin.wit).
+
+- `describe() -> string`: a JSON `ProviderDescriptor` (id, name, icon, the capability flags,
+  shop URL, launcher, installed, settings, add-game options).
+- `call(method, args) -> result<string, provider-error>`: `method` is the provider method in
+  snake_case (`scan_installed`, `metadata`, …), `args` a JSON object with `config`, `gameId`,
+  `args` or `optionId` as the method needs; the answer is the JSON of the return value.
+- The host offers `log(level, message)` and `http-request(request)`.
+
+The full method table is in
+[`wire.rs`](https://github.com/MaSch0212/questkeep/blob/main/crates/questkeep-plugin-sdk/src/wire.rs).

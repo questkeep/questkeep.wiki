@@ -1,0 +1,145 @@
+# Managing games
+
+## The game menu
+
+Right-click a game (or press the Menu key or Shift+F10) for everything you can do with it:
+
+**Play** (or Install), **Play with** (other profiles), **Open game page** · **Add to favorites**,
+**Completion status**, **Categories**, **Edit…** (F2) · **Refresh metadata**, **Combine with
+another game…**, **Mark as app**, **Hide** (Del) · **Open install folder**, **Show in {store}**,
+**Uninstall…**, **Remove from library…**
+
+Plugins can add their own entries.
+
+## Adding a game by hand
+
+For games that don't come from a store: **+** in the title bar → **Add a game…**.
+
+| Field | |
+|---|---|
+| **Executable** | The program to start (required). **Choose executable…** |
+| **Name** | Filled in from the file name; change it as you like. |
+| **Arguments** | Command line arguments, e.g. `-windowed` |
+| **Working directory** | Optional; the executable's folder if empty. |
+| **Cover image** | Optional; you can also pick one later. |
+
+Games added by hand can't be installed or uninstalled through Questkeep. With an IGDB key, they
+get descriptions and genres like store games. For many such games, a
+[Shelf-like store plugin](Tutorial-Store-Plugin) can be easier.
+
+Some stores offer their own way to add games in the **+** menu, e.g. **New Minecraft instance**
+for Prism Launcher.
+
+## Editing a game
+
+**Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has six sections:
+
+![The Edit game dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/edit-game.png)
+
+### General
+
+Name, **Sorting name** (how it sorts; automatic unless you set one), release date (`YYYY-MM-DD`,
+`YYYY-MM` or `YYYY`), **Type** (Game or App), description, and under **You**: completion status,
+**Your score** (0–100), categories and **Notes** (anything you want to remember; searchable with
+a "Notes" filter).
+
+### Details
+
+Critic and community score, time to beat, install size, and the lists: developers, publishers,
+genres, series, tags, features, platforms, age ratings, game modes, perspectives, themes.
+
+Every field shows where its value comes from ("from Steam", "from IGDB", "edited by you", …).
+**Whatever you change stays**, also through every metadata refresh. **Use {source} value** goes
+back to the automatic value.
+
+### Links
+
+The store's links (each can be hidden) and your own (**Link name**, **Link address**, **Add
+link**).
+
+### Launch profiles
+
+Profiles are ways to start the game. The **default** one runs on Play and from the tray; all of
+them are in the menu next to Play. Each profile has a name and is based on a **store copy** (with
+optional extra arguments, if the store can pass them; Steam can) or on **the executable** (path,
+arguments, working directory). Drag to reorder, **Make default**, **Duplicate**, or **Use
+automatic** to let Play start the first installed store again.
+
+Examples: a "Windowed" profile with `-windowed`, a "Modded" profile that starts a mod loader's
+executable, a "VR" profile.
+
+### Playtime tracking
+
+- **Record playtime when started outside Questkeep**, per game.
+- **Ignored programs**: one per line, `*` as wildcard. While only these run, the game doesn't
+  count as playing. Useful for launchers and crash reporters that keep running after a game
+  closes.
+
+### Images
+
+**Cover** (grid and game page), **Background** (behind the game page's header) and **Icon** (list,
+tray and Find a game). For each: **Pick image…**, **Choose file…** (PNG, JPG, WebP; icons also ICO,
+EXE or DLL), **Reset**, **Remove**. Your images are never replaced by downloads.
+
+**Pick image…** opens a picker with images from all sources: the game's stores, IGDB,
+SteamGridDB (with a key) and a **Web** image search. Choose one and **Use this image**.
+
+![The image picker](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/image-picker.png)
+
+## Favorites, hiding and removing
+
+- **Favorite** (the star, or the game menu): favorites have their own view and appear in the tray.
+- **Hide** (the eye, the game menu or **Del**): the game disappears from your views, the start page
+  and the tray. It's still in the **Hidden** view and in **Find a game**. Hide demos, tools you
+  never use, or games you finished for good.
+- **Remove from library…** deletes the entry from Questkeep, with its playtime, categories and
+  notes. The game itself stays installed. A store game comes back with the next sync, as a new
+  entry, so for those, hiding is usually what you want.
+- **Uninstall…** hands the uninstall to the store's app, which asks to confirm.
+
+## Games and apps
+
+Software that isn't a game (tools, emulators, mod managers, benchmarks) can be marked **as an
+app** (game menu → **Mark as app**, or Edit → General → Type). Apps:
+
+- are left out of views (unless a view's **Type** filter includes them), the start page and the
+  play statistics,
+- appear in the **Apps** launcher in the title bar (most used first, with **Show all apps**),
+- are still found by **Find a game** and listed in the tray, marked "(App)".
+
+Steam's software is marked as apps automatically.
+
+## A game in several stores
+
+Own a game on Steam and GOG? **Combine** the two entries into one: the combined game shows every
+store, **Play** starts the installed copy, and playtime from all copies adds up.
+
+- **Automatically suggested:** after a sync, Questkeep may say "N games look like they're in more
+  than one store" with a **Review** button. **Questkeep menu → Games in several stores…** shows the
+  same list any time. **Combine** one group, **Combine all**, or **Not the same** to stop the
+  suggestion.
+- **By hand:** **Combine with another game…** in the game menu or on the game page, then pick the
+  other game. For several selected games: **Combine into one game…**.
+
+![Combining games](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/combine-dialog.png)
+
+When the entries differ, a dialog lets you choose what the combined game keeps: name, images,
+edited details, completion status, score, favorite, categories, notes, links and launch profiles.
+It suggests sensible defaults (the most played entry as the base, the most advanced status, all
+categories and notes kept).
+
+On the game page's **Library** card, each store copy has a menu: **Play this store first** (which
+copy Play starts) and **Separate** (make it its own game again).
+
+## Many games at once
+
+Select several games (Ctrl+click, Shift+click, Ctrl+A). The details panel becomes a panel for all
+of them, with their covers, how many are installed, their total playtime and size, and:
+
+- **Change all**: completion status, favorite, type, hidden, and categories (add or take off one
+  category for all),
+- **Install all**, **Refresh metadata**, **Combine into one game…**, **Remove from library…**.
+
+The game menu works on the whole selection too, and **Del** hides (or unhides) all of them.
+
+![Several games selected](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/multi-select.png)
