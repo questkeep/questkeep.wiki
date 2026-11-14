@@ -28,8 +28,13 @@ Every step can be skipped, and everything can be changed later in Settings.
 
 ![The main window](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/window-tour.png)
 
-1. Questkeep menu · 2. Back / Forward · 3. Add game, launchers, apps, sync · 4. Find a game ·
-5. Settings · 6. Sidebar · 7. Main area
+1. Questkeep menu
+2. Back / Forward
+3. Add game, launchers, apps, sync
+4. Find a game
+5. Settings
+6. Sidebar
+7. Main area
 
 ### The title bar
 
