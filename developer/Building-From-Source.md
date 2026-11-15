@@ -70,7 +70,9 @@ the release workflow, which has the signing key; local builds don't need it. See
   `http://127.0.0.1:9222/json`: screenshots, console, and
   `window.__TAURI_INTERNALS__.invoke(…)` for calling commands from scripts.
 - `scripts/dev-hidden.ps1 -Portable` starts a hidden development instance with throwaway data,
-  for automated testing without a window.
+  for automated testing without a window. With `-Demo` it shows a made-up library instead
+  (for screenshots), see
+  [`docs/screenshots.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/screenshots.md).
 - Debug builds have a **Developer** section in Settings (for example to generate a large fake
   library for performance checks).
 
