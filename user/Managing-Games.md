@@ -13,18 +13,25 @@ Plugins can add their own entries.
 
 ## Adding a game by hand
 
-For games that don't come from a store: **+** in the title bar → **Add a game…**.
+For games that don't come from a store: **+** in the title bar → **Add a game…**. The dialog is
+the [Edit game dialog](#editing-a-game) with one more section first, **Setup**:
+
+![The Add game dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/add-game.png)
 
 | Field | |
 |---|---|
+| **Choose from installed programs…** | Lists the programs on this PC that aren't in your library yet (the Windows Apps list and the Start menu); picking one fills in the fields below. |
 | **Executable** | The program to start (required). **Choose executable…** |
-| **Name** | Filled in from the file name; change it as you like. |
+| **Name** | Filled in from the program, the file name or the chosen match; change it as you like. |
 | **Arguments** | Command line arguments, e.g. `-windowed` |
 | **Working directory** | Optional; the executable's folder if empty. |
-| **Cover image** | Optional; you can also pick one later. |
+| **Metadata** | Search for the game on IGDB (with an IGDB key), in the Steam store or in the GOG catalog and pick it. Description, details, cover and background then come from there, also when you refresh metadata later. The choice is shown in **Setup** (for games added by hand) and can be removed there. |
 
-Games added by hand can't be installed or uninstalled through Questkeep. With an IGDB key, they
-get descriptions and genres like store games. For many such games, a
+The other sections (details, categories, launch profiles, images…) can be filled in before the
+game exists. Nothing is added until you press **Add game**; **Cancel** just closes the dialog.
+
+Games added by hand can't be installed or uninstalled through Questkeep. Without a chosen match
+and with an IGDB key, they get descriptions and genres by name like store games. For many such games, a
 [Shelf-like store plugin](Tutorial-Store-Plugin) can be easier.
 
 Some stores offer their own way to add games in the **+** menu, e.g. **New Minecraft instance**
@@ -32,13 +39,17 @@ for Prism Launcher.
 
 ## Editing a game
 
-**Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has six sections:
+**Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has six sections (games added by hand also have **Setup**: executable, arguments, working directory and the
+metadata match). Every change, images and launch profiles included, is applied when you press
+**Save**; **Cancel** drops them.
 
 ![The Edit game dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/edit-game.png)
 
 ### General
 
-Name, **Sorting name** (how it sorts; automatic unless you set one), release date (`YYYY-MM-DD`,
+Name, **Sorting name** (how it sorts; automatic unless you set one: leading words like "The" are
+left out and numbers sort by value, also roman ones and "Chapter One", so "Final Fantasy XII"
+comes after "Final Fantasy 9"), release date (`YYYY-MM-DD`,
 `YYYY-MM` or `YYYY`), **Type** (Game or App), description, and under **You**: completion status,
 **Your score** (0–100), categories and **Notes** (anything you want to remember; searchable with
 a "Notes" filter).
@@ -117,7 +128,10 @@ store, **Play** starts the installed copy, and playtime from all copies adds up.
 - **Automatically suggested:** after a sync, Questkeep may say "N games look like they're in more
   than one store" with a **Review** button. **Questkeep menu → Games in several stores…** shows the
   same list any time. **Combine** one group, **Combine all**, or **Not the same** to stop the
-  suggestion.
+  suggestion. Names match when they differ only in case, symbols, a trailing edition ("Game of
+  the Year Edition", "GOTY", "Definitive Edition", "Director's Cut", …) or how a number is
+  written ("Final Fantasy VII" and "Final Fantasy 7"). Subtitles count: "Batman" and "Batman:
+  Arkham City" are not suggested.
 - **By hand:** **Combine with another game…** in the game menu or on the game page, then pick the
   other game. For several selected games: **Combine into one game…**.
 

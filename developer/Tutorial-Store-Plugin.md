@@ -333,6 +333,7 @@ impl Provider for Shelf {
                 hint: "Entries with \"app\": true in shelf.json are added as apps.".into(),
             }],
             credentials: None,
+            notice: None,
         }
     }
 
@@ -601,6 +602,7 @@ impl Provider for Shelf {
                 hint: "Entries with \"app\": true in shelf.json are added as apps.".into(),
             }],
             credentials: None,
+            notice: None,
         }
     }
 

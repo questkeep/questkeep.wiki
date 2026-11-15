@@ -6,6 +6,7 @@ after the plugin.
 
 **Sections:** [General](#general) · [Appearance](#appearance) ·
 [Stores and accounts](#stores-and-accounts) · [Categories](#categories) ·
+[Combined groups](#combined-groups) ·
 [Completion statuses](#completion-statuses) · [Artwork](#artwork) · [Metadata](#metadata) ·
 [Price comparison](#price-comparison) · [Plugins](#plugins) · [Backups](#backups) ·
 [Updates](#updates) · [About](#about)
@@ -59,6 +60,11 @@ Store plugins can add their own options.
 
 Add, rename, reorder, merge and delete categories; set up automatic categories with the wand
 button. See [Categories](Categories).
+
+## Combined groups
+
+Every combined group, listed under its grouping (Genre, Store…), with **Edit…** and **Split up**.
+New ones are made in a grouped view, see [Combining groups](Browsing-Your-Library#combining-groups).
 
 ## Completion statuses
 

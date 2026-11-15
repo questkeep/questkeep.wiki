@@ -116,6 +116,9 @@ SteamVR) are left out; software is marked as an app.
   launcher's library, where you choose Uninstall. (Standalone Legendary on Linux uninstalls
   directly.)
 - Game ids are the same on Windows and Linux.
+- Installed games are read from the launcher's install records. Newer launchers keep a second
+  list, which Questkeep also reads, so games are found even when the launcher couldn't write its
+  usual one.
 
 ## GOG
 
@@ -162,8 +165,9 @@ need to be running).
 
 - **Owned games:** **Sign in** (EA's website sign-in; tick "Remember me").
 - EA provides no details or artwork: IGDB and SteamGridDB fill in.
-- Games start from their own executable (they may hand over to the EA app). **Install** and
-  **Uninstall** go through the EA app.
+- Games start from their own executable (they may hand over to the EA app). **Install** goes
+  through the EA app; **Uninstall** runs EA's uninstaller, which asks for administrator rights
+  (Windows shows its usual prompt).
 - No playtime import.
 
 ## Battle.net
@@ -171,7 +175,8 @@ need to be running).
 **Windows only.** Finds installed games.
 
 - **Owned games:** **Sign in** (Battle.net's website sign-in). Classic games with CD keys are left
-  out.
+  out. Battle.net signs you out after a while (the store's row in Settings says so too): sign in
+  again when newly bought games are missing.
 - Box art comes from Battle.net; details from IGDB if you have a key.
 - **Install** opens the game in Battle.net; **Uninstall** runs Blizzard's uninstaller.
 - No playtime import.
@@ -183,7 +188,8 @@ need to be running).
 - **Owned games:** on Windows **Sign in** (this registers your PC as an Amazon Games device);
   on Linux Heroic's library is used. Prime Gaming in-game loot is left out.
 - No game details from Amazon: IGDB and SteamGridDB fill in.
-- **Uninstall** opens the Amazon Games app.
+- **Uninstall** runs the game's own Amazon uninstaller, which asks to confirm (if it can't be
+  found, Questkeep opens the Amazon Games app instead).
 
 ## Prism Launcher (Minecraft)
 

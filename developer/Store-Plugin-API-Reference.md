@@ -209,13 +209,15 @@ fn settings(&self) -> StoreSettings {
             hint: "Also add demo versions.".into(),
         }],
         credentials: None,
+        notice: None,
     }
 }
 ```
 
 An option is a checkbox; its value arrives in `config` as `true` when ticked and is missing
 otherwise. Changing an option syncs the store again. `credentials` (a key or account form) are
-**not available to plugin stores** yet and are dropped.
+**not available to plugin stores** yet and are dropped. `notice` is a line of text shown above the options, for something users should know
+about the store (e.g. that its sign-in does not last).
 
 ## `ProviderError`
 

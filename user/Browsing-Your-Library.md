@@ -115,6 +115,22 @@ store order, categories and completion statuses the order you gave them in Setti
 - **Show groups as a list** (in the Group by menu) puts the groups in a list on the left: click a
   group to see only its games.
 
+### Combining groups
+
+Several groups can be shown as one, e.g. **Shooters** for the genres FPS and TPS. Right-click a
+group's header or its entry in the group list (or press the **Menu** key / **Shift+F10** on it)
+and choose **Combine with other groups…**. **Combine groups…** in the Group by menu lists every
+combined group of the current grouping, with **Edit…** and **Split up** for each and a button to
+combine more. Tick the groups, give the combined group a name and save. A game in several of them is listed
+once.
+
+A combination belongs to the grouping, not to the view: every view grouped by genre shows
+"Shooters", which the dialog points out. Right-click a combined group for **Edit combined
+group…** (rename it, add or remove groups) or **Split up**. All combined groups, of every
+grouping, are also listed in [Settings → Combined groups](Settings-Reference#combined-groups).
+
+![The Combine groups dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/combine-groups.png)
+
 ![A view grouped by store](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/grouped-by-store.png)
 
 ## Columns (list layout)
