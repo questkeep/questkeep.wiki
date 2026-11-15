@@ -37,6 +37,7 @@ an installed Questkeep. To keep your real library out of it, put an empty `porta
 | Build a release bundle | `pnpm build` |
 | **All quality gates** | `pnpm check` |
 | Format, then check | `pnpm fix` |
+| Remove stale build output (needs `cargo install cargo-sweep`) | `pnpm clean:stale` |
 | Add a changeset | `pnpm changeset add <major\|minor\|patch> "summary"` |
 | Show the next version | `pnpm changeset status` |
 | List installed Steam games (dev tool) | `cargo run -p questkeep-store-steam --example scan_steam` |
@@ -47,6 +48,12 @@ UI-only commands run from `ui/`: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm 
 `pnpm check` runs, in order: rustfmt, clippy (`-D warnings`), `cargo test --workspace`, oxfmt,
 oxlint, `tsc --noEmit`, vitest and the release-script tests. CI runs the same on Windows and
 Ubuntu and then builds the app. Run it before every commit.
+
+Cargo never cleans `target/` by itself, so it keeps every old build and can grow to hundreds of
+GB. With [cargo-sweep](https://github.com/holmgr/cargo-sweep) installed, `pnpm check` ends by
+removing build output of uninstalled toolchains and anything no build used for 7 days; run
+`pnpm clean:stale` to do only that. Debug builds also keep debug info small: file and line
+numbers for Questkeep's own crates, none for dependencies.
 
 ## Release builds
 
