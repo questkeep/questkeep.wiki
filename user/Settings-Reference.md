@@ -64,7 +64,8 @@ button. See [Categories](Categories).
 ## Combined groups
 
 Every combined group, listed under its grouping (Genre, Store…), with **Edit…** and **Split up**.
-New ones are made in a grouped view, see [Combining groups](Browsing-Your-Library#combining-groups).
+To add one, pick a grouping and choose **Combine groups…**: the dialog offers the groups of the
+whole library, not just one view. See also [Combining groups](Browsing-Your-Library#combining-groups).
 
 ## Completion statuses
 
