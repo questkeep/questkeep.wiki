@@ -26,7 +26,6 @@ the command bar). Games you start elsewhere are not touched.
 
 ## Settings → Scripts
 
-<!-- SCREENSHOT: images/settings-scripts.png — Settings → Scripts with the three lists (Before a game starts, After a game closes, Actions), a few scripts with their badges, and the striped "Game's own pre scripts" row -->
 ![Settings, Scripts](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/settings-scripts.png)
 
 The section has three lists: **Before a game starts**, **After a game closes** and **Actions**.
@@ -46,7 +45,6 @@ Actions are listed with the game's own first, then the global and filtered ones 
 
 **Add pre script** (or post script, or action) opens the script dialog.
 
-<!-- SCREENSHOT: images/script-dialog.png — the script dialog for a PowerShell pre script: name, Runs, For, "What it runs" = Script with the editor, the Advanced section open, and the Variables panel -->
 ![The script dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/script-dialog.png)
 
 | Field | |
@@ -121,7 +119,6 @@ again. Closing the dialog stops a run that is still going.
 **Run now for a game…** in a script's menu runs the saved script for a game you choose, like a
 launch would (with its options); failures show in the [notification bell](Notifications).
 
-<!-- SCREENSHOT: images/script-run-output.png — the script dialog with the Run output popover open: a few lines of output, one red error line, "Exit code 1" -->
 ![The output of a run from the script dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/script-run-output.png)
 
 ## Variables

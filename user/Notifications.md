@@ -4,7 +4,6 @@ Questkeep does a lot while its window is closed or a game is running: syncing, r
 closing launchers. When something goes wrong there, you'd never see a short pop-up. So problems
 are collected in the **notification bell**, at the top right of the title bar.
 
-<!-- SCREENSHOT: images/notification-bell.png — the title bar's bell with an unread badge and its open popover showing an error with an "Open log" button and a warning -->
 ![The notification bell](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/notification-bell.png)
 
 ## The bell
