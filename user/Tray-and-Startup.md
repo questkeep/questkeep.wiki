@@ -19,6 +19,10 @@ The settings for this are in **Settings → General → Window and tray**:
 | Start Questkeep when I sign in to my computer | Off |
 | Start minimized to the tray | On (only when started with your computer) |
 
+## While a game runs
+
+In [Settings → General → When a game starts](Settings-Reference#general), Questkeep can **minimize** or **hide itself to the tray** when a game starts from Questkeep, and **bring itself back** when the game closes. Hiding never quits Questkeep, so playtime is still tracked. Errors that happen meanwhile wait in the [notification bell](Notifications) and show as system notifications.
+
 ## The tray menu
 
 ![The tray popup on Windows](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/tray-popup.png)

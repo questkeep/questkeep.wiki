@@ -6,7 +6,7 @@ Right-click a game (or press the Menu key or Shift+F10) for everything you can d
 
 **Play** (or Install), **Play with** (other profiles), **Open game page** · **Add to favorites**,
 **Completion status**, **Categories**, **Edit…** (F2) · **Refresh metadata**, **Combine with
-another game…**, **Mark as app**, **Hide** (Del) · **Open install folder**, **Show in {store}**,
+another game…**, **Mark as app**, **Hide** (Del) · **Actions** (your [scripts](Game-Scripts#actions)) · **Open install folder**, **Show in {store}**,
 **Uninstall…**, **Remove from library…**
 
 Plugins can add their own entries.
@@ -39,9 +39,13 @@ for Prism Launcher.
 
 ## Editing a game
 
-**Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has six sections (games added by hand also have **Setup**: executable, arguments, working directory and the
-metadata match). Every change, images and launch profiles included, is applied when you press
-**Save**; **Cancel** drops them.
+**Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has seven sections: General, Details, Links, Launch profiles, Playtime tracking, Images
+and Scripts (games added by hand also have **Setup**: executable, arguments, working directory and
+the metadata match). Every change, images and launch profiles included, is applied when you press
+**Save**.
+
+**Unsaved changes.** **Cancel** drops them without asking. **Esc** and a click outside the dialog
+ask first: **Save**, **Discard** or **Keep editing**. Without changes, they just close the dialog.
 
 ![The Edit game dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/edit-game.png)
 
@@ -96,6 +100,17 @@ EXE or DLL), **Reset**, **Remove**. Your images are never replaced by downloads.
 SteamGridDB (with a key) and a **Web** image search. Choose one and **Use this image**.
 
 ![The image picker](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/image-picker.png)
+
+### Scripts
+
+The scripts that belong to this game ([pre, post and action scripts](Game-Scripts)), with **Add script**.
+
+- **Run global scripts for this game** (on by default): turn it off to keep the global and filtered
+  scripts from running for this game. Its own scripts still run.
+- **Scripts that apply** lists every script that runs for the game, in the order they run, the
+  game's own scripts among them.
+- **Open in Settings** opens Settings → Scripts. With unsaved changes, Questkeep asks first: **Save
+  and open**, **Discard and open** or **Cancel**.
 
 ## Favorites, hiding and removing
 

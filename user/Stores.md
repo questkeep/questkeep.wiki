@@ -81,6 +81,40 @@ in…** button, and the sync button gets a yellow dot.
 After a sync, a message sums up what changed ("Sync finished: 3 added, 12 updated"). Covers and
 details are then downloaded in the background; the sync button shows what's going on.
 
+### Closing a store's launcher after playing
+
+Store apps like Steam or the Epic launcher keep running after you quit a game. Stores that can be
+closed show a setting in their row (**Show settings**): **Close {store} after playing**.
+
+| Choice | Meaning |
+|---|---|
+| **Never** | The default: Questkeep leaves the launcher alone |
+| **Always** | Close the launcher after the game |
+| **Only if it wasn't running when the game started** | Close it only when Questkeep's launch is what started it |
+
+How each launcher is closed:
+
+| Store | How |
+|---|---|
+| Steam, GOG Galaxy, Battle.net | Told to shut down with the launcher's own clean shutdown command, so cloud saves can finish. Never ended by force. |
+| Ubisoft Connect, Amazon Games, EA app | Asked to close. If it is still running after 2 minutes, it is ended by force. |
+| Epic Games | Ended right away: the Epic launcher has no clean way to quit. |
+| Prism Launcher, Xbox, games added by hand | No setting. |
+
+Good to know:
+
+- This only happens for games **started from Questkeep**, and only when the game really ran. If it
+  never started (a failed launch, a timeout), the launcher stays open: you may still be signing
+  in or updating.
+- Questkeep waits a little after the game closes, and skips short sessions. Both are set in
+  [Settings → General → After playing](Settings-Reference#general): **Wait before closing store
+  launchers** (60 seconds) and **Don't close launchers after sessions shorter than** (2 minutes).
+- The launcher is **never closed while another game of the same store is running**, whether you
+  started it from Questkeep or not. A game of that store starting during the wait cancels the
+  closing.
+- [Post scripts](Game-Scripts) run before the wait starts.
+- If closing fails, a warning lands in the [notification bell](Notifications).
+
 ---
 
 ## Steam

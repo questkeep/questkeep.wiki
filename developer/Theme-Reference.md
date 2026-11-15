@@ -71,6 +71,7 @@ result doesn't suit your palette.
 |---|---|
 | Status | `--qk-color-danger`, `-danger-soft`, `-success`, `-success-soft`, `-warn`, `-warn-soft`, `-warn-border`, `-warn-hover`, `-star` (favorites), `-running`, `-play`, `-play-hover` |
 | Time to beat | `--qk-color-ttb-main`, `-ttb-extra`, `-ttb-complete` |
+| Script output | The 16 terminal colors scripts can use (ANSI escape codes): `--qk-color-ansi-black`, `-ansi-red`, `-ansi-green`, `-ansi-yellow`, `-ansi-blue`, `-ansi-magenta`, `-ansi-cyan`, `-ansi-white` and the same with `-ansi-bright-` (`--qk-color-ansi-bright-red` …); `--qk-ansi-dim-opacity` for dimmed text |
 | Statistics | `--qk-color-series-1` … `-6`, `-series-other`, `--qk-color-heat-0`, `--qk-color-drive-games`, `-drive-other`, `-drive-free` |
 | Game cards | `--qk-color-tile-outline`, `-tile-date-bg`, `-tile-title-fade`, `-tile-quick-scrim`, `--qk-color-title-on-cover`, `--qk-color-hero-button`, `-hero-button-hover` |
 | Placeholder covers | `--qk-placeholder-saturation`, `-light-from`, `-light-to`, `-hue-shift` |

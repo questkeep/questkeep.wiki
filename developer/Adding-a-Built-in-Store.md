@@ -26,7 +26,7 @@ Built-in stores implement the same ideas as plugins, with the richer `LibraryPro
 
 2. **Implement `LibraryProvider`**: id, name, an `icon.svg` next to `src/`, `scan_installed`,
    and what else the store supports (`scan_owned`, `install_action`, `uninstall_action`,
-   `metadata`, `cover_candidates`, `scan_categories`, `launcher`, …).
+   `metadata`, `cover_candidates`, `scan_categories`, `launcher`, `launcher_process`, …).
 3. **Accounts** (optional): an `AccountSession` from the injected `TokenStore`, and a
    `LoginWindow` describing the login page, which navigation carries the code and what to
    capture. The shell draws the window without knowing the store. Signed out, `scan_owned`

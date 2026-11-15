@@ -54,13 +54,18 @@ layout, or full size.
 - A strip with **Playing now** (players online, for Steam games), **Last played**, **Playtime**,
   **Status** (the [completion status](Categories#completion-statuses); click to change it) and the
   **store(s)**.
-- **Favorite** (star), **Hide**, **Edit** (F2) and **More actions**:
+- **Favorite** (star), **Hide**, **Edit** (F2) and **More actions**,
+- your [action scripts](Game-Scripts#actions) as buttons (up to two, with the icon you chose; the
+  rest are under **More scripts**).
+
+More actions:
 
 | More actions | Does |
 |---|---|
 | Refresh metadata | Fetches the game's details again |
 | Refetch artwork | Replaces cover and background with new ones from SteamGridDB (needs a key) |
 | Combine with another game… | Combines it with the same game from another store |
+| Your action scripts | Any action beyond the first two buttons |
 | Open install folder | Opens the folder in your file manager |
 | Show in {store} | Opens the game in the store's app |
 | Uninstall… | Hands the uninstall to the store's app, which asks to confirm |

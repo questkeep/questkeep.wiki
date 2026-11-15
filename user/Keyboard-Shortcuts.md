@@ -11,6 +11,7 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 | **Esc** | Close the open menu, popup or dialog |
 | **Tab** / **Shift+Tab** | Move between controls |
 | **Menu key** or **Shift+F10** | Open the context menu of the focused item |
+| **Ctrl+Shift+N** | Open the [notification bell](Notifications) |
 
 ## Find a game
 
@@ -58,7 +59,7 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 | **Right** / **Left** | Open / close a submenu |
 | **Enter** | Choose |
 | Typing | Narrows search pickers (stores, categories, columns, groups, filter fields) |
-| **Alt+Up** / **Alt+Down** | Move the focused item in reorderable lists: views and sections (Edit views), columns, stores, categories, completion statuses, source priority |
+| **Alt+Up** / **Alt+Down** | Move the focused item in reorderable lists: views and sections (Edit views), columns, stores, categories, completion statuses, source priority, the script lists in Settings → Scripts |
 
 ## Editing
 

@@ -68,6 +68,7 @@ the answers. The id, name, icon and shop URL are fixed while the plugin is loade
 | `has_launcher_pages() -> bool` | `false` | Whether `launcher_page` can work on this PC. |
 | `shop_url() -> Option<String>` | `None` | The store's website (https), offered in the "+" menu. |
 | `launcher() -> Option<PlayAction>` | `None` | Opens the store's own launcher (tray, apps menu). Must be cheap. |
+| `launcher_process() -> Option<LauncherProcess>` | `None` | The launcher as a running program and how to close it. When set, the store's row in Settings offers "Close … after playing" (see [`LauncherProcess`](#launcherprocess)). Must be cheap. |
 | `is_installed() -> bool` | `launcher().is_some()` | Whether the store's client is on this PC. Stores that aren't installed are not synced, unless `has_owned_source`. A store without a client that reads files returns `true`. |
 | `settings() -> StoreSettings` | none | The store's options (switches), shown in its row of Settings → Stores and accounts. |
 | `add_game_options() -> Vec<AddGameOption>` | none | Extra entries in the "+" menu (e.g. "New Minecraft instance"). |
@@ -165,6 +166,37 @@ All in `questkeep_plugin_sdk::model`, serde-serializable.
 
 URI launches wait up to 90 seconds for a matching process to appear. Questkeep polls every 2
 seconds while a game runs.
+
+### `LauncherProcess`
+
+What Questkeep needs to close the store's launcher after a game ("Close launcher after playing"):
+
+```rust
+use questkeep_plugin_sdk::model::{LauncherClose, LauncherProcess, PlayAction};
+
+fn launcher_process(&self) -> Option<LauncherProcess> {
+    Some(LauncherProcess {
+        // Executable file names that mean "the launcher is open" (case-insensitive).
+        process_names: vec!["MyLauncher.exe".into()],
+        close: LauncherClose::Command(PlayAction {
+            args: Some("--quit".into()),
+            ..PlayAction::file(r"C:\Program Files\MyLauncher\MyLauncher.exe")
+        }),
+    })
+}
+```
+
+`close` is one of:
+
+| Variant | What happens |
+|---|---|
+| `Command(PlayAction)` | The launcher's own clean exit (an executable with arguments, or a URI). Never followed by force. Prefer this when the launcher has one. |
+| `CloseWindows { process_names }` | Its windows are asked to close (`process_names` empty: all of the launcher's); still running after 2 minutes, it is ended by force. |
+| `ForceQuit` | Ended right away; only for launchers with no clean way to quit. |
+
+Return `None` when the launcher isn't installed. Questkeep waits a while after the game closes (60
+seconds by default) so cloud saves can finish, skips short sessions, and never closes the launcher
+while another game of the store runs.
 
 ### `GameMetadata`
 
@@ -287,7 +319,7 @@ another language that targets the WebAssembly component model): the component im
 world in [`wit/plugin.wit`](https://github.com/MaSch0212/questkeep/blob/main/crates/questkeep-plugin-sdk/wit/plugin.wit).
 
 - `describe() -> string`: a JSON `ProviderDescriptor` (id, name, icon, the capability flags,
-  shop URL, launcher, installed, settings, add-game options).
+  shop URL, launcher, launcher process, installed, settings, add-game options).
 - `call(method, args) -> result<string, provider-error>`: `method` is the provider method in
   snake_case (`scan_installed`, `metadata`, …), `args` a JSON object with `config`, `gameId`,
   `args` or `optionId` as the method needs; the answer is the JSON of the return value.

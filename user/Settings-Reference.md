@@ -5,7 +5,7 @@ Most settings take effect immediately. Plugins with settings add a section of th
 after the plugin.
 
 **Sections:** [General](#general) · [Appearance](#appearance) ·
-[Stores and accounts](#stores-and-accounts) · [Categories](#categories) ·
+[Stores and accounts](#stores-and-accounts) · [Scripts](#scripts) · [Categories](#categories) ·
 [Combined groups](#combined-groups) ·
 [Completion statuses](#completion-statuses) · [Artwork](#artwork) · [Metadata](#metadata) ·
 [Price comparison](#price-comparison) · [Plugins](#plugins) · [Backups](#backups) ·
@@ -29,6 +29,14 @@ after the plugin.
 | Minimize to the tray | Off | |
 | Start Questkeep when I sign in to my computer | Off | |
 | Start minimized to the tray | On | Only when started with your computer |
+| **When a game starts** | | Only for games started from Questkeep |
+| When a game starts | Do nothing | **Do nothing**, **Minimize Questkeep** or **Hide Questkeep to the tray**. It happens when Questkeep sees the game running, not on Play, so a store's sign-in or update prompt isn't hidden. Hiding to the tray never quits Questkeep, so playtime keeps being tracked |
+| Bring Questkeep back when the game closes | Off | Without taking focus; with several games running, after the last one closes. Needs a choice other than Do nothing |
+| **After playing** | | |
+| Wait before closing store launchers | 60 seconds | Gives cloud saves time to finish |
+| Don't close launchers after sessions shorter than | 2 minutes | Which launchers are closed is set per store, see [Stores](Stores#closing-a-stores-launcher-after-playing) |
+| **Notifications** | | See [Notifications](Notifications) |
+| Show system notifications while Questkeep is in the background | On | Errors and warnings, while the window is minimized or in the tray. They always stay in the bell |
 | **Start page** | | |
 | Show the start page | On | **Home** in the sidebar |
 | Show the statistics page | On | **Statistics** in the sidebar |
@@ -54,7 +62,13 @@ the stores. See [Connecting your stores](Stores).
 | Ubisoft Connect | Import Ubisoft Connect games that are not installed | Off |
 | Steam | Steam Web API key (instead of signing in) | Not set |
 
+Stores whose launcher can be closed also have **Close {store} after playing**: **Never** (default), **Always** or **Only if it wasn't running when the game started**. See [Closing a store's launcher](Stores#closing-a-stores-launcher-after-playing).
+
 Store plugins can add their own options.
+
+## Scripts
+
+Scripts that run before and after games, and actions: three lists (**Before a game starts**, **After a game closes**, **Actions**) with **Add pre script**, **Add post script** and **Add action**. Drag rows, or use Alt+Up / Alt+Down, to change the order; the striped **Game's own pre scripts** / **post scripts** row marks where the scripts of each game's Edit dialog run. See [Game scripts](Game-Scripts).
 
 ## Categories
 

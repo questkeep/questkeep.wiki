@@ -21,6 +21,7 @@ games, and making the app your own.
 | **[Search and filters](Search-and-Filters)** | Finding a game in a second, and filters for everything else |
 | **[Playing and the game page](Game-Page)** | Play, install, uninstall, everything the game page shows, playtime tracking |
 | **[Managing games](Managing-Games)** | Adding games by hand, editing details and images, launch profiles, combining a game from several stores, hiding, removing, working on many games at once |
+| **[Game scripts](Game-Scripts)** | Run programs and scripts before and after games, and as actions, with everything about the game as variables |
 | **[Categories](Categories)** | Your own categories, automatic categories, completion statuses |
 | **[Statistics](Statistics)** | Your playtime, habits, drives and PC at a glance |
 
@@ -29,6 +30,7 @@ games, and making the app your own.
 | | |
 |---|---|
 | **[Tray and startup](Tray-and-Startup)** | Keeping Questkeep in the tray, starting with your PC, the tray popup |
+| **[Notifications](Notifications)** | The bell for errors and warnings, and system notifications |
 | **[Appearance and themes](Appearance-and-Themes)** | Light and dark mode, the built-in themes, creating your own theme |
 | **[Using plugins](Using-Plugins)** | Installing plugins that add stores, features and themes |
 
