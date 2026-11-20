@@ -21,7 +21,7 @@ plugins of the Questkeep plugin registry. You can also install a plugin from a f
 registry at [github.com/questkeep/plugins](https://github.com/questkeep/plugins). Every listed
 plugin was reviewed before it was added.
 
-<!-- SCREENSHOT: images/plugin-browser.png — the Plugin browser dialog with the search box, the chips Store/Extension/Theme/Installed/Updates, and a few plugin cards with their badges -->
+![The plugin browser](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/plugin-browser.png)
 
 - **Search** box: finds plugins by name, author or tag. **Esc** clears the search.
 - **Filter chips**: **Store**, **Extension** and **Theme** (what a plugin brings), **Installed**
@@ -30,7 +30,7 @@ plugin was reviewed before it was added.
   **Pinned** and **Update available**. A card greyed out with "Not compatible" means no version
   of it runs in this Questkeep. Arrow keys move between the cards, Enter opens one.
 
-<!-- SCREENSHOT: images/plugin-browser-detail.png — a plugin's page in the plugin browser: header with badges, license and repository, and the Versions list with Install, Update and Show all versions -->
+![A plugin in the plugin browser, with its versions](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/plugin-browser-detail.png)
 
 A plugin's page shows its description, license, repository and homepage, and its **Versions**,
 newest first. Each version shows its release date, download size and **What changed** notes, and
@@ -89,7 +89,7 @@ When updates are found:
   It has one row per plugin, with its icon, its name, the version change (for example
   `0.1.0 → 0.2.0`), its **What changed** notes and an **Update** button.
 
-<!-- SCREENSHOT: images/plugin-updates.png — the Plugin updates dialog with two plugin rows (each with icon, name, version change, What changed notes and an Update button), and one row marked "Needs your review: asks for a web access to …" with its own Update button; the Update all button at the bottom -->
+![The Plugin updates dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/plugin-updates.png)
 
 - **Update all** installs every update that asks for nothing new. Questkeep downloads and checks
   each update first, then asks you once to confirm, and installs them one after the other. A failure
@@ -178,7 +178,7 @@ folder or a library of ROMs. Such a plugin asks for a folder and leaves the plac
   Before anything is installed, Questkeep checks the chosen folders. A folder it refuses (see below)
   stops the install with the reason, and an installed copy of the plugin stays as it was.
 
-<!-- SCREENSHOT: images/plugin-folders-install.png — the install dialog of a plugin with two folders: the Choose the folders block with each row's label, hint and "Default: …" or chosen path, one row showing the red "This folder was not found" note, the Choose… and Use default buttons, and the "You can install anyway" note under a row that is not set -->
+![Choosing a plugin's folders while installing it](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/plugin-folders-install.png)
 
 - **Later**, go to **Settings → Plugins**. The plugin's row has a **Folders** block with
   one entry per folder:
@@ -189,7 +189,7 @@ folder or a library of ROMs. Such a plugin asks for a folder and leaves the plac
   - **Choose…** to pick the folder. The plugin's stores are then scanned again;
   - **Use default** (shown once you have chosen a folder) to go back to the default.
 
-<!-- SCREENSHOT: images/plugin-folders.png — the Folders block of a plugin in Settings → Plugins: two folders, each with its label, hint and path line ("Default: …" or "Not set"), and the Choose… and Use default buttons -->
+![A plugin's folders in Settings → Plugins](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/plugin-folders.png)
 
 The plugin can only **read** such a folder, never write to it, and it cannot choose or change the
 folder itself. It sees only what you gave it.
