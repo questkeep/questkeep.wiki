@@ -3,7 +3,7 @@
 **Statistics** in the sidebar shows what Questkeep knows about your playing. (It can be turned
 off in Settings → General → Start page.)
 
-![The statistics page](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/statistics.png)
+![The statistics page](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/statistics.png)
 
 | Part | Shows |
 |---|---|

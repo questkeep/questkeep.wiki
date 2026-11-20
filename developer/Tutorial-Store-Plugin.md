@@ -51,7 +51,7 @@ publish = false
 crate-type = ["cdylib"]          # a WebAssembly component, not a Rust library
 
 [dependencies]
-questkeep-plugin-sdk = { git = "https://github.com/MaSch0212/questkeep", tag = "v0.6.0" }
+questkeep-plugin-sdk = { git = "https://github.com/questkeep/questkeep", tag = "v0.6.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
@@ -178,7 +178,7 @@ A store sees a small file system:
 |---|---|---|
 | `/plugin` | The installed copy of the plugin folder | read-only |
 | `/data` | The plugin's own folder, `<data>/plugin-data/shelf/` on the PC, kept across updates and reloads | read and write |
-| your choice | Folders declared under `permissions.read` (see the [next tutorial](Tutorial-Store-Plugin-Advanced)) | read-only |
+| your choice | Folders declared under `permissions.read`, or under `permissions.folders` for a folder the user chooses (see the [next tutorial](Tutorial-Store-Plugin-Advanced)) | read-only |
 
 Everything else (other files, environment variables, sockets) does not exist for the plugin.
 Plain `std::fs` works on these paths.
@@ -361,7 +361,7 @@ impl Provider for Shelf {
   missing otherwise.
 - Changing an option syncs the store again.
 
-![The Shelf store with its option](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/tutorial-store-option.png)
+![The Shelf store with its option](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/tutorial-store-option.png)
 
 ## 6. Metadata, links and covers
 
@@ -672,5 +672,5 @@ export_provider!(Shelf);
 - [A store for a real launcher](Tutorial-Store-Plugin-Advanced): read a launcher's files from
   outside the sandbox, call a web API, install and uninstall games, categories, unit tests.
 - [Store plugin API reference](Store-Plugin-API-Reference): every `Provider` method and model type.
-- The [`example-store`](https://github.com/MaSch0212/questkeep/tree/main/examples/plugins/example-store)
+- The [`example-store`](https://github.com/questkeep/questkeep/tree/main/examples/plugins/example-store)
   in the repository.

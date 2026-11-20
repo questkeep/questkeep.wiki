@@ -26,7 +26,7 @@ view, hidden games and apps included. Press **Ctrl+K** from anywhere to jump int
 
 In a narrow window the box becomes a magnifier button that opens it as a popup.
 
-![Find a game](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/find-a-game.png)
+![Find a game](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/find-a-game.png)
 
 ## The filter box (Ctrl+F)
 
@@ -42,7 +42,7 @@ The filter box is never saved with a view and is cleared when you switch to anot
 are active. Every change applies at once, as an unsaved change to the view
 ([saving views](Browsing-Your-Library#changing-a-view-and-saving-it)).
 
-![The filter panel](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/filters-panel.png)
+![The filter panel](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/filters-panel.png)
 
 ### Quick filters
 

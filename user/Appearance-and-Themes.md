@@ -2,7 +2,7 @@
 
 Everything about Questkeep's look is in **Settings → Appearance**.
 
-![Settings → Appearance](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/settings-appearance.png)
+![Settings → Appearance](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-appearance.png)
 
 ## Mode
 
@@ -49,7 +49,7 @@ theme defaults** all of them. Options are remembered per theme.
 **Create theme…** (or **Customize…** on any theme) opens the **theme editor**, a panel next to
 the app. The app stays usable while it's open, and every change shows at once.
 
-![The theme editor](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/theme-editor.png)
+![The theme editor](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/theme-editor.png)
 
 - **Name** and **Based on**: your theme starts as a copy of another theme, options included.
 - **Mode being edited**: Light or Dark. By default, colors and shadows change in that mode only and

@@ -56,17 +56,17 @@ Right-click a view for **Rename**, **Change icon**, **Duplicate** and **Delete v
 Click **Done** when you're finished. Every change is saved right away. The last view can't be
 deleted.
 
-![Editing views](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/sidebar-edit.png)
+![Editing views](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/sidebar-edit.png)
 
 ## Layouts
 
 The three buttons at the right of the toolbar switch the open view's layout:
 
-![Grid layout](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/layout-grid.png)
+![Grid layout](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/layout-grid.png)
 
-![List layout](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/layout-list.png)
+![List layout](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/layout-list.png)
 
-![Details layout](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/layout-detail.png)
+![Details layout](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/layout-detail.png)
 
 | Layout | What you see |
 |---|---|
@@ -133,9 +133,9 @@ A combination belongs to the grouping, not to the view: every view grouped by ge
 group…** (rename it, add or remove groups) or **Split up**. All combined groups, of every
 grouping, are also listed in [Settings → Combined groups](Settings-Reference#combined-groups).
 
-![The Combine groups dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/combine-groups.png)
+![The Combine groups dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/combine-groups.png)
 
-![A view grouped by store](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/grouped-by-store.png)
+![A view grouped by store](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/grouped-by-store.png)
 
 ## Columns (list layout)
 

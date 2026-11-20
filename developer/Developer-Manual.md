@@ -39,13 +39,18 @@ When something does not work, see [Debugging plugins](Debugging-Plugins). When i
 ### Examples in the repository
 
 The repository has one complete example per kind in
-[`examples/plugins`](https://github.com/MaSch0212/questkeep/tree/main/examples/plugins):
+[`examples/plugins`](https://github.com/questkeep/questkeep/tree/main/examples/plugins):
 
 | Example | What it shows |
 |---|---|
-| [`example-theme`](https://github.com/MaSch0212/questkeep/tree/main/examples/plugins/example-theme) | "Arcade": a palette per mode, a color, a toggle and a select option, an image file, the sidebar moved to the right |
-| [`example-extension`](https://github.com/MaSch0212/questkeep/tree/main/examples/plugins/example-extension) | Every part of the extension API in one plain JavaScript file |
-| [`example-store`](https://github.com/MaSch0212/questkeep/tree/main/examples/plugins/example-store) | A store that reads `games.json`: scans, a store option, metadata, covers, logging |
+| [`example-theme`](https://github.com/questkeep/questkeep/tree/main/examples/plugins/example-theme) | "Arcade": a palette per mode, a color, a toggle and a select option, an image file, the sidebar moved to the right |
+| [`example-extension`](https://github.com/questkeep/questkeep/tree/main/examples/plugins/example-extension) | Every part of the extension API in one plain JavaScript file |
+| [`example-store`](https://github.com/questkeep/questkeep/tree/main/examples/plugins/example-store) | A store that reads `games.json`: scans, a store option, metadata, covers, logging |
+
+To start your own plugin, use the [plugin template](https://github.com/questkeep/plugin-template)
+rather than copying an example: it is a GitHub template that asks which kinds you need and sets up
+the files, tests and release workflow for them ([Start from the template](Plugin-Basics#start-from-the-template)).
+For a complete real store, see [questkeep/plugin-bsmanager](https://github.com/questkeep/plugin-bsmanager).
 
 ## Working on Questkeep
 
@@ -56,7 +61,7 @@ The repository has one complete example per kind in
   rather than in a plugin
 
 The repository's own documentation goes deeper:
-[`AGENTS.md`](https://github.com/MaSch0212/questkeep/blob/main/AGENTS.md) (commands, module
+[`AGENTS.md`](https://github.com/questkeep/questkeep/blob/main/AGENTS.md) (commands, module
 map, conventions),
-[`docs/ARCHITECTURE.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/ARCHITECTURE.md)
-and [`docs/DECISIONS.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/DECISIONS.md).
+[`docs/ARCHITECTURE.md`](https://github.com/questkeep/questkeep/blob/main/docs/ARCHITECTURE.md)
+and [`docs/DECISIONS.md`](https://github.com/questkeep/questkeep/blob/main/docs/DECISIONS.md).

@@ -3,7 +3,7 @@
 Everything about using Questkeep: installing it, connecting your stores, finding and playing your
 games, and making the app your own.
 
-![Questkeep's main window](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/overview-library.png)
+![Questkeep's main window](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/overview-library.png)
 
 ## Getting started
 

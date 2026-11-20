@@ -4,14 +4,14 @@ Thanks for wanting to help! Bug reports, ideas and pull requests are welcome.
 
 ## Reporting bugs and ideas
 
-Open an [issue](https://github.com/MaSch0212/questkeep/issues). For bugs, include:
+Open an [issue](https://github.com/questkeep/questkeep/issues). For bugs, include:
 
 - the Questkeep version (Settings → About) and your system (Windows 11, Ubuntu 24.04, …),
 - what you did, what you expected and what happened,
 - the relevant part of the log (`<data>/logs/`, opened from Settings → About).
 
 Ideas that are already planned are in
-[`docs/ROADMAP.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/questkeep/questkeep/blob/main/docs/ROADMAP.md).
 
 ## Making a change
 
@@ -56,7 +56,7 @@ Ideas that are already planned are in
 `minimumReleaseAge`, Cargo's `min-publish-age`).
 
 **Decisions** that aren't obvious get a line or two in
-[`docs/DECISIONS.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/DECISIONS.md).
+[`docs/DECISIONS.md`](https://github.com/questkeep/questkeep/blob/main/docs/DECISIONS.md).
 
 ## Translations
 
@@ -68,9 +68,9 @@ every key. To add a language, add it to `ui/src/i18n/index.ts` and to every file
 
 Releases are cut by the maintainer with the manual Release workflow, which turns the pending
 changesets into the version and the release notes. See
-[`docs/RELEASING.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/RELEASING.md).
+[`docs/RELEASING.md`](https://github.com/questkeep/questkeep/blob/main/docs/RELEASING.md).
 
 ## License
 
 By contributing you agree that your contribution is licensed under the
-[MIT license](https://github.com/MaSch0212/questkeep/blob/main/LICENSE).
+[MIT license](https://github.com/questkeep/questkeep/blob/main/LICENSE).

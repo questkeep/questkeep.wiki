@@ -10,6 +10,7 @@ once before the tutorials.
 ```
 my-plugin/
 ├─ plugin.json      ← required: who the plugin is and what it brings
+├─ icon.svg         ←   the plugin's icon in Settings → Plugins (optional)
 ├─ theme.css        ← a theme (optional)
 ├─ main.js          ← an extension (optional)
 ├─ style.css        ←   … and its styles (optional)
@@ -56,6 +57,36 @@ from the start:
 - **Paths** are relative to the plugin folder, use forward slashes and must stay inside the
   folder.
 
+## Start from the template
+
+The quickest start is the **plugin template**, a GitHub template repository at
+[questkeep/plugin-template](https://github.com/questkeep/plugin-template). It gives you a working,
+tested and releasable plugin of the kinds you choose: a **store** (Rust, compiled to WebAssembly),
+an **extension** (plain JavaScript) or a **theme** (CSS).
+
+1. On GitHub, click **Use this template** (**Create a new repository**), then clone the new
+   repository. You need [Node.js](https://nodejs.org) 24 or newer; for a store also
+   [Rust](https://rustup.rs) and `rustup target add wasm32-wasip2`.
+2. Run init in the clone, with the id, the display name and the kinds:
+
+   ```sh
+   npm run init -- my-cool-plugin "My Cool Plugin" --kinds store,extension
+   # or: node scripts/init.mjs my-cool-plugin "My Cool Plugin" --kinds store,extension
+   ```
+
+   Leave the arguments out and it asks for them. `--kinds` takes `store`, `extension` and `theme`,
+   comma separated (default `store`). `--author`, `--description` and `--repo` fill in the rest,
+   `--yes` takes the defaults without asking, and `--dry-run` shows what would change first. Init
+   rewrites `plugin.json`, the registry listing, the docs and the workflows, deletes the files of
+   the kinds you did not choose, and then removes itself.
+3. Look at what you got (`git status`), then commit and push:
+   `git add -A && git commit -m "chore: initialise the plugin"`.
+
+From there, develop it as described below: **Install from folder…** in **Settings → Plugins**, with
+**Reload on change** turned on. A store needs `npm run build` after each change to its Rust code.
+The template's release workflow builds the zip and prints the registry entry; see
+[Publishing plugins](Publishing-Plugins).
+
 ## Installing, reloading, removing
 
 Everything happens in **Settings → Plugins**, and nothing needs a restart:
@@ -63,6 +94,7 @@ Everything happens in **Settings → Plugins**, and nothing needs a restart:
 | Action | What happens |
 |---|---|
 | **Install from folder…** / **Install from file…** | Questkeep shows what the plugin brings and asks. Then it **copies** the plugin to its data folder (`<data>/plugins/<id>/`), remembers where it came from, enables and loads it. Installing the same id again is an update. |
+| **Browse plugins…** | Opens the plugin registry. A listed version is downloaded, checked against its hash, and installed after the same dialog. Publishing there: [Publishing plugins](Publishing-Plugins#listing-in-the-registry). |
 | **Reload** | Copies the plugin from its source again and restarts it. |
 | **Reload on change** | Reloads by itself whenever the source folder changes (half a second after the last change; a store's `target/` build folder is ignored). This is what you want while developing. |
 | **Disable** / **Enable** | Unloads the plugin but keeps its files, or loads it again. |

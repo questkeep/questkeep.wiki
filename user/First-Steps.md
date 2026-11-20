@@ -22,11 +22,11 @@ Every step can be skipped, and everything can be changed later in Settings.
    Without an IGDB key, Questkeep asks once more ("Continue without IGDB?") and lists what stays
    empty.
 
-![The setup dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/first-run.png)
+![The setup dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/first-run.png)
 
 ## A tour of the window
 
-![The main window](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/window-tour.png)
+![The main window](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/window-tour.png)
 
 1. Questkeep menu
 2. Back / Forward

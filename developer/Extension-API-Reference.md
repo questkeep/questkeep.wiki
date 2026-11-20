@@ -4,7 +4,7 @@ An extension is the JavaScript part of a plugin: an ES module named by `extensio
 `plugin.json`. Questkeep imports it into its window and calls `activate(api)`.
 
 The authoritative definition of the API, with comments, is
-[`questkeep-plugin.d.ts`](https://github.com/MaSch0212/questkeep/blob/main/examples/plugins/questkeep-plugin.d.ts).
+[`questkeep-plugin.d.ts`](https://github.com/questkeep/questkeep/blob/main/examples/plugins/questkeep-plugin.d.ts).
 Copy it next to your plugin for completion and type checking:
 
 ```js
@@ -249,7 +249,7 @@ const providers = await api.invoke("list_providers");
 
 Calls any command of the app, the same ones Questkeep's own interface uses. Arguments are written
 in camelCase (`{ providerId }`). Rejects with a readable message. The commands are listed in
-[`src-tauri/src/commands.rs`](https://github.com/MaSch0212/questkeep/blob/main/src-tauri/src/commands.rs)
+[`src-tauri/src/commands.rs`](https://github.com/questkeep/questkeep/blob/main/src-tauri/src/commands.rs)
 and their payload types in `ui/src/bindings`. Commands are **not** a stable interface the way
 `api` is; prefer `api` where it covers what you need.
 

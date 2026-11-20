@@ -36,7 +36,7 @@ Games from anywhere else can be [added by hand](Managing-Games#adding-a-game-by-
 
 ## Settings → Stores and accounts
 
-![Stores and accounts](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/settings-stores.png)
+![Stores and accounts](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-stores.png)
 
 Each store has a row with:
 
@@ -77,7 +77,7 @@ in…** button, and the sync button gets a yellow dot.
 - To sync by hand: the **Sync** button in the title bar → **Sync all**, or a store's own button
   there or in Settings.
 
-![The sync panel](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/sync-panel.png)
+![The sync panel](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/sync-panel.png)
 
 After a sync, a message sums up what changed ("Sync finished: 3 added, 12 updated"). Covers and
 details are then downloaded in the background; the sync button shows what's going on.

@@ -45,7 +45,7 @@ and the [tracking settings](Managing-Games#playtime-tracking) of the game.
 The game page shows everything about a game. You see it in the details panel, in the details
 layout, or full size.
 
-![A game page](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/game-page.png)
+![A game page](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/game-page.png)
 
 ### The header
 

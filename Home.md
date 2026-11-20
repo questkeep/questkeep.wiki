@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MaSch0212/questkeep/main/assets/icon.svg" width="96" alt="Questkeep logo">
+  <img src="https://raw.githubusercontent.com/questkeep/questkeep/main/assets/icon.svg" width="96" alt="Questkeep logo">
 </p>
 
 # Welcome to the Questkeep wiki
@@ -55,10 +55,10 @@ For people who make plugins or work on Questkeep itself.
 ## Getting Questkeep
 
 Download the latest version from the
-[releases page](https://github.com/MaSch0212/questkeep/releases/latest). The
+[releases page](https://github.com/questkeep/questkeep/releases/latest). The
 [installation guide](Installation) explains which file to pick.
 
 ## Found a bug or have an idea?
 
-Open an [issue on GitHub](https://github.com/MaSch0212/questkeep/issues). For problems, the
+Open an [issue on GitHub](https://github.com/questkeep/questkeep/issues). For problems, the
 [troubleshooting page](Troubleshooting) explains where the log file is: attaching it helps a lot.

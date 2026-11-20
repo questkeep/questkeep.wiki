@@ -10,7 +10,7 @@ Questkeep writes what it does to a log, one file per day, the last 7 kept:
 | Linux | `~/.local/share/questkeep/logs` |
 
 **Settings → About → Logs directory → Open folder** takes you there. When you
-[report a problem](https://github.com/MaSch0212/questkeep/issues), attach the relevant part of the
+[report a problem](https://github.com/questkeep/questkeep/issues), attach the relevant part of the
 log: it says which version you run and what went wrong.
 
 For more detail, start Questkeep with the environment variable `QUESTKEEP_LOG=debug` (quit it from
@@ -109,6 +109,6 @@ author.
 
 ## Still stuck?
 
-Open an [issue on GitHub](https://github.com/MaSch0212/questkeep/issues) with your Questkeep
+Open an [issue on GitHub](https://github.com/questkeep/questkeep/issues) with your Questkeep
 version (Settings → About), your system, what you did, what you expected, what happened, and the
 log.

@@ -15,7 +15,7 @@ For the example store plugin also: `rustup target add wasm32-wasip2`.
 ## Get it running
 
 ```sh
-git clone https://github.com/MaSch0212/questkeep.git
+git clone https://github.com/questkeep/questkeep.git
 cd questkeep
 pnpm install
 pnpm dev        # runs the app in development mode, with hot reload for the UI
@@ -60,7 +60,7 @@ numbers for Questkeep's own crates, none for dependencies.
 `pnpm build` produces the installers in `target/release/bundle/`: NSIS and MSI on Windows,
 AppImage, deb and rpm on Linux. Updater artifacts (signed for auto-update) are only produced by
 the release workflow, which has the signing key; local builds don't need it. See
-[`docs/RELEASING.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/RELEASING.md).
+[`docs/RELEASING.md`](https://github.com/questkeep/questkeep/blob/main/docs/RELEASING.md).
 
 ## Debugging the running app
 
@@ -72,7 +72,7 @@ the release workflow, which has the signing key; local builds don't need it. See
 - `scripts/dev-hidden.ps1 -Portable` starts a hidden development instance with throwaway data,
   for automated testing without a window. With `-Demo` it shows a made-up library instead
   (for screenshots), see
-  [`docs/screenshots.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/screenshots.md).
+  [`docs/screenshots.md`](https://github.com/questkeep/questkeep/blob/main/docs/screenshots.md).
 - Debug builds have a **Developer** section in Settings (for example to generate a large fake
   library for performance checks).
 

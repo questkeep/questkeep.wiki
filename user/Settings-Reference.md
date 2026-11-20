@@ -135,7 +135,17 @@ Websites that compare game prices across shops (for example IsThereAnyDeal). Eac
 
 ## Plugins
 
-Install, update, disable and remove plugins. See [Using plugins](Using-Plugins).
+Install, update, disable and remove plugins. **Browse plugins…** opens the plugin registry with
+search, versions and updates; see [Using plugins](Using-Plugins#plugin-browser). A plugin that reads
+a folder you choose has a **Folders** block here to set or change that folder; see
+[Folders a plugin asks for](Using-Plugins#folders-a-plugin-asks-for).
+
+**Check for plugin updates** (on by default) looks for new versions of the plugins you installed
+from the registry about 20 seconds after start and then every 12 hours. **Check now** runs the check
+at once, also when the switch is off. When updates are found, an **Updates** button with the number
+of updates opens the Plugin updates dialog; nothing is installed without your confirmation. This is
+separate from the app's own update in [Updates](#updates). See [Updates](Using-Plugins#updates) in
+Using plugins.
 
 ## Backups
 

@@ -10,6 +10,7 @@ order mark is fine). Unknown fields are kept and ignored.
   "version": "1.2.0",
   "description": "What it does, in one sentence.",
   "author": "Your name",
+  "icon": "icon.svg",
   "apiVersion": 1,
 
   "providers": [{ "wasm": "provider.wasm" }],
@@ -47,6 +48,7 @@ order mark is fine). Unknown fields are kept and ignored.
 | `version` | yes | Any text; [semantic versioning](https://semver.org) recommended. Shown to users ("Replaces the installed version 1.1.0"). |
 | `description` | no | One sentence, shown in the install dialog and the plugin's row. |
 | `author` | no | Shown in the plugin's row and on the cards of its themes. |
+| `icon` | no | An `.svg` or `.png` file in the plugin folder, shown in the plugin's row and the install dialog. See [Icon](#icon). |
 | `apiVersion` | yes | `1`. A plugin made for a newer API version than the app supports is refused with a message. |
 | `providers` | no | The plugin's stores. See [stores](#stores). |
 | `permissions` | no | What the stores may reach. See [permissions](#permissions). |
@@ -55,6 +57,30 @@ order mark is fine). Unknown fields are kept and ignored.
 
 All paths in `plugin.json` are relative to the plugin folder, use forward slashes, and must stay
 inside the folder (no `..`, no absolute paths, no drive letters).
+
+## Icon
+
+`icon` is optional. It names an `.svg` or `.png` file in the plugin folder, for example
+`"icon": "icon.svg"` or `"icon": "img/logo.png"`. It is shown at the start of the plugin's row in
+Settings → Plugins and in the install dialog; a plugin without one shows a generic icon.
+
+Use a square image, such as an SVG with a square `viewBox` (`0 0 64 64`), so it fills its place.
+
+Questkeep checks the icon when the plugin is installed or reloaded, and refuses the plugin with a
+message if:
+
+- the path is absolute or leaves the plugin folder, or does not end in `.svg` or `.png` (the case of
+  the extension does not matter);
+- the file is missing or larger than 200 KB;
+- a `.png` file is not really a PNG image;
+- an `.svg` file is not UTF-8 text, or contains `<script`, an event-handler attribute such as
+  `onclick=`, or `javascript:`.
+
+The icon is only ever shown as an image, never as markup, so it cannot run code. Older Questkeep
+versions ignore the field, so a plugin that adds an icon needs no `minApp`.
+
+The plugin's icon is not the one in the plugin browser: a registry listing has its own icon, see
+[Listing in the registry](Publishing-Plugins#listing-in-the-registry).
 
 ## Stores
 
@@ -91,13 +117,62 @@ Folders the stores may read, mounted read-only in the sandbox.
 | Field | Meaning |
 |---|---|
 | `path` | A folder on the PC. `%NAME%` is replaced by the environment variable `NAME` (`%%` is a literal `%`); a leading `~` is the home folder. |
-| `as` | Where the store sees it: an absolute path such as `/store`. Not `/plugin`, `/data` or below them; each entry needs its own. |
+| `as` | Where the store sees it: an absolute path such as `/store`. Not `/plugin`, `/data` or below them; each entry needs its own, also among the `folders` entries. |
 
 A folder that does not exist, or that uses a variable that is not set, is not mounted. Use that
 to declare a folder per system and check in the store which one exists.
 
 Besides these, every store sees `/plugin` (the installed plugin, read-only) and `/data` (its own
 folder `<data>/plugin-data/<id>/`, read-write).
+
+### `folders`
+
+Folders the **user** chooses. Declare one when the plugin needs a folder whose place differs per
+PC or per user, such as a game manager's instances folder or a library of ROMs. The manifest says
+what the folder is. The user is asked for it in the install dialog, so declare a sensible `default`
+(most users keep it) and write the `hint` for that dialog. The user can change the choice later in
+**Settings → Plugins** (the plugin's **Folders** block). What the user sees is described in
+[Folders a plugin asks for](Using-Plugins#folders-a-plugin-asks-for).
+
+```json
+"permissions": {
+  "folders": [
+    { "key": "instances", "label": "BSManager instances folder",
+      "hint": "The folder that contains your Beat Saber instances.",
+      "as": "/instances", "default": "~/BSManager/BSInstances" }
+  ]
+}
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `key` | yes | 1 to 32 lowercase letters, digits and dashes. Unique within the plugin. Names the choice in `plugins.json`. |
+| `label` | yes | What the folder is. Shown in the install dialog and in Settings → Plugins. Must not be blank. |
+| `hint` | no | One sentence of help under the label, in the install dialog and in Settings → Plugins. |
+| `as` | yes | Where the stores see the folder: an absolute path such as `/instances`. The same rules as `read` apply (not `/plugin`, `/data` or below them), and the name must be unique across `read` and `folders`. |
+| `default` | no | The folder used until the user chooses one, shown as **Default: <path>** in the install dialog. `%NAME%` (an environment variable) and a leading `~` (the home folder) are expanded, as in `read` paths. Must not be blank when given. |
+
+The folder a store sees is the user's choice, or else the expanded `default`:
+
+- It is mounted **read-only** at `as`, and only when that folder exists. Otherwise nothing is
+  mounted: the stores see no `/instances`, the same as for a missing `read` folder, and
+  Settings → Plugins says "This folder was not found, so the plugin cannot see it."
+- If `default` uses a variable that is not set, the default counts as not set, and Settings →
+  Plugins shows "Not set" until the user chooses a folder.
+- The user can only choose an existing folder. Questkeep refuses its own data folder, a folder
+  inside it, a folder that contains it, and the plugin's own installed folder.
+
+The manifest is checked when the plugin is installed or reloaded. These are refused: a `key` that
+is not valid or used twice, a blank `label` or `default`, and an `as` that is not valid or is used
+twice (among `read` and `folders` together).
+
+Paths the stores return below a folder's `as` are translated to the real path on the PC; see
+[Paths below a mount](Store-Plugin-API-Reference#paths-below-a-mount).
+
+**Older Questkeep versions ignore `folders` without a message**, so the plugin would start there
+without the folder. A plugin that needs it sets `minApp` on the version in its registry entry, to
+the first Questkeep version with this feature (see [Listing in the registry](Publishing-Plugins#listing-in-the-registry)).
+`apiVersion` stays `1`.
 
 ### `http`
 

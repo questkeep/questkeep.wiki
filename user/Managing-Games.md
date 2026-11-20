@@ -16,7 +16,7 @@ Plugins can add their own entries.
 For games that don't come from a store: **+** in the title bar → **Add a game…**. The dialog is
 the [Edit game dialog](#editing-a-game) with one more section first, **Setup**:
 
-![The Add game dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/add-game.png)
+![The Add game dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/add-game.png)
 
 | Field | |
 |---|---|
@@ -48,7 +48,7 @@ the metadata match). Every change, images and launch profiles included, is appli
 ask first: **Save**, **Discard** or **Keep editing**. Without changes, they just close the dialog.
 
 <!-- SCREENSHOT: images/edit-game.png — the Edit game dialog's General section, with the Name for metadata field next to Sorting name and the Time played field under You -->
-![The Edit game dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/edit-game.png)
+![The Edit game dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/edit-game.png)
 
 ### General
 
@@ -110,7 +110,7 @@ EXE or DLL), **Reset**, **Remove**. Your images are never replaced by downloads.
 **Pick image…** opens a picker with images from all sources: the game's stores, IGDB,
 SteamGridDB (with a key) and a **Web** image search. Choose one and **Use this image**.
 
-![The image picker](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/image-picker.png)
+![The image picker](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/image-picker.png)
 
 ### Scripts
 
@@ -162,7 +162,7 @@ store, **Play** starts the installed copy, and playtime from all copies adds up.
 - **By hand:** **Combine with another game…** in the game menu or on the game page, then pick the
   other game. For several selected games: **Combine into one game…**.
 
-![Combining games](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/combine-dialog.png)
+![Combining games](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/combine-dialog.png)
 
 When the entries differ, a dialog lets you choose what the combined game keeps: name, images,
 edited details, completion status, score, favorite, categories, notes, links and launch profiles.
@@ -183,4 +183,4 @@ of them, with their covers, how many are installed, their total playtime and siz
 
 The game menu works on the whole selection too, and **Del** hides (or unhides) all of them.
 
-![Several games selected](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/multi-select.png)
+![Several games selected](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/multi-select.png)

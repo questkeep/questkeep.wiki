@@ -26,7 +26,7 @@ the command bar). Games you start elsewhere are not touched.
 
 ## Settings → Scripts
 
-![Settings, Scripts](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/settings-scripts.png)
+![Settings, Scripts](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-scripts.png)
 
 The section has three lists: **Before a game starts**, **After a game closes** and **Actions**.
 Each row shows the script's name, who it is for (**Global**, **Filter**), when it runs and what it
@@ -45,7 +45,7 @@ Actions are listed with the game's own first, then the global and filtered ones 
 
 **Add pre script** (or post script, or action) opens the script dialog.
 
-![The script dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/script-dialog.png)
+![The script dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/script-dialog.png)
 
 | Field | |
 |---|---|
@@ -119,7 +119,7 @@ again. Closing the dialog stops a run that is still going.
 **Run now for a game…** in a script's menu runs the saved script for a game you choose, like a
 launch would (with its options); failures show in the [notification bell](Notifications).
 
-![The output of a run from the script dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/script-run-output.png)
+![The output of a run from the script dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/script-run-output.png)
 
 ## Variables
 

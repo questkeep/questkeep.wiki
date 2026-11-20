@@ -28,7 +28,7 @@ browser sessions, plugins and their data, your own themes, caches and logs.
 If you quit Questkeep while a backup is being written, it asks whether to wait, keep Questkeep
 open or quit now (which deletes the unfinished backup).
 
-![Settings → Backups](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/settings-backups.png)
+![Settings → Backups](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-backups.png)
 
 ## Restoring a backup
 

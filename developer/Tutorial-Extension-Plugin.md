@@ -20,7 +20,7 @@ npm, no TypeScript compiler: an extension is a plain ES module.
 - styling that follows every theme,
 - type checking in plain JavaScript.
 
-![The finished Play Next page](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/tutorial-extension-page.png)
+![The finished Play Next page](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/tutorial-extension-page.png)
 
 ---
 
@@ -45,7 +45,7 @@ Make a folder `play-next` with a `plugin.json`:
 `extension.main` names the ES module Questkeep imports into its window.
 
 **Get types for free.** Download
-[`questkeep-plugin.d.ts`](https://github.com/MaSch0212/questkeep/blob/main/examples/plugins/questkeep-plugin.d.ts)
+[`questkeep-plugin.d.ts`](https://github.com/questkeep/questkeep/blob/main/examples/plugins/questkeep-plugin.d.ts)
 into the same folder. It describes the whole API. Editors that understand TypeScript (VS Code,
 WebStorm, …) then give you completion and error checking in plain JavaScript through JSDoc
 comments, as you will see in a moment. It is not needed at run time.
@@ -393,7 +393,7 @@ button that clears the list:
   });
 ```
 
-![The Play Next settings](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/tutorial-extension-settings.png)
+![The Play Next settings](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/tutorial-extension-settings.png)
 
 ## 8. Styles that follow every theme
 
@@ -719,6 +719,6 @@ use a bundler and TypeScript if you like: Questkeep only needs the final ES modu
 ## Where to go next
 
 - [Extension API reference](Extension-API-Reference): everything `api` offers, events, commands.
-- The [`example-extension`](https://github.com/MaSch0212/questkeep/tree/main/examples/plugins/example-extension)
+- The [`example-extension`](https://github.com/questkeep/questkeep/tree/main/examples/plugins/example-extension)
   in the repository: a dice button, a statistics page, a dialog, every setting type.
 - [Your first store](Tutorial-Store-Plugin): bring games from a store of your own.

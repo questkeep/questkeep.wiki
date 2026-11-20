@@ -1,7 +1,7 @@
 # Store plugin API reference
 
 A store plugin is a Rust crate built for `wasm32-wasip2` with
-[`questkeep-plugin-sdk`](https://github.com/MaSch0212/questkeep/tree/main/crates/questkeep-plugin-sdk).
+[`questkeep-plugin-sdk`](https://github.com/questkeep/questkeep/tree/main/crates/questkeep-plugin-sdk).
 It implements the `Provider` trait for a `Default` type and exports it with `export_provider!`.
 
 New to store plugins? Start with the [tutorial](Tutorial-Store-Plugin).
@@ -11,7 +11,7 @@ New to store plugins? Start with the [tutorial](Tutorial-Store-Plugin).
 crate-type = ["cdylib"]
 
 [dependencies]
-questkeep-plugin-sdk = { git = "https://github.com/MaSch0212/questkeep", tag = "v0.6.0" }
+questkeep-plugin-sdk = { git = "https://github.com/questkeep/questkeep", tag = "v0.6.0" }
 ```
 
 ```rust
@@ -120,8 +120,8 @@ Called in the background, one store request at a time with a pause between them.
 | `icon_candidates(id)` | empty | Small square icons, best first (nearly square images only). |
 
 `ImageCandidate::Url(url)` is downloaded by Questkeep (no `http` permission needed);
-`ImageCandidate::File(path)` is a file the plugin can see (`/plugin/…`, `/data/…` or a read
-mount). The first one that loads is cached.
+`ImageCandidate::File(path)` is a file the plugin can see (`/plugin/…`, `/data/…`, or a `read` or
+`folders` mount). The first one that loads is cached.
 
 ## Model types
 
@@ -134,7 +134,7 @@ All in `questkeep_plugin_sdk::model`, serde-serializable.
 | `source_game_id` | `String` | The store's id. Stable across syncs. |
 | `name` | `String` | |
 | `installed` | `bool` | `false` for owned-but-not-installed games. |
-| `install_dir` | `Option<String>` | Real path on the PC. Used for tracking URI launches. |
+| `install_dir` | `Option<String>` | Real path on the PC, or below a `read` or `folders` mount (translated, see [Paths below a mount](#paths-below-a-mount)). Used for tracking URI launches. |
 | `play_action` | `Option<PlayAction>` | How to start it. |
 | `playtime_seconds` | `Option<u64>` | Playtime known to the store. |
 | `last_played` | `Option<DateTime<Utc>>` | Last played according to the store (chrono). |
@@ -303,20 +303,59 @@ logged as "the plugin panicked: …". Outside Questkeep the lines are dropped.
 
 | | |
 |---|---|
-| Files | `/plugin` (the installed plugin, read-only), `/data` (`<data>/plugin-data/<id>/`, read-write, kept across updates), declared `read` mounts (read-only). Nothing else. |
+| Files | `/plugin` (the installed plugin, read-only), `/data` (`<data>/plugin-data/<id>/`, read-write, kept across updates), declared `read` mounts and the `folders` the user chose (both read-only). Nothing else. |
 | Network | Only `http`, only declared hosts. No sockets. |
 | Environment | No environment variables, arguments, stdin/stdout. No threads. |
 | Time | 120 s per call for scans (installed, owned, categories), metadata, player count, news, achievements and image candidates; 10 s for everything else. |
 | Memory | 256 MB per instance. |
 | Failures | A call that runs over or traps fails with a readable error; the instance is dropped and the next call starts a fresh one (the last `configure` is replayed). |
-| Paths | Paths you **return** for launching must be real paths on the PC, not sandbox paths. Image files may be sandbox paths. |
+| Paths | Paths you **return** for launching must be real paths on the PC, or below a `read` or `folders` mount, which Questkeep translates (see [Paths below a mount](#paths-below-a-mount)). Image files may be sandbox paths. |
 | Accounts | No sign-in or credentials for plugin stores yet. |
+
+### Folders the user chooses
+
+A `permissions.folders` entry is mounted at its `as` path like a `read` folder: read-only, and only
+when the folder exists. Where it points on the PC is the user's choice, made in the install dialog or later in Settings → Plugins
+(see the [manifest reference](Plugin-Manifest-Reference#folders)). The store sees only the mount:
+it cannot tell the real path and cannot change the choice.
+
+If the folder is not mounted (the user skipped the choice and the default does not exist, or the
+folder was moved or deleted), the store sees no such path. The install dialog lets users install
+without choosing, and most users will have chosen by then, but a store must still handle the folder
+being unset. Treat it as a missing `read` folder: return `false` from `is_installed()` when the
+folder is not there. A store that is not installed is not synced, and Settings → Plugins shows
+"This folder was not found" when the folder is missing. When a folder is still unset and its default
+is missing right after the install, Questkeep does not sync the plugin's stores and asks the user to
+choose the folder in Settings. (This is a recommendation for store authors, not a rule Questkeep
+checks.)
+
+### Paths below a mount
+
+When a store returns a path that starts with the guest path of a `read` or `folders` mount, Questkeep
+translates it to the real path on the PC, so a store can report what it found in the sandbox. This
+applies to `install_dir`, to a play action's `target`, `working_dir` and `tracking_path` (with
+`directory` tracking), to the install, uninstall, launcher page and launch-with-arguments actions, to
+the store launcher, and to image `File` candidates.
+
+For example, with `/instances` mounted to `D:\BSManager\BSInstances`, a store that returns
+`/instances/My Instance/Beat Saber.exe` gets it launched as
+`D:\BSManager\BSInstances\My Instance\Beat Saber.exe`. The rules:
+
+- Only whole path parts match, case-sensitively, like the sandbox itself: `/instances/a` and
+  `/instances` translate, `/instancesx` and `/Instances` do not. The longest matching mount wins.
+- `.` parts, empty parts and trailing slashes are dropped first.
+- A path with a `..` part is **not** translated and stays as written, so it can never leave a
+  mount. Such a path does not work for launching; do not return one.
+- Paths below no mount stay as they are, such as a real `C:\Games\x.exe` or a URI.
+- `/data` and `/plugin` are never translated for launching or install dirs. A store cannot make
+  Questkeep start a program it wrote into `/data`. Image files may still come from them, since
+  images are only read.
 
 ## Wire format
 
 You never deal with this when you use the SDK, but for the curious (or for writing a store in
 another language that targets the WebAssembly component model): the component implements the
-world in [`wit/plugin.wit`](https://github.com/MaSch0212/questkeep/blob/main/crates/questkeep-plugin-sdk/wit/plugin.wit).
+world in [`wit/plugin.wit`](https://github.com/questkeep/questkeep/blob/main/crates/questkeep-plugin-sdk/wit/plugin.wit).
 
 - `describe() -> string`: a JSON `ProviderDescriptor` (id, name, icon, the capability flags,
   shop URL, launcher, launcher process, installed, settings, add-game options).
@@ -326,4 +365,4 @@ world in [`wit/plugin.wit`](https://github.com/MaSch0212/questkeep/blob/main/cra
 - The host offers `log(level, message)` and `http-request(request)`.
 
 The full method table is in
-[`wire.rs`](https://github.com/MaSch0212/questkeep/blob/main/crates/questkeep-plugin-sdk/src/wire.rs).
+[`wire.rs`](https://github.com/questkeep/questkeep/blob/main/crates/questkeep-plugin-sdk/src/wire.rs).

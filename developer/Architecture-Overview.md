@@ -3,9 +3,9 @@
 Questkeep is a [Tauri 2](https://tauri.app) app: a Rust core, a thin Tauri shell and a
 [SolidJS](https://www.solidjs.com) interface in a web view. This page is the overview; the full
 description with the data model, event flow and measurements is
-[`docs/ARCHITECTURE.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/ARCHITECTURE.md),
+[`docs/ARCHITECTURE.md`](https://github.com/questkeep/questkeep/blob/main/docs/ARCHITECTURE.md),
 and the reasons behind choices are in
-[`docs/DECISIONS.md`](https://github.com/MaSch0212/questkeep/blob/main/docs/DECISIONS.md).
+[`docs/DECISIONS.md`](https://github.com/questkeep/questkeep/blob/main/docs/DECISIONS.md).
 
 ```
  ┌────────────── ui/ (SolidJS) ───────────────┐

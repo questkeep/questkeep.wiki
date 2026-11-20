@@ -123,5 +123,5 @@ What to look at:
 
 ## Still stuck?
 
-Open an [issue](https://github.com/MaSch0212/questkeep/issues) with the plugin's `plugin.json`,
+Open an [issue](https://github.com/questkeep/questkeep/issues) with the plugin's `plugin.json`,
 what you expected, what happened, and the relevant lines of the log.

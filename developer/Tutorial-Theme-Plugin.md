@@ -118,7 +118,7 @@ These nine colors are the ones every theme should set for both modes:
 
 Everything you leave out keeps the default theme's value for that mode. The full list (about 400
 variables, grouped and commented) is in
-[`ui/src/theme.css`](https://github.com/MaSch0212/questkeep/blob/main/ui/src/theme.css); the
+[`ui/src/theme.css`](https://github.com/questkeep/questkeep/blob/main/ui/src/theme.css); the
 [Theme reference](Theme-Reference) gives an overview.
 
 > **Keep it readable.** Text should have a contrast of at least **4.5:1** against the surfaces
@@ -135,7 +135,7 @@ variables, grouped and commented) is in
 4. Click **Open Appearance** (or go to **Settings → Appearance**) and choose **Lagoon**. It is
    marked "Plugin: Lagoon Theme".
 
-![Settings → Appearance with Lagoon chosen](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/tutorial-theme-installed.png)
+![Settings → Appearance with Lagoon chosen](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/tutorial-theme-installed.png)
 
 From now on, every time you save `theme.css` or `plugin.json`, Questkeep copies the folder again
 and replaces the theme in place, usually within a second. Try it: change `--qk-color-bg` in dark

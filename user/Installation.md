@@ -1,7 +1,7 @@
 # Installation
 
 Questkeep runs on **Windows 10 and 11** (64-bit) and **Linux** (64-bit). Download it from the
-[latest release](https://github.com/MaSch0212/questkeep/releases/latest).
+[latest release](https://github.com/questkeep/questkeep/releases/latest).
 
 ## Which file to download
 
@@ -46,7 +46,7 @@ Installed copies keep themselves up to date:
 
 Updates are signed: Questkeep only installs an update that carries the project's signature.
 
-![The update dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/update-dialog.png)
+![The update dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/update-dialog.png)
 
 ## Portable mode
 

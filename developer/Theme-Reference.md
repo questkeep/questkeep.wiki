@@ -6,7 +6,7 @@ rules for theme plugins. New to themes? Start with the [tutorial](Tutorial-Theme
 ## How a theme reaches the page
 
 - Every visual value of the interface is a CSS custom property named `--qk-*`, defined in
-  [`ui/src/theme.css`](https://github.com/MaSch0212/questkeep/blob/main/ui/src/theme.css). The
+  [`ui/src/theme.css`](https://github.com/questkeep/questkeep/blob/main/ui/src/theme.css). The
   app's own CSS uses nothing else. `theme.css` is also the palette of the default theme
   ("Questkeep") for light and dark.
 - `<html>` carries `data-scheme="light"` or `"dark"` (the Mode setting, "System" resolved) and

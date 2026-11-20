@@ -27,7 +27,7 @@ Categories are your own labels for games: "Couch co-op", "Comfort games", "With 
 - Each row can be **renamed**, **merged into** another category (its games move over), or
   **deleted** (the games stay; they just lose the category).
 
-![Settings → Categories](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/settings-categories.png)
+![Settings → Categories](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-categories.png)
 
 ### Categories from your stores
 
@@ -54,7 +54,7 @@ A category can fill itself: give it a **filter**, and every game that matches ge
    the right shows which games match, live.
 3. **Save and apply**.
 
-![An automatic category](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/auto-category.png)
+![An automatic category](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/auto-category.png)
 
 - Matching games get the category **now**, and **later** whenever games are added or updated (a
   new purchase, new metadata).

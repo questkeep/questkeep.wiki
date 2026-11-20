@@ -11,7 +11,7 @@ for your own store, replace them with what your launcher really does.
 
 **What you will learn**
 
-- declaring folders outside the sandbox (`permissions.read`), on Windows and Linux,
+- declaring folders outside the sandbox (`permissions.read`, or `permissions.folders` for a folder the user chooses), on Windows and Linux,
 - installed and owned games, playtime and last played,
 - launching through the launcher, and how Questkeep tracks the running game,
 - install, uninstall, launcher pages, opening the launcher,
@@ -64,7 +64,7 @@ Create the crate as in the first tutorial (`cargo new --lib nebula-store`, the s
 
 ```toml
 [dependencies]
-questkeep-plugin-sdk = { git = "https://github.com/MaSch0212/questkeep", tag = "v0.6.0" }
+questkeep-plugin-sdk = { git = "https://github.com/questkeep/questkeep", tag = "v0.6.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 chrono = { version = "0.4", default-features = false, features = ["serde"] }
@@ -99,6 +99,11 @@ The plugin's `plugin.json` declares what the store may reach:
   different for every entry.
 - A folder that does not exist, or whose variable is not set, is simply not mounted. That's how
   one plugin serves both systems: on Windows `/nebula-windows` exists, on Linux `/nebula-linux`.
+
+A folder the user may have moved, one that does not sit in a fixed place, is better declared under
+`permissions.folders`: the user points Questkeep at it in **Settings → Plugins**, and the store finds
+it at the `as` path it asked for. See [folders the user chooses](Plugin-Manifest-Reference#folders).
+Nebula keeps its folder in a fixed place, so `read` is the right choice here.
 
 **`permissions.http`** lists the hosts the store may request, over https. `*.example.com` covers
 every subdomain; `http://localhost` would also allow plain http for that host. Redirects are not
