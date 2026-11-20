@@ -9,9 +9,10 @@ Questkeep finds the games of these stores by itself:
 | [GOG](#gog) | ✔ | ✔ (Heroic) | Automatic | Sign in (Linux: also from Heroic) | ✔ (GOG Galaxy, Windows) |
 | [Xbox / Microsoft Store](#xbox--microsoft-store) | ✔ | | Automatic | Sign in | ✔ (signed in) |
 | [Ubisoft Connect](#ubisoft-connect) | ✔ | | Automatic | Option (from Ubisoft Connect's list) | |
-| [EA app](#ea-app) | ✔ | | Automatic | Sign in | |
+| [EA app](#ea-app) | ✔ | | Automatic | Sign in | ✔ (signed in) |
 | [Battle.net](#battlenet) | ✔ | | Automatic | Sign in | |
 | [Amazon Games](#amazon-games) | ✔ | ✔ (Heroic) | Automatic | Sign in (Linux: from Heroic) | |
+| [Meta Horizon Link](#meta-horizon-link) (PC VR) | ✔ | | Automatic | Automatic (from the Meta app, no sign-in) | ✔ |
 | [Prism Launcher](#prism-launcher-minecraft) (Minecraft) | ✔ | ✔ | Every instance | — | ✔ |
 | [Lutris](#lutris) | | ✔ | Automatic | Lutris' service libraries | ✔ |
 | [Heroic (sideloaded)](#heroic-sideloaded) | | ✔ | Games added by hand in Heroic | — | |
@@ -99,7 +100,7 @@ How each launcher is closed:
 | Steam, GOG Galaxy, Battle.net | Told to shut down with the launcher's own clean shutdown command, so cloud saves can finish. Never ended by force. |
 | Ubisoft Connect, Amazon Games, EA app | Asked to close. If it is still running after 2 minutes, it is ended by force. |
 | Epic Games | Ended right away: the Epic launcher has no clean way to quit. |
-| Prism Launcher, Xbox, games added by hand | No setting. |
+| Prism Launcher, Xbox, Meta Horizon Link, games added by hand | No setting. |
 
 Good to know:
 
@@ -202,7 +203,10 @@ need to be running).
 - Games start from their own executable (they may hand over to the EA app). **Install** goes
   through the EA app; **Uninstall** runs EA's uninstaller, which asks for administrator rights
   (Windows shows its usual prompt).
-- No playtime import.
+- **Playtime and last played** are imported from your EA account (the EA app's own "time played"),
+  for owned games, once you sign in.
+- Games EA lists as several offers or editions (e.g. "Mass Effect 2 (2010)" twice) are imported
+  once.
 
 ## Battle.net
 
@@ -224,6 +228,24 @@ need to be running).
 - No game details from Amazon: IGDB and SteamGridDB fill in.
 - **Uninstall** runs the game's own Amazon uninstaller, which asks to confirm (if it can't be
   found, Questkeep opens the Amazon Games app instead).
+
+## Meta Horizon Link
+
+**Windows only.** The Meta Quest PC app (formerly the Oculus app). Finds the PC VR games and apps
+installed in all of its library folders; the app's own parts (the runtime, Home, Dash) are left
+out.
+
+- **Owned games:** found automatically in the data the Meta app keeps on your PC for offline use.
+  No sign-in, but the list is as current as the Meta app's last time online: open it once after
+  buying something. Only PC (Rift) titles are listed; Quest-only games can't run on the PC.
+- **Names, square covers, wide backgrounds, icons and details** (description, genres, developer,
+  store rating) come from the Meta app too. Its covers are square, so with a SteamGridDB key,
+  SteamGridDB's portrait covers come first.
+- **Playtime** the Meta app counted on this PC is imported.
+- Games start from their own executable, as the Meta app does; the VR runtime starts by itself.
+  **Install** and **Show in Meta Horizon Link** open the game's page in the Meta app. The Meta app
+  has no way to uninstall a game from outside: uninstall it in the Meta app's library.
+- Titles the Meta store doesn't file under games (Bigscreen, for example) are marked as apps.
 
 ## Prism Launcher (Minecraft)
 

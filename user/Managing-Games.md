@@ -4,7 +4,7 @@
 
 Right-click a game (or press the Menu key or Shift+F10) for everything you can do with it:
 
-**Play** (or Install), **Play with** (other profiles), **Open game page** · **Add to favorites**,
+**Play** (or Install), **Play with** (other profiles) · **Add to favorites**,
 **Completion status**, **Categories**, **Edit…** (F2) · **Refresh metadata**, **Combine with
 another game…**, **Mark as app**, **Hide** (Del) · **Actions** (your [scripts](Game-Scripts#actions)) · **Open install folder**, **Show in {store}**,
 **Uninstall…**, **Remove from library…**
@@ -47,16 +47,26 @@ the metadata match). Every change, images and launch profiles included, is appli
 **Unsaved changes.** **Cancel** drops them without asking. **Esc** and a click outside the dialog
 ask first: **Save**, **Discard** or **Keep editing**. Without changes, they just close the dialog.
 
+<!-- SCREENSHOT: images/edit-game.png — the Edit game dialog's General section, with the Name for metadata field next to Sorting name and the Time played field under You -->
 ![The Edit game dialog](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/edit-game.png)
 
 ### General
 
 Name, **Sorting name** (how it sorts; automatic unless you set one: leading words like "The" are
 left out and numbers sort by value, also roman ones and "Chapter One", so "Final Fantasy XII"
-comes after "Final Fantasy 9"), release date (`YYYY-MM-DD`,
+comes after "Final Fantasy 9"), **Name for metadata** (see below), release date (`YYYY-MM-DD`,
 `YYYY-MM` or `YYYY`), **Type** (Game or App), description, and under **You**: completion status,
-**Your score** (0–100), categories and **Notes** (anything you want to remember; searchable with
-a "Notes" filter).
+**Your score** (0–100), **Time played** (hours and minutes), categories and **Notes** (anything you
+want to remember; searchable with a "Notes" filter).
+
+**Name for metadata** is the name that metadata (IGDB, HowLongToBeat) and artwork (SteamGridDB, the
+[image picker](#images)) are searched by. Changing it refreshes the metadata. Leave it empty and
+Questkeep searches by the name; a trailing release year in brackets, like "Mass Effect 2 (2010)",
+is then dropped from the search and used as the year.
+
+**Time played** is the time you spent in the game. A time you set wins over the totals the stores
+report from then on, and sessions you play later still add to it. For a game combined from several
+stores, the whole value goes on the combined entry.
 
 ### Details
 
@@ -86,6 +96,7 @@ executable, a "VR" profile.
 ### Playtime tracking
 
 - **Record playtime when started outside Questkeep**, per game.
+- **Time played** under General sets the game's total by hand (see [General](#general)).
 - **Ignored programs**: one per line, `*` as wildcard. While only these run, the game doesn't
   count as playing. Useful for launchers and crash reporters that keep running after a game
   closes.
@@ -130,7 +141,8 @@ app** (game menu → **Mark as app**, or Edit → General → Type). Apps:
 
 - are left out of views (unless a view's **Type** filter includes them), the start page and the
   play statistics,
-- appear in the **Apps** launcher in the title bar (most used first, with **Show all apps**),
+- appear in the **Apps** launcher in the title bar (most used first, with **Show all apps**; hiding
+  one from its right-click menu removes it from the open launcher at once),
 - are still found by **Find a game** and listed in the tray, marked "(App)".
 
 Steam's software is marked as apps automatically.

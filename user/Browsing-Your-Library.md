@@ -35,9 +35,13 @@ filter box (the quick name filter) is never part of a view.
 
 ### Explore
 
-**Explore** at the bottom of the sidebar is a scratch view: the whole library as a list, nothing
-filtered. Try anything; nothing is saved unless you click **Save as view…**. Clicking a genre, tag,
-developer or similar on a game page opens Explore filtered to that value.
+**Explore** at the bottom of the sidebar is a scratch view: the whole library as a list, games and
+apps alike, nothing filtered. Try anything; nothing is saved unless you click **Save as view…**.
+Clicking a genre, tag, developer or similar on a game page opens Explore filtered to that value.
+
+When you find a game that no saved view contains (for example through
+[Find a game](Search-and-Filters#find-a-game-ctrlk)), Questkeep opens it in Explore, with Explore's
+filters reset, so the game is always in the list.
 
 ### Organizing views
 

@@ -35,7 +35,7 @@ and the reasons behind choices are in
 | `crates/questkeep-core` | All app logic, no Tauri or UI dependency: the library facade, SQLite database and migrations, providers registry, launcher and playtime tracking, image and metadata fetchers, settings, events, backups, statistics. Synchronous, with threads. |
 | `crates/questkeep-store-api` | The interface stores implement (`LibraryProvider`), account sign-in (keyring tokens, sessions, login windows), platform helpers (registry, uninstall entries, AppX), reading other apps' SQLite databases. |
 | `crates/questkeep-store-model` | What stores report: plain serde types, shared with the UI (ts-rs) and compiled into plugin stores. |
-| `crates/stores/<id>` | One crate per built-in store: `steam`, `epic`, `gog`, `xbox`, `ubisoft`, `amazon`, `battlenet`, `ea`, `prism`, `lutris`, `heroic`. |
+| `crates/stores/<id>` | One crate per built-in store: `steam`, `epic`, `gog`, `xbox`, `ubisoft`, `amazon`, `battlenet`, `ea`, `meta`, `prism`, `lutris`, `heroic`. |
 | `crates/questkeep-stores` | The list of built-in stores; only the app depends on it. |
 | `crates/questkeep-plugins` | The plugin host: `plugin.json`, installing, loading and watching plugins, running store components in wasmtime with WASI mounts, the http and log host functions, deadlines and memory limits. |
 | `crates/questkeep-plugin-sdk` | The SDK for store plugins: `Provider`, `export_provider!`, `http`, `log`, the WIT interface and the wire format. |

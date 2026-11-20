@@ -21,6 +21,8 @@ view, hidden games and apps included. Press **Ctrl+K** from anywhere to jump int
   "Hidden" or "App" where that applies).
 - **Enter** opens the game's page, **Ctrl+Enter** plays it (or installs it), **Esc** closes. Up
   and Down move through the results.
+- A game that no saved view contains opens in [Explore](Browsing-Your-Library#explore) instead,
+  with Explore's filters reset.
 
 In a narrow window the box becomes a magnifier button that opens it as a popup.
 

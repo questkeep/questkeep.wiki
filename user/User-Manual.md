@@ -11,7 +11,7 @@ games, and making the app your own.
 |---|---|
 | **[Installation](Installation)** | Which download to pick, portable mode, updates, Linux notes |
 | **[First steps](First-Steps)** | The setup dialog and a tour of the window |
-| **[Connecting your stores](Stores)** | Steam, Epic, GOG, Xbox, Ubisoft, EA, Battle.net, Amazon, Prism, Lutris, Heroic: what each one finds and how to sign in |
+| **[Connecting your stores](Stores)** | Steam, Epic, GOG, Xbox, Ubisoft, EA, Battle.net, Amazon, Meta Horizon Link, Prism, Lutris, Heroic: what each one finds and how to sign in |
 
 ## Your library
 

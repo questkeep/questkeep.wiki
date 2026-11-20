@@ -29,6 +29,9 @@ after the plugin.
 | Minimize to the tray | Off | |
 | Start Questkeep when I sign in to my computer | Off | |
 | Start minimized to the tray | On | Only when started with your computer |
+| **Tray** | | See [Tray and startup](Tray-and-Startup) |
+| Tray icon | Questkeep logo | Questkeep logo, or a game controller |
+| Quick launch | All store launchers | The store launchers and apps the tray popup's strip shows, in your order: move up or down (Alt+Up / Alt+Down), remove, **Add to quick launch**, **Reset to all store launchers** |
 | **When a game starts** | | Only for games started from Questkeep |
 | When a game starts | Do nothing | **Do nothing**, **Minimize Questkeep** or **Hide Questkeep to the tray**. It happens when Questkeep sees the game running, not on Play, so a store's sign-in or update prompt isn't hidden. Hiding to the tray never quits Questkeep, so playtime keeps being tracked |
 | Bring Questkeep back when the game closes | Off | Without taking focus; with several games running, after the last one closes. Needs a choice other than Do nothing |

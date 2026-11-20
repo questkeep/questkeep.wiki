@@ -19,28 +19,46 @@ The settings for this are in **Settings → General → Window and tray**:
 | Start Questkeep when I sign in to my computer | Off |
 | Start minimized to the tray | On (only when started with your computer) |
 
+The icon itself is chosen under **Settings → General → Tray → Tray icon**: the Questkeep logo
+(default) or a game controller.
+
 ## While a game runs
 
 In [Settings → General → When a game starts](Settings-Reference#general), Questkeep can **minimize** or **hide itself to the tray** when a game starts from Questkeep, and **bring itself back** when the game closes. Hiding never quits Questkeep, so playtime is still tracked. Errors that happen meanwhile wait in the [notification bell](Notifications) and show as system notifications.
 
 ## The tray menu
 
+<!-- SCREENSHOT: images/tray-popup.png — the tray popup with the Quick launch strip (store launchers and picked apps) under the Recently played and Favorites covers -->
 ![The tray popup on Windows](https://raw.githubusercontent.com/wiki/MaSch0212/questkeep/images/tray-popup.png)
 
 On **Windows**, right-clicking the tray icon opens a popup with:
 
-- **Recently played**: covers of your last played games (up to 8); click one to start it,
+- **Recently played**: covers of your last played games (up to 8); click one to start it. Apps
+  are not listed here, as on the start page,
 - **Favorites**: your favorite games (scroll for more),
-- **Launchers**: your installed stores' apps,
+- **Quick launch**: a strip of store launchers and apps (see below),
 - **Update to X.Y.Z** when an update is available, **Open Questkeep** and **Exit**.
 
 It works with the keyboard (arrow keys, Tab, Enter, Esc) and with screen readers.
 
-On **Linux**, a menu offers the same: recently played games, a Favorites submenu, Launchers, Open
-Questkeep and Exit.
+On **Linux**, a menu offers the same: recently played games, a Favorites submenu, a **Quick launch**
+submenu, Open Questkeep and Exit.
 
-Only installed games that aren't hidden are listed; apps are marked "(App)". Which game a tray
-entry starts follows its default [launch profile](Managing-Games#launch-profiles).
+Only installed games that aren't hidden are listed. Which game a tray entry starts follows its
+default [launch profile](Managing-Games#launch-profiles).
+
+### Quick launch
+
+Quick launch holds the store launchers and the apps you pick, in the order you want. Until you
+arrange it, it shows every installed store launcher, in store order. To arrange it, go to
+**Settings → General → Tray → Quick launch**:
+
+- **Move up** and **Move down** (or Alt+Up / Alt+Down) change the order,
+- **Remove** takes an entry out,
+- **Add to quick launch** picks an app to add,
+- **Reset to all store launchers** goes back to the automatic list.
+
+The Linux tray menu's **Quick launch** submenu lists the same entries.
 
 ## Starting with your computer
 
