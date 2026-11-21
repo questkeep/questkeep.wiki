@@ -1,15 +1,16 @@
 # Settings reference
 
-**Settings** (the gear in the title bar) is one long page with a list of sections on the left.
-Most settings take effect immediately. Plugins with settings add a section of their own, named
-after the plugin.
+**Settings** (the gear in the title bar) has a list of pages on the left, grouped under **App**,
+**Library** and **System**; one page is shown at a time. The search box next to the title finds pages and settings by name: results drop down under it, the arrow keys move through them, Enter opens one, and the setting flashes on its page. Most settings take effect immediately.
+Plugins with settings add a page of their own, named after the plugin.
 
-**Sections:** [General](#general) · [Appearance](#appearance) ·
-[Stores and accounts](#stores-and-accounts) · [Scripts](#scripts) · [Categories](#categories) ·
-[Combined groups](#combined-groups) ·
-[Completion statuses](#completion-statuses) · [Artwork](#artwork) · [Metadata](#metadata) ·
-[Price comparison](#price-comparison) · [Plugins](#plugins) · [Backups](#backups) ·
-[Updates](#updates) · [About](#about)
+**App:** [General](#general) · [Appearance](#appearance) · [Window and tray](#window-and-tray)
+
+**Library:** [Stores and accounts](#stores-and-accounts) · [Organizing](#organizing)
+(Categories, Combined groups, Completion statuses) · [Artwork and metadata](#artwork) ·
+[Price comparison](#price-comparison) · [Scripts](#scripts)
+
+**System:** [Plugins](#plugins) · [Backups](#backups) · [Updates and about](#updates)
 
 ## General
 
@@ -24,20 +25,6 @@ after the plugin.
 | Download store metadata | On | Descriptions, genres, release dates, backgrounds |
 | **Playtime** | | |
 | Record playtime of games started outside Questkeep | On | See [playtime tracking](Game-Page#playtime-tracking) |
-| **Window and tray** | | See [Tray and startup](Tray-and-Startup) |
-| Close to the tray instead of quitting | On | |
-| Minimize to the tray | Off | |
-| Start Questkeep when I sign in to my computer | Off | |
-| Start minimized to the tray | On | Only when started with your computer |
-| **Tray** | | See [Tray and startup](Tray-and-Startup) |
-| Tray icon | Questkeep logo | Questkeep logo, or a game controller |
-| Quick launch | All store launchers | The store launchers and apps the tray popup's strip shows, in your order: move up or down (Alt+Up / Alt+Down), remove, **Add to quick launch**, **Reset to all store launchers** |
-| **When a game starts** | | Only for games started from Questkeep |
-| When a game starts | Do nothing | **Do nothing**, **Minimize Questkeep** or **Hide Questkeep to the tray**. It happens when Questkeep sees the game running, not on Play, so a store's sign-in or update prompt isn't hidden. Hiding to the tray never quits Questkeep, so playtime keeps being tracked |
-| Bring Questkeep back when the game closes | Off | Without taking focus; with several games running, after the last one closes. Needs a choice other than Do nothing |
-| **After playing** | | |
-| Wait before closing store launchers | 60 seconds | Gives cloud saves time to finish |
-| Don't close launchers after sessions shorter than | 2 minutes | Which launchers are closed is set per store, see [Stores](Stores#closing-a-stores-launcher-after-playing) |
 | **Notifications** | | See [Notifications](Notifications) |
 | Show system notifications while Questkeep is in the background | On | Errors and warnings, while the window is minimized or in the tray. They always stay in the bell |
 | **Start page** | | |
@@ -47,6 +34,28 @@ after the plugin.
 | **Sorting** | | |
 | Ignore words at the start of names when sorting | On | "The Witcher" sorts under W |
 | Words to ignore | The, A, An | Add words for other languages ("Der", "Die", "Le", …) |
+
+## Window and tray
+
+See [Tray and startup](Tray-and-Startup).
+
+| Setting | Default | Meaning |
+|---|---|---|
+| **Startup and closing** | | |
+| Close to the tray instead of quitting | On | |
+| Minimize to the tray | Off | |
+| Start Questkeep when I sign in to my computer | Off | |
+| Start minimized to the tray | On | Only when started with your computer |
+| **Tray** | | See [Tray and startup](Tray-and-Startup) |
+| Tray icon | Questkeep logo | Switch between the Questkeep logo and a game controller (both shown on the buttons) |
+| Quick launch rows | 3 | 1 to 3 rows of four entries; entries that do not fit are in a **More** menu behind the last tile |
+| Quick launch | All store launchers | **Edit…** opens the list of store launchers and apps the tray popup's strip shows: drag to reorder (or Alt+Up / Alt+Down on the focused entry), remove, **Add to quick launch**, **Reset to all store launchers** |
+| **When a game starts** | | Only for games started from Questkeep |
+| When a game starts | Do nothing | **Do nothing**, **Minimize Questkeep** or **Hide Questkeep to the tray**. It happens when Questkeep sees the game running, not on Play, so a store's sign-in or update prompt isn't hidden. Hiding to the tray never quits Questkeep, so playtime keeps being tracked |
+| Bring Questkeep back when the game closes | Off | Without taking focus; with several games running, after the last one closes. Needs a choice other than Do nothing |
+| **After playing** | | |
+| Wait before closing store launchers | 60 seconds | Gives cloud saves time to finish |
+| Don't close launchers after sessions shorter than | 2 minutes | Which launchers are closed is set per store, see [Stores](Stores#closing-a-stores-launcher-after-playing) |
 
 ## Appearance
 

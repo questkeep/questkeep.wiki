@@ -90,7 +90,7 @@ copy has its own. Sign in again in that copy.
 ### Questkeep starts but no window appears
 
 It was started with your computer and waits in the tray. Click the tray icon, or turn off **Start
-minimized to the tray** (Settings → General).
+minimized to the tray** (Settings → Window and tray).
 
 ### Starting Questkeep again does nothing
 

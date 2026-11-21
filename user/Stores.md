@@ -108,7 +108,7 @@ Good to know:
   never started (a failed launch, a timeout), the launcher stays open: you may still be signing
   in or updating.
 - Questkeep waits a little after the game closes, and skips short sessions. Both are set in
-  [Settings → General → After playing](Settings-Reference#general): **Wait before closing store
+  [Settings → Window and tray → After playing](Settings-Reference#window-and-tray): **Wait before closing store
   launchers** (60 seconds) and **Don't close launchers after sessions shorter than** (2 minutes).
 - The launcher is **never closed while another game of the same store is running**, whether you
   started it from Questkeep or not. A game of that store starting during the wait cancels the

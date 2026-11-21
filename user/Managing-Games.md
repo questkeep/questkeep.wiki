@@ -64,8 +64,9 @@ want to remember; searchable with a "Notes" filter).
 Questkeep searches by the name; a trailing release year in brackets, like "Mass Effect 2 (2010)",
 is then dropped from the search and used as the year.
 
-**Time played** is the time you spent in the game. A time you set wins over the totals the stores
-report from then on, and sessions you play later still add to it. For a game combined from several
+**Time played** is the time you spent in the game. A store only replaces it when the total it reports is
+larger, so a time you set stays until the store passes it; set it to 0 and sync to take the store's
+time back. Sessions you play later add to it. For a game combined from several
 stores, the whole value goes on the combined entry.
 
 ### Details

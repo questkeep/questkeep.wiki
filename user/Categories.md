@@ -19,7 +19,7 @@ Categories are your own labels for games: "Couch co-op", "Comfort games", "With 
 
 ### Managing categories
 
-**Settings → Categories** lists all categories:
+**Settings → Organizing** lists all categories:
 
 - **Add category** creates one.
 - Drag a row by its handle (or Alt+Up/Down) to set the **order**: grouped views and the
@@ -27,7 +27,7 @@ Categories are your own labels for games: "Couch co-op", "Comfort games", "With 
 - Each row can be **renamed**, **merged into** another category (its games move over), or
   **deleted** (the games stay; they just lose the category).
 
-![Settings → Categories](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-categories.png)
+![Settings → Organizing](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-categories.png)
 
 ### Categories from your stores
 
@@ -49,7 +49,7 @@ category again. A deleted synced category comes back with the next sync.
 
 A category can fill itself: give it a **filter**, and every game that matches gets the category.
 
-1. Settings → Categories, click the **wand** button of a category.
+1. Settings → Organizing, click the **wand** button of a category.
 2. Set the filters, exactly as in a [view's filter panel](Search-and-Filters#filters). The list on
    the right shows which games match, live.
 3. **Save and apply**.
@@ -75,7 +75,7 @@ A completion status says how far you got with a game: by default **Not Played**,
 
 **Using it:** sort by it, group by it, filter by it, or show it as a column.
 
-**Settings → Completion statuses:**
+**Settings → Organizing → Completion statuses:**
 
 - **Add status** ("Abandoned", "On hold", "100 %", "Endless"), rename, remove (Questkeep asks which
   status the affected games get instead).

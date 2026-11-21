@@ -10,7 +10,7 @@ keeps tracking playtime, syncing stores and making backups.
 - **Right-click** it for the tray menu.
 - **Exit** in the tray menu (or **Exit Questkeep** in the Questkeep menu) really quits.
 
-The settings for this are in **Settings → General → Window and tray**:
+The settings for this are in **Settings → Window and tray**:
 
 | Setting | Default |
 |---|---|
@@ -19,12 +19,12 @@ The settings for this are in **Settings → General → Window and tray**:
 | Start Questkeep when I sign in to my computer | Off |
 | Start minimized to the tray | On (only when started with your computer) |
 
-The icon itself is chosen under **Settings → General → Tray → Tray icon**: the Questkeep logo
+The icon itself is chosen under **Settings → Window and tray → Tray icon**: the Questkeep logo
 (default) or a game controller.
 
 ## While a game runs
 
-In [Settings → General → When a game starts](Settings-Reference#general), Questkeep can **minimize** or **hide itself to the tray** when a game starts from Questkeep, and **bring itself back** when the game closes. Hiding never quits Questkeep, so playtime is still tracked. Errors that happen meanwhile wait in the [notification bell](Notifications) and show as system notifications.
+In [Settings → Window and tray → When a game starts](Settings-Reference#window-and-tray), Questkeep can **minimize** or **hide itself to the tray** when a game starts from Questkeep, and **bring itself back** when the game closes. Hiding never quits Questkeep, so playtime is still tracked. Errors that happen meanwhile wait in the [notification bell](Notifications) and show as system notifications.
 
 ## The tray menu
 
@@ -36,7 +36,8 @@ On **Windows**, right-clicking the tray icon opens a popup with:
 - **Recently played**: covers of your last played games (up to 8); click one to start it. Apps
   are not listed here, as on the start page,
 - **Favorites**: your favorite games (scroll for more),
-- **Quick launch**: a strip of store launchers and apps (see below),
+- **Quick launch**: a strip of store launchers and apps (see below); entries beyond the chosen
+  number of rows are in the **More** menu behind the last tile,
 - **Update to X.Y.Z** when an update is available, **Open Questkeep** and **Exit**.
 
 It works with the keyboard (arrow keys, Tab, Enter, Esc) and with screen readers.
@@ -51,9 +52,11 @@ default [launch profile](Managing-Games#launch-profiles).
 
 Quick launch holds the store launchers and the apps you pick, in the order you want. Until you
 arrange it, it shows every installed store launcher, in store order. To arrange it, go to
-**Settings → General → Tray → Quick launch**:
+**Settings → Window and tray → Quick launch → Edit…**:
 
-- **Move up** and **Move down** (or Alt+Up / Alt+Down) change the order,
+- **Quick launch rows** (1, 2 or 3 buttons; four entries per row) sets how many rows the popup shows. If the
+  entries do not fit, the last tile is **More** (...) and opens a menu with the rest,
+- drag an entry by its handle to move it (Alt+Up / Alt+Down on the focused entry works too),
 - **Remove** takes an entry out,
 - **Add to quick launch** picks an app to add,
 - **Reset to all store launchers** goes back to the automatic list.

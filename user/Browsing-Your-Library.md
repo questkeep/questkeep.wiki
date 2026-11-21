@@ -131,7 +131,7 @@ once.
 A combination belongs to the grouping, not to the view: every view grouped by genre shows
 "Shooters", which the dialog points out. Right-click a combined group for **Edit combined
 group…** (rename it, add or remove groups) or **Split up**. All combined groups, of every
-grouping, are also listed in [Settings → Combined groups](Settings-Reference#combined-groups).
+grouping, are also listed in [Settings → Organizing → Combined groups](Settings-Reference#combined-groups).
 
 ![The Combine groups dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/combine-groups.png)
 
