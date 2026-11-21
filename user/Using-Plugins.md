@@ -212,6 +212,13 @@ Plugins are written by other people. What each kind can do:
 - **Stores** run in a **sandbox**: they can only read the folders and reach the websites they
   declare (shown in the install dialog and under Details), and can't touch anything else on your
   PC. But the games they report are started as programs on your computer, like any game.
+  A store can also declare that it **can read every file on the PC** or **the Windows registry**
+  (read-only, never write): many launchers keep their library in places that differ per PC. Such a
+  store could in theory send what it reads to the websites it lists, so look at those websites in
+  the install dialog: they should be the store's own. Stores from the plugin browser are reviewed
+  first; the install dialog warns when a plugin comes from a folder or a file instead. Stores with
+  an account open a sign-in window that can only visit the sign-in domains listed in the install
+  dialog.
 - **Extensions** are JavaScript running inside Questkeep **with Questkeep's own rights**: they can
   do anything Questkeep can, including starting and removing games. There is no sandbox.
 - **Themes** are only CSS. They can't run code, but they can change how everything looks, including

@@ -140,8 +140,12 @@ When a plugin is unloaded:
 **Themes** are plain CSS: they cannot run code, but they can restyle (and hide) anything.
 **Extensions** are trusted code with the same rights as the app's own interface; there is no
 sandbox. **Stores** are sandboxed: they cannot see the environment, open sockets or read files
-they did not declare, and a call that runs too long or crashes is stopped. The install dialog
-shows the folders and hosts a store asks for, and says when a plugin contains an extension.
+they did not declare, and a call that runs too long or crashes is stopped. A store can declare
+`permissions.filesystem` / `registry` (read-only access to every file or the registry, see
+[Plugin manifest reference](Plugin-Manifest-Reference#broad-access)); the plugin registry reviews
+such plugins, and plugins installed from a folder or zip get a warning. The install dialog
+shows the folders, hosts, sign-in domains and launcher programs a store asks for, and says when a
+plugin contains an extension.
 
 ## The API version
 

@@ -304,13 +304,18 @@ logged as "the plugin panicked: …". Outside Questkeep the lines are dropped.
 | | |
 |---|---|
 | Files | `/plugin` (the installed plugin, read-only), `/data` (`<data>/plugin-data/<id>/`, read-write, kept across updates), declared `read` mounts and the `folders` the user chose (both read-only). Nothing else. |
+| Whole file system | With `permissions.filesystem: "read"`: every file of the PC, read-only, below `/host` (`C:\Games` is `/host/c/Games`, `/home/me` is `/host/home/me`). `known_folder(…)` and `host_path(…)` find and convert paths. |
+| Registry | With `permissions.registry: "read"`: `registry::read`, `subkeys`, `uninstall_entries()`, `appx_packages()` (Windows; empty elsewhere). |
+| Databases | With `filesystem`: `sqlite::query(path, sql, params)`, one read-only `SELECT`/`WITH`/`VALUES` on another program's SQLite database (locked ones work). |
+| Secrets | `secrets::get/set/delete(key)`: the system keyring, under the plugin's own name. Keep tokens there, never in `/data` (other plugins can read it). Limited to 1200 characters per value. |
 | Network | Only `http`, only declared hosts. No sockets. |
 | Environment | No environment variables, arguments, stdin/stdout. No threads. |
 | Time | 120 s per call for scans (installed, owned, categories), metadata, player count, news, achievements and image candidates; 10 s for everything else. |
 | Memory | 256 MB per instance. |
 | Failures | A call that runs over or traps fails with a readable error; the instance is dropped and the next call starts a fresh one (the last `configure` is replayed). |
 | Paths | Paths you **return** for launching must be real paths on the PC, or below a `read` or `folders` mount, which Questkeep translates (see [Paths below a mount](#paths-below-a-mount)). Image files may be sandbox paths. |
-| Accounts | No sign-in or credentials for plugin stores yet. |
+| Accounts | With `permissions.login`: implement `has_account`, `account_status`, `sign_in_with_code`, `sign_out`. Questkeep opens a sign-in window locked to the declared `domains` and hands the captured value (or what a page script reported at `https://questkeep.invalid/…`) to `sign_in_with_code`; `session::refresh()` / `renew()` load the store's website session in a hidden window. The plugin never sees cookies. See the manifest reference. |
+| Launcher | `permissions.launcher.processNames` lists the programs Questkeep may close after a game; `launcher_process()` only takes effect for them. |
 
 ### Folders the user chooses
 

@@ -125,6 +125,36 @@ to declare a folder per system and check in the store which one exists.
 Besides these, every store sees `/plugin` (the installed plugin, read-only) and `/data` (its own
 folder `<data>/plugin-data/<id>/`, read-write).
 
+### Broad access
+
+```json
+"permissions": {
+  "filesystem": "read",
+  "registry": "read",
+  "launcher": { "processNames": ["steam.exe"] },
+  "login": {
+    "title": "Sign in to Example",
+    "url": "https://auth.example.com/login",
+    "domains": ["example.com"],
+    "capture": { "param": "code", "urlPrefix": "https://auth.example.com/done" },
+    "script": "login.js",
+    "session": { "url": "https://www.example.com/account", "script": "session.js", "renewUrl": null }
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `filesystem` | `"read"`: every file of the PC, read-only, below `/host` (Windows: `C:\Games` is `/host/c/Games`). Shown in the install dialog as "Can read every file on this PC". |
+| `registry` | `"read"`: the registry host functions (Windows). |
+| `launcher.processNames` | Executable names Questkeep may close after a game (when the user enabled "Close launcher after playing"). Without it the store has no launcher process. |
+| `login` | The sign-in window: `title`, `url`, `domains` (hosts the windows may visit, subdomains included; any other navigation is blocked), an optional `capture` (`param` of the redirect to `urlPrefix`), `userAgent`, a `script` file, and a website `session` (`url`, `script`, optional `renewUrl`). Every address must be https on one of the `domains`. |
+
+Everything a store reads can only leave the PC through its `http` hosts and sign-in `domains`,
+which the install dialog lists; the plugin registry reviews them (no wildcards or shared-hosting
+domains). Updates that add any of these are never installed by "Update all". Older Questkeep
+versions ignore these fields: set `minApp` in the registry.
+
 ### `folders`
 
 Folders the **user** chooses. Declare one when the plugin needs a folder whose place differs per
