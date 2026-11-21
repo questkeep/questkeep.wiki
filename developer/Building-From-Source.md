@@ -4,13 +4,18 @@
 
 | | Windows | Linux |
 |---|---|---|
-| Rust | stable, via [rustup](https://rustup.rs) | stable, via rustup |
-| C/C++ toolchain | Visual Studio Build Tools with the **C++ workload** | `build-essential` |
-| Node.js | 24 or newer | 24 or newer |
-| pnpm | 10 (`corepack enable`) | 10 |
+| [mise](https://mise.jdx.dev) | `winget install jdx.mise` | `curl https://mise.run | sh` (macOS: `brew install mise`) |
+| Rust, Node.js, pnpm | installed by `mise install` from `mise.toml` | installed by `mise install` |
+| C/C++ toolchain | Visual Studio Build Tools with the **C++ workload**, see below | `build-essential` |
 | System libraries | WebView2 (part of Windows 10/11) | The [Tauri prerequisites](https://tauri.app/start/prerequisites/) (`libwebkit2gtk-4.1-dev`, `librsvg2-dev`, …) plus `libdbus-1-dev` and `pkg-config` |
 
-For the example store plugin also: `rustup target add wasm32-wasip2`.
+`mise install` also adds the Rust components (clippy, rustfmt) and the `wasm32-wasip2` target the example store plugin needs. Activate mise in your shell first ([instructions](https://mise.jdx.dev/getting-started.html#activate-mise)).
+
+**Windows:** mise cannot install the Visual Studio Build Tools. In an administrator terminal:
+
+```powershell
+winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
 
 ## Get it running
 

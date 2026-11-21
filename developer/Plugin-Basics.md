@@ -65,8 +65,8 @@ tested and releasable plugin of the kinds you choose: a **store** (Rust, compile
 an **extension** (plain JavaScript) or a **theme** (CSS).
 
 1. On GitHub, click **Use this template** (**Create a new repository**), then clone the new
-   repository. You need [Node.js](https://nodejs.org) 24 or newer; for a store also
-   [Rust](https://rustup.rs) and `rustup target add wasm32-wasip2`.
+   repository. Run `mise install` in it ([mise](https://mise.jdx.dev) sets up
+   Node.js 24 and, for a store, Rust with the `wasm32-wasip2` target).
 2. Run init in the clone, with the id, the display name and the kinds:
 
    ```sh

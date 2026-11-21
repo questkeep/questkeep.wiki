@@ -20,7 +20,8 @@ sandbox: a store can only read the folders and reach the web hosts it declares.
 **You need**
 
 - Questkeep 0.6 or newer,
-- [Rust](https://rustup.rs) (stable) and the WebAssembly target, installed once:
+- [Rust](https://rustup.rs) (stable) and the WebAssembly target, installed once (a repository
+  created from the plugin template does this with `mise install`):
 
   ```sh
   rustup target add wasm32-wasip2
