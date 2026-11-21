@@ -27,8 +27,12 @@ Plugins with settings add a page of their own, named after the plugin.
 | Record playtime of games started outside Questkeep | On | See [playtime tracking](Game-Page#playtime-tracking) |
 | **Notifications** | | See [Notifications](Notifications) |
 | Show system notifications while Questkeep is in the background | On | Errors and warnings, while the window is minimized or in the tray. They always stay in the bell |
-| **Start page** | | |
+| **Start and statistics pages** | | |
 | Show the start page | On | **Home** in the sidebar |
+|  Show the background of the game played last | On | Its background image, faded and blurred, behind the start page |
+|  Show the recently played games | On | The first shelf of the start page |
+|  Show the recently added games | On | The second shelf of the start page |
+|  Show the statistics | On | The playtime chart and installs per store on the start page. With all four off the start page is empty |
 | Show the statistics page | On | **Statistics** in the sidebar |
 | When Questkeep opens, show | Start page | The start page, one of your views, or the page you had open last |
 | **Sorting** | | |

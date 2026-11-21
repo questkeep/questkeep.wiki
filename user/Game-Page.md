@@ -87,7 +87,7 @@ own. Extra links collapse into **+N more**. Hide links or add your own in
 | **Achievements** | How many you have, the newest ones and the rarest one you have (Steam, Xbox) |
 | **Your activity** | Your playtime per week over the last 12 weeks, and the number of sessions |
 | **News** | The latest news items, from the store (Steam) |
-| **Details** | Release date, developers, publishers, series, platforms, game modes, perspectives, themes, age ratings, install size, date added, play count. Click a value to see all games with it. |
+| **Details** | Release date, developers, publishers, series, platforms, game modes, perspectives, themes, age ratings, install size, date added, play count. Click a value to see all games with it. **Edit sessions…** next to the play count opens the game's play sessions: add one Questkeep did not record, change when one started or how many minutes it counts, or remove one. Playtime, play count and last played follow. |
 | **Library** | Your categories for the game (add or remove them right here), and each store copy with its install state and playtime |
 
 Which cards appear depends on what is known about the game. Plugins can add entries to the game
