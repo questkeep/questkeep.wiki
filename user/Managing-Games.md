@@ -47,7 +47,6 @@ the metadata match). Every change, images and launch profiles included, is appli
 **Unsaved changes.** **Cancel** drops them without asking. **Esc** and a click outside the dialog
 ask first: **Save**, **Discard** or **Keep editing**. Without changes, they just close the dialog.
 
-<!-- SCREENSHOT: images/edit-game.png — the Edit game dialog's General section, with the Name for metadata field next to Sorting name and the Time played field under You -->
 ![The Edit game dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/edit-game.png)
 
 ### General

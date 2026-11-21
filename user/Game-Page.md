@@ -4,7 +4,8 @@
 
 Start a game with any of these:
 
-- the **Play** button on its page, in the details panel, or on its card or row,
+- the **Play** button on its page, in the details panel, or on its card or row (for an app the
+  button says **Start**, as does its entry in the right-click menu and in Ctrl+K),
 - a **double-click** on it, or **Ctrl+Enter** / **F5** when it is selected,
 - **Ctrl+K**, type the name, **Ctrl+Enter**,
 - the [tray](Tray-and-Startup), the start page, or the Apps launcher for apps.

@@ -28,7 +28,6 @@ In [Settings → Window and tray → When a game starts](Settings-Reference#wind
 
 ## The tray menu
 
-<!-- SCREENSHOT: images/tray-popup.png — the tray popup with the Quick launch strip (store launchers and picked apps) under the Recently played and Favorites covers -->
 ![The tray popup on Windows](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/tray-popup.png)
 
 On **Windows**, right-clicking the tray icon opens a popup with:

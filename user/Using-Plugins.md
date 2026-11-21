@@ -122,6 +122,11 @@ installed from a folder or a file, are never offered updates.
    folders and websites a store may access. If the plugin asks for a folder, choose it there
    (see [Folders a plugin asks for](#folders-a-plugin-asks-for)). Read it, then click **Install**.
 
+A **store** or **extension** plugin that does not come from the plugin registry has not been
+reviewed by anyone, so the dialog shows a warning (theme-only plugins do not get one): *"This plugin does not come from the plugin registry, so nobody has
+reviewed it. Only install plugins from authors and sources you trust."* Plugins installed from
+the [plugin browser](#plugin-browser) do not show it.
+
 ![Installing a plugin](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/plugin-install.png)
 
 The plugin starts right away, no restart needed:
