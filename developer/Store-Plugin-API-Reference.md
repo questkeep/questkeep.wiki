@@ -243,7 +243,7 @@ fn add_game_options(&self) -> Vec<AddGameOption> {
     vec![
         AddGameOption::new("new-instance", "New instance").opening_launcher_with_keys(
             "--show-window",
-            LauncherKeys::new("mylauncher.exe", "My Launcher").press("Ctrl+N"),
+            LauncherKeys::new("mylauncher.exe", "My Launcher").press("Mod+N"),
         ),
         AddGameOption::new("browse", "Get games on example.com")
             .opening_browser("https://example.com/games"),
@@ -254,22 +254,28 @@ fn add_game_options(&self) -> Vec<AddGameOption> {
 #### Launcher keys
 
 For a launcher dialog that has no command-line option, `LauncherKeys` presses key combinations once
-the launcher's window is in front (Windows only):
+the launcher's window is in front. They are only sent on Windows so far; elsewhere the option just
+opens the launcher. Write them for every system anyway:
 
 ```rust
 LauncherKeys::new("mylauncher.exe", "My Launcher") // process, start of the window title
     .wait_ms(500)
-    .press("Ctrl+Shift+B")
+    .press("Mod+Shift+B")
     .wait_ms(1500)
     .press("Alt+R")
 ```
 
-- A combination is modifiers and one key joined with `+`: `Ctrl`, `Shift`, `Alt`, `Win` (also
-  `Super`, `Cmd`, `Meta`), then a letter, a digit, `F1`–`F24`, `Enter`, `Tab`, `Esc`, `Space`,
-  `Backspace`, `Delete`, `Insert`, `Home`, `End`, `PageUp`, `PageDown`, `Up`, `Down`, `Left` or
-  `Right`. Case doesn't matter.
+- A combination is modifiers and one key joined with `+`. Case doesn't matter.
+  - Modifiers: `Mod` (Ctrl on Windows and Linux, Cmd on macOS: use it for the usual shortcuts),
+    `Ctrl`, `Shift`, `Alt` (also `Option`), `Win`/`Super` (Windows and Linux only) and
+    `Cmd`/`Command` (macOS only). A modifier the system doesn't have makes the keys invalid.
+  - Keys: a letter, a digit, `F1`–`F24`, `Enter`, `Tab`, `Esc`, `Space`, `Backspace`, `Delete`,
+    `Insert`, `Home`, `End`, `PageUp`, `PageDown`, `Up`, `Down`, `Left` or `Right`.
+  - When a launcher's shortcuts differ by more than the modifier, build the keys per system with
+    `system::platform()`.
 - `wait_ms` waits before the next combination, at most 5000 ms per step; at most 16 steps.
-  `LauncherKeys::parsed()` checks all of it; call it in a unit test. If anything is invalid,
+  `LauncherKeys::parsed(KeyPlatform::Windows)` checks all of it for a system; call it in a unit
+  test. If anything is invalid,
   Questkeep presses none of the keys (and logs why) but still opens the launcher.
 - Questkeep waits up to 20 seconds for a window of the process whose title starts with the given
   text. Before every combination a window of that process must be in front (later steps may go to
