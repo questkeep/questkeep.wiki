@@ -238,7 +238,15 @@ fn add_game_options(&self) -> Vec<AddGameOption> {
 }
 ```
 
-Needs Questkeep 0.8.0 (older versions ignore `launcher_args` and call `run_add_game_option`).
+For a launcher dialog that has no command-line option, the option can also press one shortcut once
+the launcher's window is in front: `.pressing_ctrl("prismlauncher.exe", "Prism Launcher", 'N')`
+(Ctrl plus one letter or digit, Windows only). Questkeep presses it only within 20 seconds of
+opening the launcher, only while a window of that process whose title starts with that text is in
+front, and only when `plugin.json` lists the process in `permissions.launcher.processNames`
+(the install dialog shows it); without that the option just opens the launcher.
+
+Needs Questkeep 0.8.0 (older versions ignore `launcher_args` and `launcher_shortcut` and call
+`run_add_game_option`).
 
 ### Store settings
 
