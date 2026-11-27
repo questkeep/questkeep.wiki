@@ -225,8 +225,20 @@ Achievement { name, description: Option<String>, icon: Option<String>, unlocked_
 
 ### `AddGameOption`
 
-`AddGameOption { id, label }`: an entry in the "+" menu; selecting it calls
-`run_add_game_option(id)`.
+`AddGameOption { id, label, launcher_args }`: an entry in the "+" menu. With `launcher_args` set,
+selecting it opens your store's launcher (what `launcher()` returns) with those command-line
+arguments added, and `run_add_game_option` is not called; this is the way for a plugin to open
+its launcher, since plugins cannot start programs themselves. Without it, selecting the entry
+calls `run_add_game_option(id)`. Either way Questkeep then watches your installed games for a few
+minutes and imports the first new one.
+
+```rust
+fn add_game_options(&self) -> Vec<AddGameOption> {
+    vec![AddGameOption::new("new-instance", "New instance").opening_launcher("--show-window")]
+}
+```
+
+Needs Questkeep 0.8.0 (older versions ignore `launcher_args` and call `run_add_game_option`).
 
 ### Store settings
 
