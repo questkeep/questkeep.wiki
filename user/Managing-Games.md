@@ -4,7 +4,7 @@
 
 Right-click a game (or press the Menu key or Shift+F10) for everything you can do with it:
 
-**Play** (or Install), **Play with** (other profiles) · **Add to favorites**,
+**Play** (or Install), **Play with** (other profiles; **Start** and **Start with** for an app) · **Add to favorites**,
 **Completion status**, **Categories**, **Edit…** (F2) · **Refresh metadata**, **Combine with
 another game…**, **Mark as app**, **Hide** (Del) · **Actions** (your [scripts](Game-Scripts#actions)) · **Open install folder**, **Show in {store}**,
 **Uninstall…**, **Remove from library…**
@@ -39,7 +39,7 @@ for Prism Launcher.
 
 ## Editing a game
 
-**Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has seven sections: General, Details, Links, Launch profiles, Playtime tracking, Images
+**Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has seven sections: General, Details, Links, Launch profiles, Running time tracking, Images
 and Scripts (games added by hand also have **Setup**: executable, arguments, working directory and
 the metadata match). Every change, images and launch profiles included, is applied when you press
 **Save**.
@@ -47,6 +47,7 @@ the metadata match). Every change, images and launch profiles included, is appli
 **Unsaved changes.** **Cancel** drops them without asking. **Esc** and a click outside the dialog
 ask first: **Save**, **Discard** or **Keep editing**. Without changes, they just close the dialog.
 
+<!-- SCREENSHOT: images/edit-game.png — the Edit game dialog, General section; "Running time tracking" in the section list, "Running time" field -->
 ![The Edit game dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/edit-game.png)
 
 ### General
@@ -55,7 +56,7 @@ Name, **Sorting name** (how it sorts; automatic unless you set one: leading word
 left out and numbers sort by value, also roman ones and "Chapter One", so "Final Fantasy XII"
 comes after "Final Fantasy 9"), **Name for metadata** (see below), release date (`YYYY-MM-DD`,
 `YYYY-MM` or `YYYY`), **Type** (Game or App), description, and under **You**: completion status,
-**Your score** (0–100), **Time played** (hours and minutes), categories and **Notes** (anything you
+**Your score** (0–100), **Running time** (hours and minutes), categories and **Notes** (anything you
 want to remember; searchable with a "Notes" filter).
 
 **Name for metadata** is the name that metadata (IGDB, HowLongToBeat) and artwork (SteamGridDB, the
@@ -63,9 +64,9 @@ want to remember; searchable with a "Notes" filter).
 Questkeep searches by the name; a trailing release year in brackets, like "Mass Effect 2 (2010)",
 is then dropped from the search and used as the year.
 
-**Time played** is the time you spent in the game. A store only replaces it when the total it reports is
+**Running time** is how long the game has been running. A store only replaces it when the total it reports is
 larger, so a time you set stays until the store passes it; set it to 0 and sync to take the store's
-time back. Sessions you play later add to it. For a game combined from several
+time back. Later sessions add to it. For a game combined from several
 stores, the whole value goes on the combined entry.
 
 ### Details
@@ -84,8 +85,8 @@ link**).
 
 ### Launch profiles
 
-Profiles are ways to start the game. The **default** one runs on Play and from the tray; all of
-them are in the menu next to Play. Each profile has a name and is based on a **store copy** (with
+Profiles are ways to start the game. The **default** one runs on Play (Start for an app) and from
+the tray; all of them are in the menu next to Play. Each profile has a name and is based on a **store copy** (with
 optional extra arguments, if the store can pass them; Steam can) or on **the executable** (path,
 arguments, working directory). Drag to reorder, **Make default**, **Duplicate**, or **Use
 automatic** to let Play start the first installed store again.
@@ -93,12 +94,12 @@ automatic** to let Play start the first installed store again.
 Examples: a "Windowed" profile with `-windowed`, a "Modded" profile that starts a mod loader's
 executable, a "VR" profile.
 
-### Playtime tracking
+### Running time tracking
 
-- **Record playtime when started outside Questkeep**, per game.
-- **Time played** under General sets the game's total by hand (see [General](#general)).
+- **Record running time when started outside Questkeep**, per game.
+- **Running time** under General sets the game's total by hand (see [General](#general)).
 - **Ignored programs**: one per line, `*` as wildcard. While only these run, the game doesn't
-  count as playing. Useful for launchers and crash reporters that keep running after a game
+  count as running. Useful for launchers and crash reporters that keep running after a game
   closes.
 
 ### Images
@@ -129,7 +130,7 @@ The scripts that belong to this game ([pre, post and action scripts](Game-Script
 - **Hide** (the eye, the game menu or **Del**): the game disappears from your views, the start page
   and the tray. It's still in the **Hidden** view and in **Find a game**. Hide demos, tools you
   never use, or games you finished for good.
-- **Remove from library…** deletes the entry from Questkeep, with its playtime, categories and
+- **Remove from library…** deletes the entry from Questkeep, with its running time, categories and
   notes. The game itself stays installed. A store game comes back with the next sync, as a new
   entry, so for those, hiding is usually what you want.
 - **Uninstall…** hands the uninstall to the store's app, which asks to confirm.
@@ -140,7 +141,7 @@ Software that isn't a game (tools, emulators, mod managers, benchmarks) can be m
 app** (game menu → **Mark as app**, or Edit → General → Type). Apps:
 
 - are left out of views (unless a view's **Type** filter includes them), the start page and the
-  play statistics,
+  statistics,
 - appear in the **Apps** launcher in the title bar (most used first, with **Show all apps**; hiding
   one from its right-click menu removes it from the open launcher at once),
 - are still found by **Find a game** and listed in the tray, marked "(App)".
@@ -150,7 +151,7 @@ Steam's software is marked as apps automatically.
 ## A game in several stores
 
 Own a game on Steam and GOG? **Combine** the two entries into one: the combined game shows every
-store, **Play** starts the installed copy, and playtime from all copies adds up.
+store, **Play** starts the installed copy, and the running time of all copies adds up.
 
 - **Automatically suggested:** after a sync, Questkeep may say "N games look like they're in more
   than one store" with a **Review** button. **Questkeep menu → Games in several stores…** shows the
@@ -166,16 +167,16 @@ store, **Play** starts the installed copy, and playtime from all copies adds up.
 
 When the entries differ, a dialog lets you choose what the combined game keeps: name, images,
 edited details, completion status, score, favorite, categories, notes, links and launch profiles.
-It suggests sensible defaults (the most played entry as the base, the most advanced status, all
+It suggests sensible defaults (the entry with the longest running time as the base, the most advanced status, all
 categories and notes kept).
 
-On the game page's **Library** card, each store copy has a menu: **Play this store first** (which
+On the game page's **Library** card, each store copy has a menu: **Use this store first** (which
 copy Play starts) and **Separate** (make it its own game again).
 
 ## Many games at once
 
 Select several games (Ctrl+click, Shift+click, Ctrl+A). The details panel becomes a panel for all
-of them, with their covers, how many are installed, their total playtime and size, and:
+of them, with their covers, how many are installed, their total running time and size, and:
 
 - **Change all**: completion status, favorite, type, hidden, and categories (add or take off one
   category for all),

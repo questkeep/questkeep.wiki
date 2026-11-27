@@ -14,7 +14,7 @@ A fresh library has:
 | Library | **All games** | Every game, as a grid |
 | | **Favorites** | Your favorites |
 | | **Installed** | Installed games, as a list |
-| | **Recently played** | Games you've played, most recent first |
+| | **Recently started** | Games you've started, most recent first |
 | Other | **Hidden** | Games you've hidden |
 
 Apps (tools, emulators, mod managers) and hidden games are left out of views unless a view's
@@ -86,8 +86,8 @@ were collapsed and how wide panels were.
 
 ## Sorting
 
-**Sort** in the toolbar: **Name**, **Last played**, **Playtime**, **Date added**, **Release
-date**, and under **More**: Play count, Critic score, Community score, Your score, Time to beat,
+**Sort** in the toolbar: **Name**, **Last started**, **Running time**, **Date added**,
+**Release date**, and under **More**: Times started, Critic score, Community score, Your score, Time to beat,
 Install size, Completion status, Developer, Publisher, Series. Then **Ascending** or
 **Descending**.
 
@@ -105,11 +105,11 @@ name ([Editing games](Managing-Games#general)).
 - **Store**, **Category**, **Genre**, **Completion status**,
 - **About the game**: Tag, Feature, Series, Platform, Age rating, Developer, Publisher, Game mode,
   Theme, Perspective,
-- **Time and numbers**: Release year, Playtime (Never played, Under 1 hour, 1–10 hours, …), Last
-  played (Today, This week, This month, This year, Over a year ago), Install size, Critic score.
+- **Time and numbers**: Release year, Running time (Never started, Under 1 hour, 1–10 hours, …),
+  Last started (Today, This week, This month, This year, Over a year ago), Install size, Critic score.
 
 A game with several values (two stores, three genres) appears in each of its groups. Games without
-a value are collected at the end ("None", "No category", "Never played", …). Stores follow your
+a value are collected at the end ("None", "No category", "Never started", …). Stores follow your
 store order, categories and completion statuses the order you gave them in Settings.
 
 - Click a group's header to collapse or expand it. The header of the group you're in stays at
@@ -139,8 +139,8 @@ grouping, are also listed in [Settings → Organizing → Combined groups](Setti
 
 ## Columns (list layout)
 
-The name column always comes first. The default columns are Source, Install state, Playtime, Last
-played and Release year; available are also Release date, Date added, Play count, Completion
+The name column always comes first. The default columns are Source, Install state, Running time,
+Last started and Release year; available are also Release date, Date added, Times started, Completion
 status, Your score, Critic score, Community score, Time to beat, Install size, Favorite,
 Categories, Developers, Publishers, Series, Genres, Tags, Features, Platforms, Game modes, Themes,
 Perspectives, Age ratings and Install folder.
@@ -155,10 +155,10 @@ Columns are part of the view.
 
 **Home** in the sidebar shows:
 
-- **Recently played** and **Recently added**: up to 15 games each, as covers. Click to open a game,
+- **Recently started** and **Recently added**: up to 15 games each, as covers. Click to open a game,
   double-click (or its button) to play or install. Scroll the shelves with the mouse wheel or the
   arrow keys.
-- **Playtime, last 7 days**: a bar per day.
+- **Running time, last 7 days**: a bar per day.
 - **Installed by store**: how much of each store's library is installed.
 
 In [Settings → General](Settings-Reference#general) you choose what Questkeep shows when it opens

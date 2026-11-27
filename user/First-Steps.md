@@ -55,11 +55,11 @@ Plugins can add their own buttons here.
 
 ### The sidebar (6)
 
-- **Home**: the start page with recently played and recently added games and your week in
-  playtime.
-- **Statistics**: your playtime, habits and drives.
+- **Home**: the start page with recently started and recently added games and your week in
+  running time.
+- **Statistics**: your running time, habits and drives.
 - Your **views**, grouped in sections. A fresh library has *All games*, *Favorites*, *Installed*,
-  *Recently played* and *Hidden*. Each shows how many games it holds.
+  *Recently started* and *Hidden*. Each shows how many games it holds.
 - **Plugins**: pages that plugins add (only when there are any).
 - **Explore**: browse the whole library with any filter, without saving anything.
 

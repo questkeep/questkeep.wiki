@@ -2,7 +2,7 @@
 
 Questkeep finds the games of these stores by itself:
 
-| Store | Windows | Linux | Installed games | Owned games (not installed) | Playtime imported |
+| Store | Windows | Linux | Installed games | Owned games (not installed) | Running time imported |
 |---|:-:|:-:|---|---|:-:|
 | [Steam](#steam) | ✔ | ✔ | Automatic | Sign in, or a Steam Web API key | ✔ |
 | [Epic Games](#epic-games) | ✔ | ✔ (Heroic, Legendary) | Automatic | Sign in (Linux: also from Heroic) | ✔ (signed in) |
@@ -32,7 +32,7 @@ Games from anywhere else can be [added by hand](Managing-Games#adding-a-game-by-
   notices when the game is ready.
 - **Syncing** reads every store again: new games are added, changed ones updated. A game that is
   no longer installed is marked as not installed; Questkeep **never deletes** games from your
-  library by itself, so your playtime, favorites and categories are safe.
+  library by itself, so your running time, favorites and categories are safe.
 
 ## Settings → Stores and accounts
 
@@ -128,7 +128,7 @@ SteamVR) are left out; software is marked as an app.
   API key instead**: create a key at [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey),
   enter it and optionally your SteamID64 (empty: the account last signed in to the Steam client).
   A key only works if your profile's **game details are public**.
-- **Playtime and last played** are read from Steam itself.
+- **Running time and last started** are read from Steam's own playtime.
 - **Categories:** your Steam collections become Questkeep categories of the same name
   (see [Categories](Categories#categories-from-your-stores)).
 - **Game details:** description, genres, tags, features (controller support, cloud saves, …),
@@ -143,7 +143,7 @@ SteamVR) are left out; software is marked as an app.
 
 **Windows** (Epic Games Launcher) and **Linux** (Heroic Games Launcher or Legendary).
 
-- **Owned games and playtime:** **Sign in**. On Linux, the libraries Heroic and Lutris have
+- **Owned games and running time:** **Sign in**. On Linux, the libraries Heroic and Lutris have
   cached are used even without signing in.
 - **Covers, backgrounds and descriptions** come from Epic's catalog, also without signing in.
   Epic has no genres; with an IGDB key, IGDB fills them in.
@@ -161,7 +161,7 @@ SteamVR) are left out; software is marked as an app.
 
 - Installed games are found with or without GOG Galaxy, including offline installers.
 - **Owned games:** **Sign in**. On Linux, Heroic's cached library works without signing in.
-- **Playtime** and **tags**: read from GOG Galaxy's local database (Windows, with Galaxy). Your
+- **Running time** and **tags**: read from GOG Galaxy's local database (Windows, with Galaxy). Your
   Galaxy tags become categories.
 - **Game details** from GOG's catalog: description, genres, tags, age ratings, developers.
 - **Option: Launch GOG games through GOG Galaxy.** Galaxy adds cloud saves, its overlay and
@@ -173,7 +173,7 @@ SteamVR) are left out; software is marked as an app.
 **Windows only.** Finds installed PC Game Pass and Microsoft Store games (the Xbox app doesn't
 need to be running).
 
-- **Owned games, playtime and achievements:** **Sign in** with your Microsoft account. Questkeep
+- **Owned games, running time and achievements:** **Sign in** with your Microsoft account. Questkeep
   lists the PC games in your Xbox title history, which includes Game Pass games you've played.
 - **Covers, backgrounds and details** come from the Microsoft Store, without signing in.
 - **Option: Don't import Game Pass games from my Xbox account.** Xbox can't tell a bought game
@@ -192,7 +192,7 @@ need to be running).
   versions. Off by default.
 - Ubisoft provides no game details: add an IGDB key for descriptions and genres, and a SteamGridDB
   key for better covers (Ubisoft's are small).
-- No playtime import.
+- No running time import.
 
 ## EA app
 
@@ -203,7 +203,7 @@ need to be running).
 - Games start from their own executable (they may hand over to the EA app). **Install** goes
   through the EA app; **Uninstall** runs EA's uninstaller, which asks for administrator rights
   (Windows shows its usual prompt).
-- **Playtime and last played** are imported from your EA account (the EA app's own "time played"),
+- **Running time and last started** are imported from your EA account (the EA app's own "time played"),
   for owned games, once you sign in.
 - Games EA lists as several offers or editions (e.g. "Mass Effect 2 (2010)" twice) are imported
   once.
@@ -217,7 +217,7 @@ need to be running).
   again when newly bought games are missing.
 - Box art comes from Battle.net; details from IGDB if you have a key.
 - **Install** opens the game in Battle.net; **Uninstall** runs Blizzard's uninstaller.
-- No playtime import.
+- No running time import.
 
 ## Amazon Games
 
@@ -241,7 +241,7 @@ out.
 - **Names, square covers, wide backgrounds, icons and details** (description, genres, developer,
   store rating) come from the Meta app too. Its covers are square, so with a SteamGridDB key,
   SteamGridDB's portrait covers come first.
-- **Playtime** the Meta app counted on this PC is imported.
+- The **running time** the Meta app counted on this PC is imported.
 - Games start from their own executable, as the Meta app does; the VR runtime starts by itself.
   **Install** and **Show in Meta Horizon Link** open the game's page in the Meta app. The Meta app
   has no way to uninstall a game from outside: uninstall it in the Meta app's library.
@@ -250,15 +250,15 @@ out.
 ## Prism Launcher (Minecraft)
 
 **Windows and Linux** (also Flatpak and portable Prism). Every Prism instance is a game in
-Questkeep, with its icon, playtime and last played date.
+Questkeep, with its icon, running time and last started date.
 
 - **+ → New Minecraft instance** opens Prism's "new instance" dialog; the new instance appears in
   Questkeep once you've created it.
-- Instances start through Prism; playtime is tracked through Minecraft's Java process.
+- Instances start through Prism; running time is tracked through Minecraft's Java process.
 
 ## Lutris
 
-**Linux only.** Finds the games installed in Lutris, with playtime, last played, categories and
+**Linux only.** Finds the games installed in Lutris, with running time, last started, categories and
 local covers. Games using Lutris' Steam runner are left to the Steam store. Games from Lutris'
 service libraries (other than Steam, Epic, GOG and Amazon, which go to their own stores) are
 added as owned games.

@@ -23,16 +23,16 @@ Plugins with settings add a page of their own, named after the plugin.
 | Sync stores automatically | Every 15 minutes | Off, every few minutes, or every hour. Runs in the background without a message, and waits while a game is running |
 | Download missing covers | On | |
 | Download store metadata | On | Descriptions, genres, release dates, backgrounds |
-| **Playtime** | | |
-| Record playtime of games started outside Questkeep | On | See [playtime tracking](Game-Page#playtime-tracking) |
+| **Running time** | | |
+| Record running time of games started outside Questkeep | On | See [running time tracking](Game-Page#running-time-tracking) |
 | **Notifications** | | See [Notifications](Notifications) |
 | Show system notifications while Questkeep is in the background | On | Errors and warnings, while the window is minimized or in the tray. They always stay in the bell |
 | **Start and statistics pages** | | |
 | Show the start page | On | **Home** in the sidebar |
-|  Show the background of the game played last | On | Its background image, faded and blurred, behind the start page |
-|  Show the recently played games | On | The first shelf of the start page |
+|  Show the background of the game started last | On | Its background image, faded and blurred, behind the start page |
+|  Show the recently started games | On | The first shelf of the start page |
 |  Show the recently added games | On | The second shelf of the start page |
-|  Show the statistics | On | The playtime chart and installs per store on the start page. With all four off the start page is empty |
+|  Show the statistics | On | The running time chart and installs per store on the start page. With all four off the start page is empty |
 | Show the statistics page | On | **Statistics** in the sidebar |
 | When Questkeep opens, show | Start page | The start page, one of your views, or the page you had open last |
 | **Sorting** | | |
@@ -55,7 +55,7 @@ See [Tray and startup](Tray-and-Startup).
 | Quick launch rows | 3 | 1 to 3 rows of four entries; entries that do not fit are in a **More** menu behind the last tile |
 | Quick launch | All store launchers | **Edit…** opens the list of store launchers and apps the tray popup's strip shows: drag to reorder (or Alt+Up / Alt+Down on the focused entry), remove, **Add to quick launch**, **Reset to all store launchers** |
 | **When a game starts** | | Only for games started from Questkeep |
-| When a game starts | Do nothing | **Do nothing**, **Minimize Questkeep** or **Hide Questkeep to the tray**. It happens when Questkeep sees the game running, not on Play, so a store's sign-in or update prompt isn't hidden. Hiding to the tray never quits Questkeep, so playtime keeps being tracked |
+| When a game starts | Do nothing | **Do nothing**, **Minimize Questkeep** or **Hide Questkeep to the tray**. It happens when Questkeep sees the game running, not on Play, so a store's sign-in or update prompt isn't hidden. Hiding to the tray never quits Questkeep, so running time keeps being tracked |
 | Bring Questkeep back when the game closes | Off | Without taking focus; with several games running, after the last one closes. Needs a choice other than Do nothing |
 | **After playing** | | |
 | Wait before closing store launchers | 60 seconds | Gives cloud saves time to finish |

@@ -94,7 +94,7 @@ For a pre script, **When → Once the game is running** runs it when Questkeep n
 is running, instead of before the start. Use it for games with **their own launcher** (a launcher
 that then starts the real game): the script should wait for the real game.
 
-Such games need their [playtime tracking](Managing-Games#playtime-tracking) set to the game's own
+Such games need their [running time tracking](Managing-Games#running-time-tracking) set to the game's own
 executable, as the dialog's hint says; otherwise Questkeep takes the launcher for the game.
 
 ### Advanced options
@@ -178,10 +178,10 @@ Good to know:
 | `QK_CRITIC_SCORE` | `{CriticScore}` | Critic score |
 | `QK_COMMUNITY_SCORE` | `{CommunityScore}` | Community score |
 | `QK_RELEASE_DATE` | `{ReleaseDate}` | Release date |
-| `QK_PLAYTIME_SECONDS` | `{PlaytimeSeconds}` | Playtime in seconds |
-| `QK_PLAYTIME` | `{Playtime}` | Playtime as text, like `3h 2m` |
+| `QK_PLAYTIME_SECONDS` | `{PlaytimeSeconds}` | Running time in seconds |
+| `QK_PLAYTIME` | `{Playtime}` | Running time as text, like `3h 2m` |
 | `QK_PLAY_COUNT` | `{PlayCount}` | Number of sessions |
-| `QK_LAST_PLAYED` | `{LastPlayed}` | When it was last played |
+| `QK_LAST_PLAYED` | `{LastPlayed}` | When it was last started |
 | `QK_DATE_ADDED` | `{DateAdded}` | When it was added to Questkeep |
 | `QK_INSTALL_SIZE` | `{InstallSize}` | Install size in bytes |
 
@@ -250,7 +250,7 @@ Only filled for post scripts.
   off" stay balanced. Without any pre script, post scripts only run when the game ran.
 - A launch is accepted right away; pre scripts, the game start and any errors continue in the
   background. Pressing Play again meanwhile does nothing.
-- A game without playtime tracking still runs its pre scripts; its post scripts run right after the
+- A game without running time tracking still runs its pre scripts; its post scripts run right after the
   game is started.
 - A failing pre script (it exits with an error, can't start, or its runtime is missing) doesn't stop
   the launch, unless **Don't start the game if this script fails** is on for it.

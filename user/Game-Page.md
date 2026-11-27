@@ -11,7 +11,7 @@ Start a game with any of these:
 - the [tray](Tray-and-Startup), the start page, or the Apps launcher for apps.
 
 While a game runs, its Play button says **Running…** and a ring marks its card. When it stops,
-Questkeep adds the session to its playtime, play count and last played.
+Questkeep adds the session to its running time, times started and last started.
 
 A game that isn't installed has **Install** instead of Play: Questkeep hands the install to the
 store's app, then notices when it's done ("{name} is installed").
@@ -20,16 +20,19 @@ store's app, then notices when it's done ("{name} is installed").
 
 A game you own in several stores ([combined](Managing-Games#a-game-in-several-stores)) or with
 several [launch profiles](Managing-Games#launch-profiles) gets a small arrow next to Play: choose
-**Play with {store}**, another profile, or **Install with {store}** for a copy that isn't
-installed.
+**Play with {store}** (**Start with {store}** for an app), another profile, or **Install with
+{store}** for a copy that isn't installed.
 
-## Playtime tracking
+## Running time tracking
+
+The running time counts how long a game or app runs, not how long you actually play: a game left
+open in the background counts too.
 
 - **Games started from Questkeep** are followed until they end: an executable together with
   everything it starts; a game started through its store (Steam, Epic, Ubisoft, …) by watching for
   a program in the game's install folder (Questkeep waits up to 90 seconds for it to appear).
 - **Games started elsewhere** (from the store's app, a desktop shortcut, a mod manager) are counted
-  too, as long as **Record playtime of games started outside Questkeep** is on (Settings → General,
+  too, as long as **Record running time of games started outside Questkeep** is on (Settings → General,
   on by default). Sessions shorter than a minute are ignored, so a quick launcher update or settings
   tool doesn't count.
 - **Playtime from the stores** (Steam, Epic, GOG Galaxy, Xbox, Prism, Lutris) is imported on every
@@ -38,21 +41,23 @@ installed.
 - Sessions survive crashes: if Questkeep or your PC goes down while you play, the session is
   closed with the last time the game was seen running.
 
-If a game's playtime isn't recorded, see [Troubleshooting](Troubleshooting#playtime-isnt-recorded)
-and the [tracking settings](Managing-Games#playtime-tracking) of the game.
+If a game's running time isn't recorded, see
+[Troubleshooting](Troubleshooting#running-time-isnt-recorded) and the
+[tracking settings](Managing-Games#running-time-tracking) of the game.
 
 ## The game page
 
 The game page shows everything about a game. You see it in the details panel, in the details
 layout, or full size.
 
+<!-- SCREENSHOT: images/game-page.png — a game page; header strip with "Last started" and "Running time" -->
 ![A game page](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/game-page.png)
 
 ### The header
 
 - The **background image**, **cover**, **name**, first developer and release year.
 - **Play** / **Install** (with the arrow for other stores and profiles).
-- A strip with **Playing now** (players online, for Steam games), **Last played**, **Playtime**,
+- A strip with **Playing now** (players online, for Steam games), **Last started**, **Running time**,
   **Status** (the [completion status](Categories#completion-statuses); click to change it) and the
   **store(s)**.
 - **Favorite** (star), **Hide**, **Edit** (F2) and **More actions**,
@@ -84,12 +89,12 @@ own. Extra links collapse into **+N more**. Hide links or add your own in
 |---|---|
 | **About** | The description (**Show more** for long ones), genres, features and tags. Click a genre, feature or tag to see all games with it. |
 | **Scores** | Critic and player scores, with their source |
-| **Time to beat** | Main story, main + extras and completionist, with a marker for your own playtime. From IGDB or HowLongToBeat. |
+| **Time to beat** | Main story, main + extras and completionist, with a marker for your own running time. From IGDB or HowLongToBeat. |
 | **Achievements** | How many you have, the newest ones and the rarest one you have (Steam, Xbox) |
-| **Your activity** | Your playtime per week over the last 12 weeks, and the number of sessions |
+| **Your activity** | Your **Running time per week** over the last 12 weeks, and the number of sessions |
 | **News** | The latest news items, from the store (Steam) |
-| **Details** | Release date, developers, publishers, series, platforms, game modes, perspectives, themes, age ratings, install size, date added, play count. Click a value to see all games with it. **Edit sessions…** next to the play count opens the game's play sessions: add one Questkeep did not record, change when one started or how many minutes it counts, or remove one. Playtime, play count and last played follow. |
-| **Library** | Your categories for the game (add or remove them right here), and each store copy with its install state and playtime |
+| **Details** | Release date, developers, publishers, series, platforms, game modes, perspectives, themes, age ratings, install size, date added, **Times started**. Click a value to see all games with it. **Edit sessions…** next to Times started opens the game's sessions: add one Questkeep did not record, change when one started or how many minutes it counts, or remove one. Running time, times started and last started follow. |
+| **Library** | Your categories for the game (add or remove them right here), and each store copy with its install state and running time |
 
 Which cards appear depends on what is known about the game. Plugins can add entries to the game
 page's **More actions** menu.

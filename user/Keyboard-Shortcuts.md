@@ -19,7 +19,7 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 |---|---|
 | **Up** / **Down** | Choose a result |
 | **Enter** | Open the game's page |
-| **Ctrl+Enter** | Play (or install) |
+| **Ctrl+Enter** | Play, or Start for an app (or install) |
 | **Esc** | Close |
 
 ## In the library
@@ -37,7 +37,7 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 | **Ctrl+click** / **Shift+click** | Add to the selection / select a range |
 | **Esc** | Clear the selection, or close the floating details panel |
 | **Enter** | Open the details panel |
-| **Ctrl+Enter** or **F5** | Play (or install) |
+| **Ctrl+Enter** or **F5** | Play, or Start for an app (or install) |
 | **F2** | Edit the game |
 | **Del** | Hide (or unhide) the selected games |
 | **Enter** / **Space** on a group header | Collapse or expand the group |
@@ -49,7 +49,7 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 |---|---|
 | **Left** / **Right**, **Home** / **End** | Move along a shelf |
 | **Enter** | Open the game's page |
-| **Ctrl+Enter** or **F5** | Play (or install) |
+| **Ctrl+Enter** or **F5** | Play, or Start for an app (or install) |
 
 ## Menus, pickers and lists
 

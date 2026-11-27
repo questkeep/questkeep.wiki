@@ -7,7 +7,7 @@ in the background. It keeps the **last 5** backups.
 
 A backup holds:
 
-- the **library** (games, playtime and sessions, favorites, categories, notes, views, your edits),
+- the **library** (games, running time and sessions, favorites, categories, notes, views, your edits),
 - the **settings**,
 - the **downloaded images** (covers, backgrounds, icons).
 

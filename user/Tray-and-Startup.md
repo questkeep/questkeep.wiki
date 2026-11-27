@@ -4,7 +4,7 @@
 
 By default, **closing the window keeps Questkeep running in the tray** (the notification area).
 In the tray, the window is closed completely, so Questkeep uses very little memory, while it
-keeps tracking playtime, syncing stores and making backups.
+keeps tracking running time, syncing stores and making backups.
 
 - **Left-click** the tray icon to open the window again.
 - **Right-click** it for the tray menu.
@@ -24,15 +24,16 @@ The icon itself is chosen under **Settings → Window and tray → Tray icon**: 
 
 ## While a game runs
 
-In [Settings → Window and tray → When a game starts](Settings-Reference#window-and-tray), Questkeep can **minimize** or **hide itself to the tray** when a game starts from Questkeep, and **bring itself back** when the game closes. Hiding never quits Questkeep, so playtime is still tracked. Errors that happen meanwhile wait in the [notification bell](Notifications) and show as system notifications.
+In [Settings → Window and tray → When a game starts](Settings-Reference#window-and-tray), Questkeep can **minimize** or **hide itself to the tray** when a game starts from Questkeep, and **bring itself back** when the game closes. Hiding never quits Questkeep, so running time is still tracked. Errors that happen meanwhile wait in the [notification bell](Notifications) and show as system notifications.
 
 ## The tray menu
 
+<!-- SCREENSHOT: images/tray-popup.png — the Windows tray popup; first heading "Recently started" -->
 ![The tray popup on Windows](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/tray-popup.png)
 
 On **Windows**, right-clicking the tray icon opens a popup with:
 
-- **Recently played**: covers of your last played games (up to 8); click one to start it. Apps
+- **Recently started**: covers of your last started games (up to 8); click one to start it. Apps
   are not listed here, as on the start page,
 - **Favorites**: your favorite games (scroll for more),
 - **Quick launch**: a strip of store launchers and apps (see below); entries beyond the chosen
@@ -41,7 +42,7 @@ On **Windows**, right-clicking the tray icon opens a popup with:
 
 It works with the keyboard (arrow keys, Tab, Enter, Esc) and with screen readers.
 
-On **Linux**, a menu offers the same: recently played games, a Favorites submenu, a **Quick launch**
+On **Linux**, a menu offers the same: recently started games, a Favorites submenu, a **Quick launch**
 submenu, Open Questkeep and Exit.
 
 Only installed games that aren't hidden are listed. Which game a tray entry starts follows its

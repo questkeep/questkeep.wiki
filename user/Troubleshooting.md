@@ -54,10 +54,10 @@ Questkeep notices installs and uninstalls by itself and syncs every 15 minutes. 
 The Steam, Battle.net and EA sign-ins keep a browser session in the data folder, so a portable
 copy has its own. Sign in again in that copy.
 
-## Playtime isn't recorded
+## Running time isn't recorded
 
-- Check **Record playtime of games started outside Questkeep** (Settings → General) if you start
-  the game elsewhere, and the same option in the game's **Edit → Playtime tracking**.
+- Check **Record running time of games started outside Questkeep** (Settings → General) if you
+  start the game elsewhere, and the same option in the game's **Edit → Running time tracking**.
 - Sessions shorter than a minute are ignored when the game was started outside Questkeep.
 - Games started through a store are recognized by a program running from the game's **install
   folder**. If the game runs from somewhere else, create a [launch profile](Managing-Games#launch-profiles)

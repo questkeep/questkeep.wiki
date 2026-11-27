@@ -3,6 +3,7 @@
 Everything about using Questkeep: installing it, connecting your stores, finding and playing your
 games, and making the app your own.
 
+<!-- SCREENSHOT: images/overview-library.png — the main window with the demo library; sidebar view "Recently started", details panel strip "Last started" / "Running time" -->
 ![Questkeep's main window](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/overview-library.png)
 
 ## Getting started
@@ -19,11 +20,11 @@ games, and making the app your own.
 |---|---|
 | **[Browsing your library](Browsing-Your-Library)** | Views, the grid, list and details layouts, sorting, grouping, columns, the start page |
 | **[Search and filters](Search-and-Filters)** | Finding a game in a second, and filters for everything else |
-| **[Playing and the game page](Game-Page)** | Play, install, uninstall, everything the game page shows, playtime tracking |
+| **[Playing and the game page](Game-Page)** | Play, install, uninstall, everything the game page shows, running time tracking |
 | **[Managing games](Managing-Games)** | Adding games by hand, editing details and images, launch profiles, combining a game from several stores, hiding, removing, working on many games at once |
 | **[Game scripts](Game-Scripts)** | Run programs and scripts before and after games, and as actions, with everything about the game as variables |
 | **[Categories](Categories)** | Your own categories, automatic categories, completion statuses |
-| **[Statistics](Statistics)** | Your playtime, habits, drives and PC at a glance |
+| **[Statistics](Statistics)** | Your running time, habits, drives and PC at a glance |
 
 ## Making it yours
 
@@ -48,5 +49,5 @@ games, and making the app your own.
 Questkeep reads your installed games straight from your stores' own files, so it works without
 signing in to anything. Signing in (or adding a key) adds the games you own but haven't
 installed. Everything is in one library you can slice into **views** with filters, sorting and
-grouping. Questkeep starts games, notices when they stop and counts your playtime, also for games
+grouping. Questkeep starts games, notices when they stop and counts how long they ran, also for games
 you start elsewhere. And it stays out of your way: closed to the tray, it uses almost no memory.

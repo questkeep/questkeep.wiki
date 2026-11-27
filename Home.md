@@ -6,7 +6,7 @@
 
 Questkeep is a lightweight game library manager and launcher for **Windows and Linux**. It finds
 the games of your stores (Steam, Epic, GOG, Xbox, Ubisoft, EA, Battle.net, Amazon and more),
-puts them in one fast library, starts them and tracks how long you play. Plugins add stores,
+puts them in one fast library, starts them and tracks how long they run. Plugins add stores,
 change the interface and bring new themes.
 
 This wiki has two parts:

@@ -6,7 +6,7 @@ Three ways to find games, from quickest to most powerful:
 |---|---|---|
 | [Find a game](#find-a-game-ctrlk) (**Ctrl+K**) | The whole library, by name | Jump to or start one game |
 | [The filter box](#the-filter-box-ctrlf) (**Ctrl+F**) | The open view, by name | Narrow the view you're looking at |
-| [Filters](#filters) | The open view, by anything | Build views: "installed co-op games under 10 hours I've never played" |
+| [Filters](#filters) | The open view, by anything | Build views: "installed co-op games under 10 hours I've never started" |
 
 All name searches ignore upper and lower case and match anywhere in the name ("witch" finds
 "The Witcher 3"). There is no special search syntax: for anything beyond names, use filters.
@@ -16,16 +16,17 @@ All name searches ignore upper and lower case and match anywhere in the name ("w
 The **Find a game…** box in the middle of the title bar searches your **entire library**: every
 view, hidden games and apps included. Press **Ctrl+K** from anywhere to jump into it.
 
-- Empty, it lists your five most recently played games.
+- Empty, it lists your five most recently started games and apps.
 - Type, and it shows up to seven matches, each with its store and whether it is installed (and
   "Hidden" or "App" where that applies).
-- **Enter** opens the game's page, **Ctrl+Enter** plays it (or installs it), **Esc** closes. Up
+- **Enter** opens the game's page, **Ctrl+Enter** starts it (or installs it), **Esc** closes. Up
   and Down move through the results.
 - A game that no saved view contains opens in [Explore](Browsing-Your-Library#explore) instead,
   with Explore's filters reset.
 
 In a narrow window the box becomes a magnifier button that opens it as a popup.
 
+<!-- SCREENSHOT: images/find-a-game.png — Find a game (Ctrl+K) empty; heading "Recently started", footer "start or install" -->
 ![Find a game](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/find-a-game.png)
 
 ## The filter box (Ctrl+F)
@@ -42,6 +43,7 @@ The filter box is never saved with a view and is cleared when you switch to anot
 are active. Every change applies at once, as an unsaved change to the view
 ([saving views](Browsing-Your-Library#changing-a-view-and-saving-it)).
 
+<!-- SCREENSHOT: images/filters-panel.png — the filter panel; row "Started" with Any / Started / Never -->
 ![The filter panel](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/filters-panel.png)
 
 ### Quick filters
@@ -53,7 +55,7 @@ are active. Every change applies at once, as an unsaved change to the view
 | **Type** | Games, Apps or Both |
 | **Installed** | Any, Yes, No |
 | **Favorite** | Any, Yes, No |
-| **Played** | Any, Played, Never |
+| **Started** | Any, Started, Never |
 | **Hidden games** | Leave out, Include, Only |
 
 **Clear filters** removes all filters (but keeps sorting, grouping and layout).
@@ -68,7 +70,7 @@ Below the quick filters: **Games must match all / any of these**, then your own 
 | **Text** | Any text (name, description, notes), Name, Sorting name, Description, Notes, Developer, Publisher, Series, Genre, Tags, Feature, Platform, Age rating, Game mode, Theme, Perspective, Install folder, Store game ID, Launch path or link, Launch arguments |
 | **About the game** | Genre, Tags, Features, Series, Developer, Publisher, Platform, Age rating, Game mode, Theme, Perspective, Release year |
 | **Scores & length** | Critic score, Community score, Time to beat |
-| **You** | Store, Category, Completion status, Your score, Playtime, Play count, Last played, Date added, Install size |
+| **You** | Store, Category, Completion status, Your score, Running time, Times started, Last started, Date added, Install size |
 
 **Text filters** compare with **contains**, **starts with**, **ends with**, **equals** or **matches
 (regex)** (a regular expression), or check whether the field **is empty** or **has a value**. They
@@ -99,12 +101,12 @@ Active filters appear as **pills** under the toolbar. Click a pill's × to remov
 
 | You want | Filters |
 |---|---|
-| Your backlog | Installed: Yes · Played: Never |
+| Your backlog | Installed: Yes · Started: Never |
 | Short games for tonight | Installed: Yes · Time to beat: < 5 h |
 | Co-op games | Features: any of *Co-op*, *Online Co-op*, *Local Co-op* |
 | Everything by one studio | Developer: any of *Supergiant Games* |
 | Games you noted something about | Notes: has a value |
-| Big games you haven't touched in a year | Install size: 50 GB + · Last played: Over a year ago |
+| Big games you haven't touched in a year | Install size: 50 GB + · Last started: Over a year ago |
 | Games from a series, any spelling | Name: matches (regex) `^(the )?legend of zelda` |
 
 Save a filter combination you use often as a view. The same filter editor gives
