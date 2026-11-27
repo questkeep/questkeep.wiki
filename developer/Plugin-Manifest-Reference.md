@@ -147,7 +147,7 @@ folder `<data>/plugin-data/<id>/`, read-write).
 |---|---|
 | `filesystem` | `"read"`: every file of the PC, read-only, below `/host` (Windows: `C:\Games` is `/host/c/Games`). Shown in the install dialog as "Can read every file on this PC". |
 | `registry` | `"read"`: the registry host functions (Windows). |
-| `launcher.processNames` | Executable names Questkeep may close after a game (when the user enabled "Close launcher after playing"). Without it the store has no launcher process. |
+| `launcher.processNames` | Executable names Questkeep may close after a game (when the user enabled "Close launcher after playing") and press keys in when the user picks an add-game option with launcher keys. Without it the store has no launcher process and no keys are pressed. |
 | `login` | The sign-in window: `title`, `url`, `domains` (hosts the windows may visit, subdomains included; any other navigation is blocked), an optional `capture` (`param` of the redirect to `urlPrefix`), `userAgent`, a `script` file, and a website `session` (`url`, `script`, optional `renewUrl`). Every address must be https on one of the `domains`. |
 
 Everything a store reads can only leave the PC through its `http` hosts and sign-in `domains`,

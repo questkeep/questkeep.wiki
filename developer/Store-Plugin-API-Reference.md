@@ -225,28 +225,60 @@ Achievement { name, description: Option<String>, icon: Option<String>, unlocked_
 
 ### `AddGameOption`
 
-`AddGameOption { id, label, launcher_args }`: an entry in the "+" menu. With `launcher_args` set,
-selecting it opens your store's launcher (what `launcher()` returns) with those command-line
-arguments added, and `run_add_game_option` is not called; this is the way for a plugin to open
-its launcher, since plugins cannot start programs themselves. Without it, selecting the entry
-calls `run_add_game_option(id)`. Either way Questkeep then watches your installed games for a few
-minutes and imports the first new one.
+`AddGameOption { id, label, opens }`: an entry in the "+" menu. `opens` says what selecting it does:
+
+| `opens` | Builder | What happens |
+|---|---|---|
+| `provider` (the default) | `AddGameOption::new(id, label)` | Calls `run_add_game_option(id)`. A plugin cannot start programs there, so this is mostly for built-in stores. |
+| `launcher { args, keys }` | `.opening_launcher(args)`, `.opening_launcher_with_keys(args, keys)` | Opens your store's launcher (what `launcher()` returns) with `args` added, then optionally presses `keys` in it (see below). |
+| `browser { url }` | `.opening_browser(url)` | Opens the page in the user's browser. Only `https://` addresses; anything else gives an error message when selected. Needs no permission. |
+
+Either way Questkeep then watches your installed games for a few minutes and imports the first new
+one.
 
 ```rust
+use questkeep_plugin_sdk::model::{AddGameOption, LauncherKeys};
+
 fn add_game_options(&self) -> Vec<AddGameOption> {
-    vec![AddGameOption::new("new-instance", "New instance").opening_launcher("--show-window")]
+    vec![
+        AddGameOption::new("new-instance", "New instance").opening_launcher_with_keys(
+            "--show-window",
+            LauncherKeys::new("mylauncher.exe", "My Launcher").press("Ctrl+N"),
+        ),
+        AddGameOption::new("browse", "Get games on example.com")
+            .opening_browser("https://example.com/games"),
+    ]
 }
 ```
 
-For a launcher dialog that has no command-line option, the option can also press one shortcut once
-the launcher's window is in front: `.pressing_ctrl("prismlauncher.exe", "Prism Launcher", 'N')`
-(Ctrl plus one letter or digit, Windows only). Questkeep presses it only within 20 seconds of
-opening the launcher, only while a window of that process whose title starts with that text is in
-front, and only when `plugin.json` lists the process in `permissions.launcher.processNames`
-(the install dialog shows it); without that the option just opens the launcher.
+#### Launcher keys
 
-Needs Questkeep 0.8.0 (older versions ignore `launcher_args` and `launcher_shortcut` and call
-`run_add_game_option`).
+For a launcher dialog that has no command-line option, `LauncherKeys` presses key combinations once
+the launcher's window is in front (Windows only):
+
+```rust
+LauncherKeys::new("mylauncher.exe", "My Launcher") // process, start of the window title
+    .wait_ms(500)
+    .press("Ctrl+Shift+B")
+    .wait_ms(1500)
+    .press("Alt+R")
+```
+
+- A combination is modifiers and one key joined with `+`: `Ctrl`, `Shift`, `Alt`, `Win` (also
+  `Super`, `Cmd`, `Meta`), then a letter, a digit, `F1`–`F24`, `Enter`, `Tab`, `Esc`, `Space`,
+  `Backspace`, `Delete`, `Insert`, `Home`, `End`, `PageUp`, `PageDown`, `Up`, `Down`, `Left` or
+  `Right`. Case doesn't matter.
+- `wait_ms` waits before the next combination, at most 5000 ms per step; at most 16 steps.
+  `LauncherKeys::parsed()` checks all of it; call it in a unit test. If anything is invalid,
+  Questkeep presses none of the keys (and logs why) but still opens the launcher.
+- Questkeep waits up to 20 seconds for a window of the process whose title starts with the given
+  text. Before every combination a window of that process must be in front (later steps may go to
+  a dialog the earlier keys opened, whatever its title). As soon as another program is in front it
+  stops, so keys never reach another program.
+- `plugin.json` must list the process in `permissions.launcher.processNames` (the install dialog
+  shows it); without that the keys are dropped and the option just opens the launcher.
+
+Needs Questkeep 0.8.0 (older versions ignore `opens` and call `run_add_game_option`).
 
 ### Store settings
 
@@ -338,7 +370,7 @@ the source, so keep them readable for users.
 | Failures | A call that runs over or traps fails with a readable error; the instance is dropped and the next call starts a fresh one (the last `configure` is replayed). |
 | Paths | Paths you **return** for launching must be real paths on the PC, or below a `read` or `folders` mount, which Questkeep translates (see [Paths below a mount](#paths-below-a-mount)). Image files may be sandbox paths. |
 | Accounts | With `permissions.login`: implement `has_account`, `account_status`, `sign_in_with_code`, `sign_out`. Questkeep opens a sign-in window locked to the declared `domains` and hands the captured value (or what a page script reported at `https://questkeep.invalid/…`) to `sign_in_with_code`; `session::refresh()` / `renew()` load the store's website session in a hidden window. The plugin never sees cookies. See the manifest reference. |
-| Launcher | `permissions.launcher.processNames` lists the programs Questkeep may close after a game; `launcher_process()` only takes effect for them. |
+| Launcher | `permissions.launcher.processNames` lists the programs Questkeep may close after a game and press keys in for an add-game option; `launcher_process()` and `LauncherKeys` only take effect for them. |
 
 ### Folders the user chooses
 
