@@ -18,7 +18,7 @@ Built-in stores implement the same ideas as plugins, with the richer `LibraryPro
 
    | Shape | Good example |
    |---|---|
-   | Local files only | `prism`, `lutris` |
+   | Local files only | `lutris` |
    | Registry and install folders (Windows) | `ubisoft`, `ea` |
    | Account sign-in with a login window | `gog`, `epic` |
    | Website session | `battlenet` |

@@ -34,8 +34,7 @@ Games added by hand can't be installed or uninstalled through Questkeep. Without
 and with an IGDB key, they get descriptions and genres by name like store games. For many such games, a
 [Shelf-like store plugin](Tutorial-Store-Plugin) can be easier.
 
-Some stores offer their own way to add games in the **+** menu, e.g. **New Minecraft instance**
-for Prism Launcher.
+Store plugins can offer their own way to add games in the **+** menu.
 
 ## Editing a game
 
@@ -47,7 +46,6 @@ the metadata match). Every change, images and launch profiles included, is appli
 **Unsaved changes.** **Cancel** drops them without asking. **Esc** and a click outside the dialog
 ask first: **Save**, **Discard** or **Keep editing**. Without changes, they just close the dialog.
 
-<!-- SCREENSHOT: images/edit-game.png — the Edit game dialog, General section; "Running time tracking" in the section list, "Running time" field -->
 ![The Edit game dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/edit-game.png)
 
 ### General
@@ -93,6 +91,12 @@ automatic** to let Play start the first installed store again.
 
 Examples: a "Windowed" profile with `-windowed`, a "Modded" profile that starts a mod loader's
 executable, a "VR" profile.
+
+A profile without a name of its own is named after its store copy. For a combined game with two
+copies from the same store, that name carries the copy's qualifier (*Steam · Half-Life 2: Episode
+One*, see [A game in several stores](#a-game-in-several-stores)); names you typed stay as they
+are. The [tray popup](Tray-and-Startup#the-tray-menu) offers every profile on a game's
+right-click menu.
 
 ### Running time tracking
 
@@ -171,7 +175,13 @@ It suggests sensible defaults (the entry with the longest running time as the ba
 categories and notes kept).
 
 On the game page's **Library** card, each store copy has a menu: **Use this store first** (which
-copy Play starts) and **Separate** (make it its own game again).
+copy Play starts) and **Separate** (make it its own game again). The same choices are in the game
+page's **More actions** menu, under **Stores**: one submenu per copy.
+
+Two copies from the same store are told apart as **Store · qualifier**: the copy's own name (e.g.
+*Steam · Half-Life 2: Episode One*), or, if the names are the same, the install folder's name, or
+the game's ID in the store. You see this label in the Play menu, the store list, these menus and
+the default names of launch profiles.
 
 ## Many games at once
 

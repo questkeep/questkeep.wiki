@@ -3,7 +3,6 @@
 **Statistics** in the sidebar shows what Questkeep knows about your games and how long they ran. (It can be turned
 off in Settings → General → Start page.)
 
-<!-- SCREENSHOT: images/statistics.png — the statistics page; "Total running time", "Running time" chart, "Active hours", "Most used" -->
 ![The statistics page](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/statistics.png)
 
 | Part | Shows |

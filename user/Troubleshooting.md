@@ -21,7 +21,7 @@ the tray first).
 ### A store says "Not installed on this PC"
 
 Questkeep didn't find the store's app. It looks in the usual places (Windows registry and program
-folders; on Linux also Flatpak folders of Steam, Heroic, Lutris and Prism). Start the store's app
+folders; on Linux also Flatpak folders of Steam, Heroic and Lutris). Start the store's app
 once, then sync. Stores that aren't installed are only synced when they can read owned games
 without the app (signed in, or a key).
 

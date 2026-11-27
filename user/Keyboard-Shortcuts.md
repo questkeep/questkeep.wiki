@@ -61,6 +61,23 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 | Typing | Narrows search pickers (stores, categories, columns, groups, filter fields) |
 | **Alt+Up** / **Alt+Down** | Move the focused item in reorderable lists: views and sections (Edit views), columns, stores, categories, completion statuses, source priority, the script lists in Settings → Scripts, Quick launch in Settings → Window and tray |
 
+## Dropdowns
+
+Dropdowns (language, sync interval, theme options, script runtime, …) open a list in Questkeep's
+own menu style.
+
+![An open dropdown in Settings](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-dropdown.png)
+
+| Keys | Action |
+|---|---|
+| **Enter**, **Space**, **Up** / **Down** or **Alt+Down** | Open the list |
+| **Home** / **End** (closed) | Open the list at the first / last option |
+| **Up** / **Down**, **Home** / **End**, **Page Up** / **Page Down** | Move in the open list |
+| Typing | Jump to the option starting with the typed letters |
+| **Enter**, **Space** or **Alt+Up** | Choose the highlighted option |
+| **Esc** | Close without choosing |
+| **Tab** | Close and move on |
+
 ## Editing
 
 | Keys | Action |
@@ -85,7 +102,11 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 | **Arrow keys**, **Home** / **End** | Move |
 | **Tab** / **Shift+Tab** | Next / previous section |
 | **Enter** / **Space** | Start the game, open the launcher, or choose the button |
+| **Menu key** or **Shift+F10** on a game | The game's menu: **Open game page**, **Play with** each launch profile |
 | **Esc** | Close |
+
+With the mouse: **middle click** on a game opens its page in the window; **right click** or
+**Shift+click** opens its menu.
 
 ## Window
 

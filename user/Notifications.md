@@ -31,6 +31,10 @@ and stays until you install them or dismiss it (the **x** on the entry, or **Cle
 the bell marks it read, but the badge keeps counting it, so the bell still shows that something needs
 attention; screen readers announce it as needing attention rather than as unread.
 
+Another one appears once when a store that used to be built in moved to a plugin while your
+library still has its games: **Prism Launcher is now a plugin**, with an **Install plugin**
+button (see [Prism Launcher](Stores#prism-launcher-minecraft)).
+
 Entries you can act on have a button:
 
 | Button | Opens |
@@ -40,6 +44,7 @@ Entries you can act on have a button:
 | **Store settings** | The store's row in Settings → Stores and accounts |
 | **Open file** | A file the message is about |
 | **View updates** | The Plugin updates dialog ([Using plugins](Using-Plugins#updates)) |
+| **Install plugin** | The plugin browser, at the plugin to install ([Using plugins](Using-Plugins#plugin-browser)) |
 
 The last **100** entries are kept, also when you quit Questkeep.
 

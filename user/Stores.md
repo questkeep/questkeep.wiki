@@ -13,12 +13,12 @@ Questkeep finds the games of these stores by itself:
 | [Battle.net](#battlenet) | ✔ | | Automatic | Sign in | |
 | [Amazon Games](#amazon-games) | ✔ | ✔ (Heroic) | Automatic | Sign in (Linux: from Heroic) | |
 | [Meta Horizon Link](#meta-horizon-link) (PC VR) | ✔ | | Automatic | Automatic (from the Meta app, no sign-in) | ✔ |
-| [Prism Launcher](#prism-launcher-minecraft) (Minecraft) | ✔ | ✔ | Every instance | — | ✔ |
 | [Lutris](#lutris) | | ✔ | Automatic | Lutris' service libraries | ✔ |
 | [Heroic (sideloaded)](#heroic-sideloaded) | | ✔ | Games added by hand in Heroic | — | |
 
 Games from anywhere else can be [added by hand](Managing-Games#adding-a-game-by-hand), and
-[plugins](Using-Plugins) can add more stores.
+[plugins](Using-Plugins) can add more stores, for example [Prism Launcher](#prism-launcher-minecraft)
+for Minecraft.
 
 ## How it works
 
@@ -100,7 +100,7 @@ How each launcher is closed:
 | Steam, GOG Galaxy, Battle.net | Told to shut down with the launcher's own clean shutdown command, so cloud saves can finish. Never ended by force. |
 | Ubisoft Connect, Amazon Games, EA app | Asked to close. If it is still running after 2 minutes, it is ended by force. |
 | Epic Games | Ended right away: the Epic launcher has no clean way to quit. |
-| Prism Launcher, Xbox, Meta Horizon Link, games added by hand | No setting. |
+| Xbox, Meta Horizon Link, games added by hand | No setting. |
 
 Good to know:
 
@@ -247,15 +247,6 @@ out.
   has no way to uninstall a game from outside: uninstall it in the Meta app's library.
 - Titles the Meta store doesn't file under games (Bigscreen, for example) are marked as apps.
 
-## Prism Launcher (Minecraft)
-
-**Windows and Linux** (also Flatpak and portable Prism). Every Prism instance is a game in
-Questkeep, with its icon, running time and last started date.
-
-- **+ → New Minecraft instance** opens Prism's "new instance" dialog; the new instance appears in
-  Questkeep once you've created it.
-- Instances start through Prism; running time is tracked through Minecraft's Java process.
-
 ## Lutris
 
 **Linux only.** Finds the games installed in Lutris, with running time, last started, categories and
@@ -270,7 +261,30 @@ Heroic appear under their own stores.
 
 ---
 
+## Prism Launcher (Minecraft)
+
+Prism Launcher is no longer built into Questkeep: it is the **Prism Launcher** plugin
+([questkeep/plugin-prism](https://github.com/questkeep/plugin-prism)). Install it from
+**Settings → Plugins → Browse plugins…** once it is listed there, or from the zip of its
+[latest release](https://github.com/questkeep/plugin-prism/releases) (see
+[Using plugins](Using-Plugins)). With the plugin, every Prism instance is a game in Questkeep
+again, with its icon, running time and last started date.
+
+- **Prism games already in your library stay** and still start without the plugin; they just
+  don't sync. Once the plugin is installed, they sync again, with their running time, categories
+  and combines kept.
+- If your library has Prism games and the plugin isn't installed, the
+  [notification bell](Notifications) says **Prism Launcher is now a plugin** once; its **Install
+  plugin** button opens the plugin browser at the plugin.
+- **New Minecraft instance** is no longer in the **+** menu. To create an instance, open Prism
+  (with the plugin installed, from **Open launcher** in the title bar) and press **Ctrl+N**; the
+  new instance appears with the next sync.
+
 ## Store websites and price comparison
 
 The **+** menu lists **Buy from {store}** for stores with a shop, and **Compare on {site}** for
 price comparison sites you add in [Settings → Price comparison](Settings-Reference#price-comparison).
+Each price comparison site is shown with its own icon (its favicon) once Questkeep has fetched
+it, see [Settings → Price comparison](Settings-Reference#price-comparison).
+
+![The + menu with price comparison sites](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/add-game-menu.png)

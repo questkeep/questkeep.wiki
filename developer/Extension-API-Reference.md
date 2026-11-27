@@ -228,6 +228,7 @@ api.events.on("*", (event) => api.log.debug(event.type, event));
 | `gameError` | | Starting or tracking a game failed |
 | `backgroundWork` | | Background downloads (covers, metadata) progressed |
 | `backupProgress`, `backupFinished` | | A backup progressed or finished |
+| `siteIconsChanged` | | Icons of price comparison sites arrived or changed (read them with `api.invoke("price_site_icons")`) |
 
 ## `api.theme`
 

@@ -97,6 +97,15 @@ result doesn't suit your palette.
 (row heights, grid metrics, panel widths): keep them plain lengths (`240px`), not `var()` or
 `calc()` expressions, or layout maths break.
 
+Dropdowns (the app's own select control; its list is styled like the menus) have these:
+
+| Variable | Default | Notes |
+|---|---|---|
+| `--qk-select-min-width` | `160px` | The list is at least as wide as its button, within these two limits |
+| `--qk-select-max-width` | `480px` | |
+| `--qk-select-chevron-size` | `14px` | The arrow on the button |
+| `--qk-select-icon-size` | `16px` | An option's own icon (a store or app icon), in the button and the list |
+
 ## Parameters
 
 A theme can offer options, shown under the theme picker in Settings → Appearance ("<Name>

@@ -6,7 +6,8 @@ The first time you start Questkeep, it already looks for installed stores and im
 games in the background, and a short dialog **Set up Questkeep** walks you through three steps.
 Every step can be skipped, and everything can be changed later in Settings.
 
-1. **Welcome to Questkeep**: what's about to happen. **Get started** or **Skip setup**.
+1. **Welcome to Questkeep**: what's about to happen. **Get started**, **Skip setup**, or
+   **Restore from a backup…** (see below).
 2. **Your stores**: the same list as Settings → Stores and accounts. Sign in to the stores whose
    *owned* games you want to see too (installed games are found without signing in). See
    [Connecting your stores](Stores).
@@ -23,6 +24,20 @@ Every step can be skipped, and everything can be changed later in Settings.
    empty.
 
 ![The setup dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/first-run.png)
+
+### Coming from another PC or a reinstall
+
+If you have a Questkeep backup (a `.zip` from **Settings → Backups**), choose **Restore from a
+backup…** on the welcome step and pick it. Questkeep checks the file (it refuses files that aren't
+Questkeep backups and backups from a newer version), then asks:
+
+- if the new library is still empty: **Restore this backup?**, confirmed with **Restore and
+  restart**;
+- if games were already imported: **Back up the current library first?** with **Back up and
+  restore**, **Restore without backup** or **Cancel**.
+
+Questkeep then restarts with your restored library. Store sign-ins and API keys are not part of a
+backup: sign in again afterwards. See [Backups and data](Backups-and-Data#importing-a-backup-from-elsewhere).
 
 ## A tour of the window
 
@@ -44,7 +59,7 @@ From left to right:
 |---|---|---|
 | 1 | **Questkeep menu** (the logo) | Edit views, add a game, open a store's launcher, sync, find games that are in several stores, Settings, Exit Questkeep |
 | 2 | **Back / Forward** | Return to the pages, views and games you had open before (also Alt+Left/Right and the mouse's back/forward buttons) |
-| 3 | **+ Add game** | Add a game by hand, store-specific ways to add games (e.g. a new Minecraft instance), store websites, price comparison sites |
+| 3 | **+ Add game** | Add a game by hand, ways to add games that store plugins offer, store websites, price comparison sites (with their icons) |
 | 3 | **Open launcher** | Opens one of your installed stores' own apps |
 | 3 | **Apps** | Your apps (tools, emulators, mod managers) in a small launcher |
 | 3 | **Sync** | The sync panel: sync all stores or one, see what's going on in the background. It spins while Questkeep syncs or downloads covers |

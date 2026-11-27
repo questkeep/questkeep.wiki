@@ -3,7 +3,6 @@
 Everything about using Questkeep: installing it, connecting your stores, finding and playing your
 games, and making the app your own.
 
-<!-- SCREENSHOT: images/overview-library.png — the main window with the demo library; sidebar view "Recently started", details panel strip "Last started" / "Running time" -->
 ![Questkeep's main window](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/overview-library.png)
 
 ## Getting started
@@ -12,7 +11,7 @@ games, and making the app your own.
 |---|---|
 | **[Installation](Installation)** | Which download to pick, portable mode, updates, Linux notes |
 | **[First steps](First-Steps)** | The setup dialog and a tour of the window |
-| **[Connecting your stores](Stores)** | Steam, Epic, GOG, Xbox, Ubisoft, EA, Battle.net, Amazon, Meta Horizon Link, Prism, Lutris, Heroic: what each one finds and how to sign in |
+| **[Connecting your stores](Stores)** | Steam, Epic, GOG, Xbox, Ubisoft, EA, Battle.net, Amazon, Meta Horizon Link, Lutris, Heroic, and Prism Launcher as a plugin: what each one finds and how to sign in |
 
 ## Your library
 

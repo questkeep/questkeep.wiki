@@ -23,6 +23,12 @@ several [launch profiles](Managing-Games#launch-profiles) gets a small arrow nex
 **Play with {store}** (**Start with {store}** for an app), another profile, or **Install with
 {store}** for a copy that isn't installed.
 
+When a combined game has two copies from the same store (say, two Steam versions), each is
+labeled **Store · something** so you can tell them apart: the copy's own name if they differ
+(e.g. *Steam · Half-Life 2: Episode One*), otherwise its install folder's name, otherwise its ID
+in the store. The same label appears in the Play menu, the Library card's store list, **Show in**,
+the More actions menu and the default names of launch profiles.
+
 ## Running time tracking
 
 The running time counts how long a game or app runs, not how long you actually play: a game left
@@ -35,7 +41,8 @@ open in the background counts too.
   too, as long as **Record running time of games started outside Questkeep** is on (Settings → General,
   on by default). Sessions shorter than a minute are ignored, so a quick launcher update or settings
   tool doesn't count.
-- **Playtime from the stores** (Steam, Epic, GOG Galaxy, Xbox, Prism, Lutris) is imported on every
+- **Playtime from the stores** (Steam, Epic, GOG Galaxy, Xbox, Lutris, and plugin stores that
+  report it, such as Prism Launcher) is imported on every
   sync. Questkeep keeps whichever is higher, its own count or the store's, so time played on
   another PC or a Steam Deck shows up too.
 - Sessions survive crashes: if Questkeep or your PC goes down while you play, the session is
@@ -50,7 +57,6 @@ If a game's running time isn't recorded, see
 The game page shows everything about a game. You see it in the details panel, in the details
 layout, or full size.
 
-<!-- SCREENSHOT: images/game-page.png — a game page; header strip with "Last started" and "Running time" -->
 ![A game page](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/game-page.png)
 
 ### The header
@@ -70,12 +76,21 @@ More actions:
 |---|---|
 | Refresh metadata | Fetches the game's details again |
 | Refetch artwork | Replaces cover and background with new ones from SteamGridDB (needs a key) |
+| Edit sessions… | The game's sessions, as from the Details card |
 | Combine with another game… | Combines it with the same game from another store |
-| Your action scripts | Any action beyond the first two buttons |
+| Categories | Tick or untick your categories, as in the Library card; the menu stays open |
+| Open all news ↗ | The store's news page for the game, as at the bottom of the News card (only when there is news) |
 | Open install folder | Opens the folder in your file manager |
 | Show in {store} | Opens the game in the store's app |
+| Your action scripts | Any action beyond the first two buttons |
+| **Stores** (combined games only) | One submenu per store copy (the first one marked *preferred*): **Use this store first** and **Separate** (*Its own game again*), the same as the copy's button in the Library card |
 | Uninstall… | Hands the uninstall to the store's app, which asks to confirm |
 | Remove from library… | Removes the entry from Questkeep (the game stays installed) |
+
+The cards keep their own buttons for all of this; the menu just puts everything in one place,
+reachable from the keyboard without scrolling.
+
+![The More actions menu of a combined game, with the Stores section](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/game-page-more.png)
 
 ### Links
 

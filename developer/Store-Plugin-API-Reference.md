@@ -71,7 +71,7 @@ the answers. The id, name, icon and shop URL are fixed while the plugin is loade
 | `launcher_process() -> Option<LauncherProcess>` | `None` | The launcher as a running program and how to close it. When set, the store's row in Settings offers "Close … after playing" (see [`LauncherProcess`](#launcherprocess)). Must be cheap. |
 | `is_installed() -> bool` | `launcher().is_some()` | Whether the store's client is on this PC. Stores that aren't installed are not synced, unless `has_owned_source`. A store without a client that reads files returns `true`. |
 | `settings() -> StoreSettings` | none | The store's options (switches), shown in its row of Settings → Stores and accounts. |
-| `add_game_options() -> Vec<AddGameOption>` | none | Extra entries in the "+" menu (e.g. "New Minecraft instance"). |
+| `add_game_options() -> Vec<AddGameOption>` | none | Extra entries in the "+" menu (e.g. "New instance" for a launcher that manages game instances). |
 
 ### Syncing
 

@@ -42,11 +42,27 @@ On **Windows**, right-clicking the tray icon opens a popup with:
 
 It works with the keyboard (arrow keys, Tab, Enter, Esc) and with screen readers.
 
+What you can do with a game in the popup (under Recently started or Favorites):
+
+| Do | Result |
+|---|---|
+| **Click**, **Enter** or **Space** | Starts the game with its default launch profile |
+| **Middle click** | Opens the game's page in the Questkeep window |
+| **Right click**, **Shift+click**, the **Menu key** or **Shift+F10** | Opens the game's menu |
+
+The game menu has **Open game page** (with the hint *Middle click*) and, below a separator, one
+**Play with {profile}** entry per [launch profile](Managing-Games#launch-profiles). The default
+profile is in bold and marked *Default*; profiles whose store copy isn't installed are greyed out.
+
+<!-- SCREENSHOT: images/tray-game-menu.png — the Windows tray popup with a game's right-click menu open: "Open game page" (hint "Middle click"), separator, "Play with …" entries, the default in bold with "Default". Needs a real tray; the hidden test instance has none. -->
+![The game menu in the tray popup](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/tray-game-menu.png)
+
 On **Linux**, a menu offers the same: recently started games, a Favorites submenu, a **Quick launch**
 submenu, Open Questkeep and Exit.
 
 Only installed games that aren't hidden are listed. Which game a tray entry starts follows its
-default [launch profile](Managing-Games#launch-profiles).
+default [launch profile](Managing-Games#launch-profiles); on Windows, a game's right-click menu in
+the popup offers the other profiles too.
 
 ### Quick launch
 

@@ -146,6 +146,15 @@ Websites that compare game prices across shops (for example IsThereAnyDeal). Eac
 **+** menu as **Compare on {site}**. Add one with a name and an https address, or pick from the
 **Suggestions** for your region. None by default.
 
+Each site is shown with its own icon, here and in the **+** menu. Questkeep fetches it once from
+the site's home page (the icon the page names, else `/favicon.ico`), in the background, and
+fetches it again every 30 days; if that fails (say, while you're offline), it tries again a day
+later. Until an icon is there, a globe stands in. **Refresh icons** fetches all of them again
+now. Apart from these icon requests, Questkeep only opens a site in your browser when you choose
+it.
+
+![Settings → Price comparison](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-price-sites.png)
+
 ## Plugins
 
 Install, update, disable and remove plugins. **Browse plugins…** opens the plugin registry with
@@ -162,8 +171,8 @@ Using plugins.
 
 ## Backups
 
-Automatic backups, how often, how many to keep, the folder, **Back up now** and **Restore…**. See
-[Backups and data](Backups-and-Data).
+Automatic backups, how often, how many to keep, the folder, **Back up now**, **Import backup…**
+(restore a backup zip from anywhere) and **Restore…**. See [Backups and data](Backups-and-Data).
 
 ## Updates
 
