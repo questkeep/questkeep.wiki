@@ -12,6 +12,7 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 | **Tab** / **Shift+Tab** | Move between controls |
 | **Menu key** or **Shift+F10** | Open the context menu of the focused item |
 | **Ctrl+Shift+N** | Open the [notification bell](Notifications) |
+| **Ctrl+Shift+A** | Open [Activity](Activity) |
 
 ## Find a game
 
@@ -50,6 +51,16 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 | **Left** / **Right**, **Home** / **End** | Move along a shelf |
 | **Enter** | Open the game's page |
 | **Ctrl+Enter** or **F5** | Play, or Start for an app (or install) |
+
+## Activity
+
+| Keys | Action |
+|---|---|
+| **Ctrl+Shift+A** | Open the [Activity](Activity) page (anywhere) |
+| **Left** / **Right** (or **Up** / **Down**) on the Library / System switch | Switch between the two parts |
+| **Up** / **Down**, **Home** / **End** | Move between the lines of the log |
+| **Enter** / **Space** | Open or close the focused line (a change's fields, a batch's games) |
+| **Esc** | Close a game's activity panel |
 
 ## Menus, pickers and lists
 

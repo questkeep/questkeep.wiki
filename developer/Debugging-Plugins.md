@@ -54,6 +54,18 @@ QUESTKEEP_LOG="info,questkeep=debug,questkeep_core=debug,questkeep_plugins=debug
 
 Quit Questkeep from the tray first: a second start only brings the running copy to the front.
 
+## The Activity page
+
+Without opening the log, **Activity** (Ctrl+Shift+A, or **Activity** on your plugin in
+Settings → Plugins, which filters it to your plugin) shows what users see of your plugin:
+
+- **Library**: every change your plugin made to games (a store's syncs, an extension's
+  `api.invoke` calls), with each field's value before and after;
+- **System**: your plugin being installed, updated, turned on and off, reloaded or failing to load;
+  a store's web requests per host and its `warn`/`error` log lines.
+
+See [Activity](Activity) in the user manual.
+
 ## The developer tools (extensions and themes)
 
 Extensions log to the **window's console** (`api.log.*`, `console.*`, uncaught errors), and

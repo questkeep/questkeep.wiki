@@ -17,6 +17,8 @@ are collected in the **notification bell**, at the top right of the title bar.
 - The newest entry is on top. Each one shows its time, its message and where it came from
   (Launch, Scripts, Launchers, Sync, Plugins or App).
 - **Dismiss** (the small button on an entry) removes one entry; **Clear all** empties the list.
+- **Show all activity** at the bottom opens the [Activity](Activity) page: everything that changed
+  in your library and what Questkeep did in the background, not only the problems.
 
 ## What goes in
 

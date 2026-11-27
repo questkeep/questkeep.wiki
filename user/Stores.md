@@ -79,8 +79,10 @@ in…** button, and the sync button gets a yellow dot.
 
 ![The sync panel](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/sync-panel.png)
 
-After a sync, a message sums up what changed ("Sync finished: 3 added, 12 updated"). Covers and
-details are then downloaded in the background; the sync button shows what's going on.
+After a sync, a message sums up what changed ("Sync finished: 3 added, 12 updated"). Its
+**Details** button opens [Activity](Activity) at that sync: the games it added, removed or changed,
+each with what changed. Covers and details are then downloaded in the background; the sync button
+shows what's going on.
 
 ### Closing a store's launcher after playing
 

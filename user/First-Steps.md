@@ -57,7 +57,7 @@ From left to right:
 
 | # | Part | What it does |
 |---|---|---|
-| 1 | **Questkeep menu** (the logo) | Edit views, add a game, open a store's launcher, sync, find games that are in several stores, Settings, Exit Questkeep |
+| 1 | **Questkeep menu** (the logo) | Edit views, add a game, open a store's launcher, sync, find games that are in several stores, [Activity](Activity) (Ctrl+Shift+A), Settings, Exit Questkeep |
 | 2 | **Back / Forward** | Return to the pages, views and games you had open before (also Alt+Left/Right and the mouse's back/forward buttons) |
 | 3 | **+ Add game** | Add a game by hand, ways to add games that store plugins offer, store websites, price comparison sites (with their icons) |
 | 3 | **Open launcher** | Opens one of your installed stores' own apps |

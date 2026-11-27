@@ -254,6 +254,12 @@ in camelCase (`{ providerId }`). Rejects with a readable message. The commands a
 and their payload types in `ui/src/bindings`. Commands are **not** a stable interface the way
 `api` is; prefer `api` where it covers what you need.
 
+Changes made through `api.invoke` are recorded in the user's [Activity](Activity) log under
+your plugin's name ("Example Extension plugin edited Skyward Kingdoms"), not as the user's own.
+The user can filter the log to your plugin with the **Activity** button on its row in
+Settings → Plugins. (`fetch` of an extension is not listed there; only store plugins' web
+requests are.)
+
 Some useful ones:
 
 | Command | Arguments | Does |

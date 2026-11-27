@@ -10,7 +10,7 @@ Plugins with settings add a page of their own, named after the plugin.
 (Categories, Combined groups, Completion statuses) · [Artwork and metadata](#artwork) ·
 [Price comparison](#price-comparison) · [Scripts](#scripts)
 
-**System:** [Plugins](#plugins) · [Backups](#backups) · [Updates and about](#updates)
+**System:** [Plugins](#plugins) · [Backups](#backups) · [Activity](#activity) · [Updates and about](#updates)
 
 ## General
 
@@ -173,6 +173,23 @@ Using plugins.
 
 Automatic backups, how often, how many to keep, the folder, **Back up now**, **Import backup…**
 (restore a backup zip from anywhere) and **Restore…**. See [Backups and data](Backups-and-Data).
+
+## Activity
+
+How much of the [activity log](Activity) is kept. **Storage** at the top shows the size of the
+**Library** and **System** parts against the library limit, the number of entries and system
+events, the file on disk and the oldest entry.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| **Keep library activity up to** | 50 MB | 5 to 2048 MB. When the library part grows larger, the oldest entries go first. Play sessions are not affected. |
+| **Keep system activity for** | 30 days | 7, 14, 30, 90, 180 or 365 days |
+| **Record plugin network requests** | On | Lists store plugins' web requests under System: host names and counts only, never what was sent |
+
+**Clear activity…** asks which part to clear: **Library activity**, **System activity** or
+**Both**. Your library itself is not changed.
+
+![Settings → Activity](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-activity.png)
 
 ## Updates
 

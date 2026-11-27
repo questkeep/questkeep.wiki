@@ -11,6 +11,7 @@
 - [Game scripts](Game-Scripts)
 - [Categories](Categories)
 - [Statistics](Statistics)
+- [Activity](Activity)
 - [Tray and startup](Tray-and-Startup)
 - [Notifications](Notifications)
 - [Appearance and themes](Appearance-and-Themes)

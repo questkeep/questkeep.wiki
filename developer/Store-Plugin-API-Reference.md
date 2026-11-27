@@ -288,6 +288,7 @@ if response.is_success() {
 | Errors | `Err(ProviderError::Network)` when the host is not declared or the request failed. An error status is still `Ok`. |
 | Limits | 20 s timeout, answers up to 16 MB, no redirects |
 | Outside Questkeep | Always an error (native builds and tests) |
+| Activity log | Users see your requests under **Activity → System**, one line per piece of work (a sync, a fetch) and host: the host name, how many requests, how many failed and how much came back. Never the path, query or body. Users can turn this off ("Record plugin network requests"). |
 
 ## `log`
 
@@ -297,7 +298,9 @@ log::info(format!("found {} games", games.len()));
 ```
 
 `debug`, `info`, `warn`, `error` write to Questkeep's log, tagged with the plugin. A panic is
-logged as "the plugin panicked: …". Outside Questkeep the lines are dropped.
+logged as "the plugin panicked: …". Outside Questkeep the lines are dropped. `warn` and `error`
+lines also appear in the user's [Activity](Activity) page under **System**, with your plugin as
+the source, so keep them readable for users.
 
 ## The sandbox
 

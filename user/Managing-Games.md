@@ -5,8 +5,8 @@
 Right-click a game (or press the Menu key or Shift+F10) for everything you can do with it:
 
 **Play** (or Install), **Play with** (other profiles; **Start** and **Start with** for an app) · **Add to favorites**,
-**Completion status**, **Categories**, **Edit…** (F2) · **Refresh metadata**, **Combine with
-another game…**, **Mark as app**, **Hide** (Del) · **Actions** (your [scripts](Game-Scripts#actions)) · **Open install folder**, **Show in {store}**,
+**Completion status**, **Categories**, **Edit…** (F2) · **Refresh metadata**, **Edit sessions…**,
+**Activity…** (the game's [activity](Activity#a-games-activity)), **Combine with another game…**, **Mark as app**, **Hide** (Del) · **Actions** (your [scripts](Game-Scripts#actions)) · **Open install folder**, **Show in {store}**,
 **Uninstall…**, **Remove from library…**
 
 Plugins can add their own entries.

@@ -24,6 +24,7 @@ games, and making the app your own.
 | **[Game scripts](Game-Scripts)** | Run programs and scripts before and after games, and as actions, with everything about the game as variables |
 | **[Categories](Categories)** | Your own categories, automatic categories, completion statuses |
 | **[Statistics](Statistics)** | Your running time, habits, drives and PC at a glance |
+| **[Activity](Activity)** | What changed in your library, who changed it and why; what Questkeep and its plugins did behind the scenes |
 
 ## Making it yours
 

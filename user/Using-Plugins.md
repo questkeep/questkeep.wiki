@@ -152,6 +152,7 @@ and in the install dialog.
 | **Disable** / **Enable** | Turns the plugin off and on. Its files and settings are kept. |
 | **Reload** | Copies the plugin from where it was installed from again and restarts it |
 | **Reload on change** | For plugin authors: reloads whenever the source folder changes |
+| **Activity** | The [Activity](Activity) page filtered to this plugin: the changes it made to your games, and what it did behind the scenes (installs, updates, errors, the websites it contacted) |
 | **Remove…** | Unloads and deletes the plugin. Optionally also its own data. |
 
 **Updating** a plugin: install the new version the same way, use the browser's version list, or
@@ -230,6 +231,12 @@ Plugins are written by other people. What each kind can do:
   hiding parts of the app.
 
 **Only install plugins from people you trust**, as you would with any program.
+
+To see what a plugin did, use its **Activity** button in Settings → Plugins. Changes an extension
+makes to your games are listed under its name, and a store's web requests are listed per website
+(host names and counts only; turn this off in [Settings → Activity](Settings-Reference#activity)).
+This helps you understand what happened, but it is not proof: an extension runs with Questkeep's
+rights and could make a change look like your own.
 
 ## Making plugins
 

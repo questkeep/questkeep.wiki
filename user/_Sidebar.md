@@ -13,6 +13,7 @@
 - [Game scripts](Game-Scripts)
 - [Categories](Categories)
 - [Statistics](Statistics)
+- [Activity](Activity)
 
 **Making it yours**
 - [Tray and startup](Tray-and-Startup)

@@ -8,6 +8,8 @@ in the background. It keeps the **last 5** backups.
 A backup holds:
 
 - the **library** (games, running time and sessions, favorites, categories, notes, views, your edits),
+- the [activity log](Activity) (`activity.sqlite`), so a restored library comes back with its own
+  history,
 - the **settings**,
 - the **downloaded images** (covers, backgrounds, icons).
 
@@ -38,7 +40,9 @@ open or quit now (which deletes the unfinished backup).
 2. Confirm with **Restore and restart**.
 
 Questkeep first backs up your current library (so a restore can be undone), then replaces the
-library, settings and images with the backup and restarts. Your backup settings stay as they are.
+library, its activity log, settings and images with the backup and restarts. The activity log then
+starts with **Restored the backup from …**; a backup from before the activity log existed
+restores with an empty one. Your backup settings stay as they are.
 API keys and sign-ins are not touched. A backup from a newer Questkeep version can't be restored
 into an older one.
 
@@ -84,6 +88,7 @@ from a backup…** on the welcome step.
 | Item | What it is |
 |---|---|
 | `library.sqlite` | The library database |
+| `activity.sqlite` | The [activity log](Activity) |
 | `settings.json` | Your settings (no keys or passwords) |
 | `images/` | Downloaded covers, backgrounds and icons |
 | `backups/` | Automatic backups (unless you chose another folder) |
