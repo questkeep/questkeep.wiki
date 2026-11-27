@@ -55,7 +55,7 @@ All methods take `&self`. Keep state that changes (what `configure` hands you) i
 ### Identity and capabilities
 
 These are asked once when the plugin loads and again after every `configure`; Questkeep remembers
-the answers. The id, name, icon and shop URL are fixed while the plugin is loaded.
+the answers. The id, name and icon are fixed while the plugin is loaded.
 
 | Method | Default | Meaning |
 |---|---|---|
@@ -66,18 +66,18 @@ the answers. The id, name, icon and shop URL are fixed while the plugin is loade
 | `can_scan_owned() -> bool` | `false` | Whether `scan_owned` is implemented. |
 | `can_uninstall() -> bool` | `false` | Whether `uninstall_action` can work on this PC. |
 | `has_launcher_pages() -> bool` | `false` | Whether `launcher_page` can work on this PC. |
-| `shop_url() -> Option<String>` | `None` | The store's website (https), offered in the "+" menu. |
+| `shop_url() -> Option<String>` | `None` | **Deprecated:** return an `AddGameOption::buy` instead (see [`AddGameOption`](#addgameoption)). A store that still sets it and has no "Buy from" option gets one opening this https address. |
 | `launcher() -> Option<PlayAction>` | `None` | Opens the store's own launcher (tray, apps menu). Must be cheap. |
 | `launcher_process() -> Option<LauncherProcess>` | `None` | The launcher as a running program and how to close it. When set, the store's row in Settings offers "Close … after playing" (see [`LauncherProcess`](#launcherprocess)). Must be cheap. |
 | `is_installed() -> bool` | `launcher().is_some()` | Whether the store's client is on this PC. Stores that aren't installed are not synced, unless `has_owned_source`. A store without a client that reads files returns `true`. |
 | `settings() -> StoreSettings` | none | The store's options (switches), shown in its row of Settings → Stores and accounts. |
-| `add_game_options() -> Vec<AddGameOption>` | none | Extra entries in the "+" menu (e.g. "New instance" for a launcher that manages game instances). |
+| `add_game_options() -> Vec<AddGameOption>` | none | The store's entries in the Add game ("+") menu: ways to add games (e.g. "New instance" for a launcher that manages game instances), its shop ("Buy from") and where product keys are redeemed ("Activate on"). Entries opening a web page show even while the store isn't installed, the others only while it is. |
 
 ### Syncing
 
 | Method | Default | Meaning |
 |---|---|---|
-| `configure(&config)` | nothing | The store's settings as JSON (`null` when unset), e.g. `{"includeDemos": true}`. Called before every sync. |
+| `configure(&config)` | nothing | The store's settings as JSON (`null` when unset), e.g. `{"includeDemos": true}`. Called before every sync, and when the settings changed before the Add game menu asks for `add_game_options`. |
 | `scan_installed() -> Result<Vec<ImportedGame>>` | **required** | The games installed on this PC. |
 | `scan_owned(&config) -> Result<Vec<ImportedGame>>` | `Unsupported` | All owned games, installed or not (`installed: false` for the latter). `NotConfigured` silently falls back to installed games only. |
 | `has_owned_source(&config) -> bool` | `false` | Whether owned games can be read without the client (a key in `config`, a cache file). |
@@ -225,16 +225,31 @@ Achievement { name, description: Option<String>, icon: Option<String>, unlocked_
 
 ### `AddGameOption`
 
-`AddGameOption { id, label, opens }`: an entry in the "+" menu. `opens` says what selecting it does:
+`AddGameOption { id, label, section, opens }`: an entry in the Add game ("+") menu. `section` is the
+submenu it is listed in; users can also put any entry at the top of the menu (Settings → Window and
+tray → Title bar), labelled with its submenu's name in front. (`section`, `buy` and `activate` are
+new after Questkeep 0.7; with an SDK tag up to `v0.7.0`, use `shop_url()` for the shop.)
+
+| `section` | Builder | Submenu | `label` |
+|---|---|---|---|
+| `add` (the default) | `AddGameOption::new(id, label)` | **Add** | What it does, e.g. `New instance` |
+| `buy` | `AddGameOption::buy(id, store_name)` | **Buy from** | Your store's name ("Buy from My Store") |
+| `activate` | `AddGameOption::activate(id, store_name)` | **Activate on** | Your store's name; open where a product key is redeemed |
+
+`opens` says what selecting it does:
 
 | `opens` | Builder | What happens |
 |---|---|---|
-| `provider` (the default) | `AddGameOption::new(id, label)` | Calls `run_add_game_option(id)`. A plugin cannot start programs there, so this is mostly for built-in stores. |
+| `provider` (the default) | none | Calls `run_add_game_option(id)`. A plugin cannot start programs there, so this is mostly for built-in stores. |
 | `launcher { args, keys }` | `.opening_launcher(args)`, `.opening_launcher_with_keys(args, keys)` | Opens your store's launcher (what `launcher()` returns) with `args` added, then optionally presses `keys` in it (see below). |
 | `browser { url }` | `.opening_browser(url)` | Opens the page in the user's browser. Only `https://` addresses; anything else gives an error message when selected. Needs no permission. |
+| `uri { uri }` | none | Built-in stores only: options of plugins that use it are dropped. |
 
-Either way Questkeep then watches your installed games for a few minutes and imports the first new
-one.
+After an `add` entry Questkeep watches your installed games for a few minutes and imports the first
+new one; `buy` and `activate` entries just open their page.
+
+The options are asked for again after every `configure`, so they can follow your store's settings,
+for example a switch between opening the shop in the launcher or in the browser.
 
 ```rust
 use questkeep_plugin_sdk::model::{AddGameOption, LauncherKeys};
@@ -245,8 +260,8 @@ fn add_game_options(&self) -> Vec<AddGameOption> {
             "--show-window",
             LauncherKeys::new("mylauncher.exe", "My Launcher").press("Mod+N"),
         ),
-        AddGameOption::new("browse", "Get games on example.com")
-            .opening_browser("https://example.com/games"),
+        AddGameOption::buy("shop", "My Store").opening_browser("https://example.com/games"),
+        AddGameOption::activate("redeem", "My Store").opening_browser("https://example.com/redeem"),
     ]
 }
 ```

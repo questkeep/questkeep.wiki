@@ -122,7 +122,9 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 
 use chrono::{DateTime, Utc};
-use questkeep_plugin_sdk::model::{GameLink, GameMetadata, ImportedGame, PlayAction, TrackingMode};
+use questkeep_plugin_sdk::model::{
+    AddGameOption, GameLink, GameMetadata, ImportedGame, PlayAction, TrackingMode,
+};
 use questkeep_plugin_sdk::{ImageCandidate, Provider, ProviderError, export_provider, http, log};
 use serde::Deserialize;
 
@@ -342,8 +344,12 @@ fn collections(library: &Library) -> HashMap<String, Vec<String>> {
         Some(PlayAction::uri(format!("nebula://store/{source_game_id}")))
     }
 
-    fn shop_url(&self) -> Option<String> {
-        Some("https://store.nebula.example".into())
+    fn add_game_options(&self) -> Vec<AddGameOption> {
+        vec![
+            AddGameOption::buy("shop", "Nebula").opening_browser("https://store.nebula.example"),
+            AddGameOption::activate("redeem", "Nebula")
+                .opening_browser("https://store.nebula.example/redeem"),
+        ]
     }
 ```
 
@@ -351,8 +357,10 @@ Questkeep never installs or deletes games itself: it hands the job to the launch
 user. After an install started from Questkeep, it watches until the store reports the game as
 installed. The next sync after an uninstall marks the game as not installed.
 
-`launcher_page` adds "Show in Nebula" to the game's menu; `shop_url` adds the store's website to
-the "+" menu.
+`launcher_page` adds "Show in Nebula" to the game's menu. `add_game_options` adds **Buy from
+Nebula** and **Activate on Nebula** (where product keys are redeemed) to the Add game ("+") menu;
+both open in the browser, so they show even on a PC without the Nebula launcher. (These came after
+Questkeep 0.7: with an SDK tag up to `v0.7.0`, return the shop's address from `shop_url()` instead.)
 
 ## 6. Metadata and images from a web API
 
@@ -429,7 +437,8 @@ impl ApiGame {
 
 There is more: `news(id)` for the game page's news card, `player_count(id)` for "playing now",
 `achievements(config, id)`, `icon_candidates(id)`, `launch_with_args(id, args)` for launch
-profiles and `add_game_options()` for entries in the "+" menu. See the
+profiles and more `add_game_options()` entries, such as a launcher's own "new instance" dialog.
+See the
 [Store plugin API reference](Store-Plugin-API-Reference).
 
 ## 7. Unit tests
@@ -510,7 +519,9 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 
 use chrono::{DateTime, Utc};
-use questkeep_plugin_sdk::model::{GameLink, GameMetadata, ImportedGame, PlayAction, TrackingMode};
+use questkeep_plugin_sdk::model::{
+    AddGameOption, GameLink, GameMetadata, ImportedGame, PlayAction, TrackingMode,
+};
 use questkeep_plugin_sdk::{ImageCandidate, Provider, ProviderError, export_provider, http, log};
 use serde::Deserialize;
 
@@ -672,8 +683,13 @@ impl Provider for Nebula {
         Some(PlayAction::uri("nebula://open"))
     }
 
-    fn shop_url(&self) -> Option<String> {
-        Some("https://store.nebula.example".into())
+    /// "Buy from Nebula" and "Activate on Nebula" in the Add game menu.
+    fn add_game_options(&self) -> Vec<AddGameOption> {
+        vec![
+            AddGameOption::buy("shop", "Nebula").opening_browser("https://store.nebula.example"),
+            AddGameOption::activate("redeem", "Nebula")
+                .opening_browser("https://store.nebula.example/redeem"),
+        ]
     }
 
     fn scan_installed(&self) -> Result<Vec<ImportedGame>, ProviderError> {

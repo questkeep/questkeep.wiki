@@ -13,7 +13,8 @@ Plugins can add their own entries.
 
 ## Adding a game by hand
 
-For games that don't come from a store: **+** in the title bar → **Add a game…**. The dialog is
+For games that don't come from a store: **+** in the title bar → **Add a game…** (or **Add →
+Manual game…** when you took it out of the menu's quick access). The dialog is
 the [Edit game dialog](#editing-a-game) with one more section first, **Setup**:
 
 ![The Add game dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/add-game.png)
@@ -34,7 +35,7 @@ Games added by hand can't be installed or uninstalled through Questkeep. Without
 and with an IGDB key, they get descriptions and genres by name like store games. For many such games, a
 [Shelf-like store plugin](Tutorial-Store-Plugin) can be easier.
 
-Store plugins can offer their own way to add games in the **+** menu.
+Store plugins can offer their own way to add games in the **+** menu's **Add** submenu.
 
 ## Editing a game
 

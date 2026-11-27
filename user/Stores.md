@@ -282,11 +282,42 @@ again, with its icon, running time and last started date.
   (with the plugin installed, from **Open launcher** in the title bar) and press **Ctrl+N**; the
   new instance appears with the next sync.
 
-## Store websites and price comparison
+## Buying games, activating keys and price comparison
 
-The **+** menu lists **Buy from {store}** for stores with a shop, and **Compare on {site}** for
-price comparison sites you add in [Settings → Price comparison](Settings-Reference#price-comparison).
-Each price comparison site is shown with its own icon (its favicon) once Questkeep has fetched
-it, see [Settings → Price comparison](Settings-Reference#price-comparison).
+The **+** (Add game) menu has a submenu for each kind of entry:
 
-![The + menu with price comparison sites](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/add-game-menu.png)
+- **Add**: **Manual game…** and the ways to add games that stores and plugins offer.
+- **Compare on**: the price comparison sites you add in
+  [Settings → Price comparison](Settings-Reference#price-comparison), each with its own icon (its
+  favicon) once Questkeep has fetched it.
+- **Buy from**: each store's shop.
+- **Activate on**: where each store redeems a product key (a code you bought elsewhere, got in a
+  bundle or as a gift). Questkeep only opens that page or dialog; you paste the key there yourself,
+  and Questkeep never sees it.
+
+Submenus without entries are left out. The entries you use most can sit at the top of the menu,
+above the submenus: choose them under
+[Settings → Window and tray → Title bar](Settings-Reference#window-and-tray). By default that's
+**Add a game…**.
+
+<!-- SCREENSHOT: images/add-game-menu.png — the + menu with "Add a game…" and "Activate on Steam" on top and the Buy from submenu open (demo library) -->
+![The + menu with its submenus](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/add-game-menu.png)
+
+Where each store's entries open:
+
+| Store | Buy from | Activate on |
+|---|---|---|
+| Steam | The store in the Steam client | Steam's **Activate a Product on Steam** dialog |
+| Epic Games | The store in the Epic Games Launcher | The redeem page on the Epic Games website |
+| GOG | gog.com | The redeem page on gog.com |
+| Ubisoft Connect | The Ubisoft Store website | Ubisoft Connect (then **Menu → Activate a key**); only when it is installed |
+| EA app | ea.com | The redeem page on ea.com |
+| Xbox | xbox.com | The Microsoft redeem page |
+| Battle.net | The Battle.net shop | Your Battle.net account overview (**Redeem a code**) |
+| Meta | The Meta store website | The Meta redeem page |
+| Amazon Games | Prime Gaming | none: Prime Gaming codes are redeemed at the store the offer names |
+
+Steam and Epic open in their launcher only while it is installed; otherwise, and when you tick
+**Open the store and key activation in the browser** (Steam) or **Open the store in the browser**
+(Epic) in the store's row of [Settings → Stores and accounts](Settings-Reference#stores-and-accounts),
+they open on the website.

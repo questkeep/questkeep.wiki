@@ -50,6 +50,8 @@ See [Tray and startup](Tray-and-Startup).
 | Minimize to the tray | Off | |
 | Start Questkeep when I sign in to my computer | Off | |
 | Start minimized to the tray | On | Only when started with your computer |
+| **Title bar** | | |
+| Quick access | Add a game… | The entries shown at the top of the **+** (Add game) menu, above its submenus (see [Stores](Stores#buying-games-activating-keys-and-price-comparison)). The dropdown shows how many there are; its popup lists the chosen ones under **In the menu** (drag to reorder, or Alt+Up / Alt+Down on the focused entry; **✕** removes one) and every entry below, by submenu, with a checkbox (arrow keys move, Right / Left open and close a submenu, Space checks). They stay in their submenus too |
 | **Tray** | | See [Tray and startup](Tray-and-Startup) |
 | Tray icon | Questkeep logo | Switch between the Questkeep logo and a game controller (both shown on the buttons) |
 | Quick launch rows | 3 | 1 to 3 rows of four entries; entries that do not fit are in a **More** menu behind the last tile |
@@ -77,6 +79,8 @@ the stores. See [Connecting your stores](Stores).
 | Xbox | Don't import Game Pass games from my Xbox account | Off |
 | Ubisoft Connect | Import Ubisoft Connect games that are not installed | Off |
 | Steam | Steam Web API key (instead of signing in) | Not set |
+| Steam | Open the store and key activation in the browser | Off (they open in the Steam client) |
+| Epic Games | Open the store in the browser | Off (it opens in the Epic Games Launcher) |
 
 Stores whose launcher can be closed also have **Close {store} after playing**: **Never** (default), **Always** or **Only if it wasn't running when the game started**. See [Closing a store's launcher](Stores#closing-a-stores-launcher-after-playing).
 

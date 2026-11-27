@@ -59,7 +59,7 @@ From left to right:
 |---|---|---|
 | 1 | **Questkeep menu** (the logo) | Edit views, add a game, open a store's launcher, sync, find games that are in several stores, [Activity](Activity) (Ctrl+Shift+A), Settings, Exit Questkeep |
 | 2 | **Back / Forward** | Return to the pages, views and games you had open before (also Alt+Left/Right and the mouse's back/forward buttons) |
-| 3 | **+ Add game** | Add a game by hand, ways to add games that store plugins offer, store websites, price comparison sites (with their icons) |
+| 3 | **+ Add game** | Your quick-access entries (by default **Add a game…**), then submenus: **Add** (by hand, or ways to add games that store plugins offer), **Compare on** (price comparison sites), **Buy from** (store shops) and **Activate on** (where stores redeem product keys). See [Stores](Stores#buying-games-activating-keys-and-price-comparison) |
 | 3 | **Open launcher** | Opens one of your installed stores' own apps |
 | 3 | **Apps** | Your apps (tools, emulators, mod managers) in a small launcher |
 | 3 | **Sync** | The sync panel: sync all stores or one, see what's going on in the background. It spins while Questkeep syncs or downloads covers |
