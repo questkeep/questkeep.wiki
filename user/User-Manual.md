@@ -20,6 +20,7 @@ games, and making the app your own.
 | **[Browsing your library](Browsing-Your-Library)** | Views, the grid, list and details layouts, sorting, grouping, columns, the start page |
 | **[Search and filters](Search-and-Filters)** | Finding a game in a second, and filters for everything else |
 | **[Playing and the game page](Game-Page)** | Play, install, uninstall, everything the game page shows, running time tracking |
+| **[Starting games from outside](Links-and-Command-Line)** | Start links, the command line, Stream Deck and Steam shortcuts |
 | **[Managing games](Managing-Games)** | Adding games by hand, editing details and images, launch profiles, combining a game from several stores, hiding, removing, working on many games at once |
 | **[Game scripts](Game-Scripts)** | Run programs and scripts before and after games, and as actions, with everything about the game as variables |
 | **[Categories](Categories)** | Your own categories, automatic categories, completion statuses |

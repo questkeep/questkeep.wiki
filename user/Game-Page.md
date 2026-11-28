@@ -111,7 +111,7 @@ own. Extra links collapse into **+N more**. Hide links or add your own in
 | **Achievements** | How many you have, the newest ones and the rarest one you have (Steam, Xbox) |
 | **Running time** | The **Running time per week** over the last 12 weeks, this week, and the number of sessions |
 | **News** | The latest news items, from the store (Steam) |
-| **Details** | Release date, developers, publishers, series, platforms, game modes, perspectives, themes, age ratings, install size, date added, **Times started**. Click a value to see all games with it. **Edit sessions…** next to Times started opens the game's sessions: add one Questkeep did not record, change when one started or how many minutes it counts, or remove one. Running time, times started and last started follow. |
+| **Details** | Release date, developers, publishers, series, platforms, game modes, perspectives, themes, age ratings, install size, date added, **Times started**, **Game ID** (its copy button copies the ID, the start link or the start command, see [Starting games from outside](Links-and-Command-Line)). Click a value to see all games with it. **Edit sessions…** next to Times started opens the game's sessions: add one Questkeep did not record, change when one started or how many minutes it counts, or remove one. Running time, times started and last started follow. |
 | **Library** | Your categories for the game (add or remove them right here), and each store copy with its install state and running time |
 | **Recent activity** | The last three changes and sessions from the game's [activity log](Activity): who changed what, and when. **Show all** opens the whole log in a panel from the right. |
 

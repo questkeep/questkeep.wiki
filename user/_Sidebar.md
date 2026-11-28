@@ -9,6 +9,7 @@
 - [Browsing your library](Browsing-Your-Library)
 - [Search and filters](Search-and-Filters)
 - [Playing and the game page](Game-Page)
+- [Starting games from outside](Links-and-Command-Line)
 - [Managing games](Managing-Games)
 - [Game scripts](Game-Scripts)
 - [Categories](Categories)

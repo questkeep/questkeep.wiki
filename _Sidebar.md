@@ -7,6 +7,7 @@
 - [Browsing your library](Browsing-Your-Library)
 - [Search and filters](Search-and-Filters)
 - [Game page](Game-Page)
+- [Links and command line](Links-and-Command-Line)
 - [Managing games](Managing-Games)
 - [Game scripts](Game-Scripts)
 - [Categories](Categories)
