@@ -92,7 +92,7 @@ at the bottom of Settings → Stores and accounts, with its store and the day yo
 skip it. **Import again** takes it off the list and syncs its store right away, so it comes back as
 a new entry (without its old running time, categories or notes).
 
-<!-- SCREENSHOT: images/excluded-games.png — Settings → Stores and accounts scrolled to the Excluded games card with two or three demo games -->
+![Excluded games in Settings → Stores and accounts](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/excluded-games.png)
 
 ### Closing a store's launcher after playing
 

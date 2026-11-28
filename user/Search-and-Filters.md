@@ -35,6 +35,7 @@ actions without the mouse. The games always come first.
 - Everything in the Questkeep menu, with its submenu in front: **Sync all**, **Sync › Steam**,
   **Open launcher › GOG**, **Add game › Compare on › …**, **Edit views**, **Activity**, plugin
   entries, **Exit Questkeep**.
+- **Pick a random game** (see [A random game](Browsing-Your-Library#a-random-game)).
 - **Show notifications**, and **Run: {name}** for the action scripts of the selected game.
 
 Every word you type has to appear in a command, so "sync steam" finds **Sync › Steam**. Up and

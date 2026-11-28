@@ -165,6 +165,22 @@ In [Settings → General](Settings-Reference#general) you choose what Questkeep 
 (the start page, a view, or the page you had open last), and whether the start page and the
 statistics page appear at all.
 
+## A random game
+
+Can't decide what to play? The dice in the toolbar (or **Pick a random game** in
+[Find a game](Search-and-Filters#find-a-game-ctrlk), Ctrl+K) picks a game from what the open view
+shows: its filters and the filter box apply, so filter first ("RPG", "Not played") to narrow it
+down. The dialog shows the game's cover, store, running time and when you last started it:
+
+- **Play** (or **Install**) starts it, **Open page** shows its page.
+- **Pick another** picks again; it shows every game once before one comes up a second time.
+- **Only installed games** is on at first; untick it to pick from all the view's games. Questkeep
+  remembers your choice until it closes.
+
+In a narrow window the dice moves into the toolbar's **…** menu.
+
+![A random game](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/random-game.png)
+
 ## Back and forward
 
 The arrows in the title bar (and **Alt+Left/Alt+Right** or your mouse's back and forward buttons)
