@@ -123,7 +123,7 @@ Drag the grip to reorder (Alt+Up / Alt+Down on a focused tool does too). The **â
 **Edit**, **Duplicate** and **Delete**. A program that Windows says needs administrator rights is
 started elevated, so the UAC prompt appears.
 
-![The Tools list in Edit > Launch with the Add tool form open](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/edit-game-tools.png)
+![The Tools list in Edit > Launch with a link tool's form open, showing its icon](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/edit-game-tools.png)
 
 ### Running time tracking
 
