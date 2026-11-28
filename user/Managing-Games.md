@@ -26,13 +26,13 @@ the [Edit game dialog](#editing-a-game) with one more section first, **Setup**:
 | **Name** | Filled in from the program, the file name or the chosen match; change it as you like. |
 | **Arguments** | Command line arguments, e.g. `-windowed` |
 | **Working directory** | Optional; the executable's folder if empty. |
-| **Metadata** | Search for the game on IGDB (with an IGDB key), in the Steam store or in the GOG catalog and pick it. Description, details, cover and background then come from there, also when you refresh metadata later. The choice is shown in **Setup** (for games added by hand) and can be removed there. |
+| **Metadata** | Search for the game on IGDB (with an IGDB key), in the Steam store or in the GOG catalog and pick it. Description, details, cover and background then come from there, also when you refresh metadata later. The choice is shown in **Setup** (for games added by hand) and can be removed there. Each result shows the year, the platforms and the developer ("Game Boy Advance port · Pocket Studios"), PC games first, so same-named versions can be told apart. |
 
 The other sections (details, categories, launch profiles, images…) can be filled in before the
 game exists. Nothing is added until you press **Add game**; **Cancel** just closes the dialog.
 
 Games added by hand can't be installed or uninstalled through Questkeep. Without a chosen match
-and with an IGDB key, they get descriptions and genres by name like store games. For many such games, a
+and with an IGDB key, they get descriptions and genres by name like store games. When IGDB knows several games of that name, the PC version is preferred over consoles, phones and ports. For many such games, a
 [Shelf-like store plugin](Tutorial-Store-Plugin) can be easier.
 
 Store plugins can offer their own way to add games in the **+** menu's **Add** submenu.
@@ -41,7 +41,9 @@ Store plugins can offer their own way to add games in the **+** menu's **Add** s
 
 **Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has seven sections: General, Details, Links, Launch profiles, Running time tracking, Images
 and Scripts (games added by hand also have **Setup**: executable, arguments, working directory and
-the metadata match). Every change, images and launch profiles included, is applied when you press
+the metadata match; games from a store have a **Metadata** section instead, to pick the right IGDB
+game when the details on the game page are from the wrong one: the details IGDB provides then come
+from that game, what the store provides stays as it is). Every change, images and launch profiles included, is applied when you press
 **Save**.
 
 **Unsaved changes.** **Cancel** drops them without asking. **Esc** and a click outside the dialog
