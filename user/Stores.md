@@ -84,6 +84,16 @@ After a sync, a message sums up what changed ("Sync finished: 3 added, 12 update
 each with what changed. Covers and details are then downloaded in the background; the sync button
 shows what's going on.
 
+### Excluded games
+
+A store game you remove with **Don't import again when syncing** ticked (see
+[Managing games](Managing-Games#favorites-hiding-and-removing)) is listed under **Excluded games**
+at the bottom of Settings → Stores and accounts, with its store and the day you removed it. Syncs
+skip it. **Import again** takes it off the list and syncs its store right away, so it comes back as
+a new entry (without its old running time, categories or notes).
+
+<!-- SCREENSHOT: images/excluded-games.png — Settings → Stores and accounts scrolled to the Excluded games card with two or three demo games -->
+
 ### Closing a store's launcher after playing
 
 Store apps like Steam or the Epic launcher keep running after you quit a game. Stores that can be

@@ -88,7 +88,7 @@ More actions:
 | Your action scripts | Any action beyond the first two buttons |
 | **Stores** (combined games only) | One submenu per store copy (the first one marked *preferred*): **Use this store first** and **Separate** (*Its own game again*), the same as the copy's button in the Library card |
 | Uninstall… | Hands the uninstall to the store's app, which asks to confirm |
-| Remove from library… | Removes the entry from Questkeep (the game stays installed) |
+| Remove from library… | Removes the entry from Questkeep (the game stays installed); store games can be kept out of later syncs |
 
 The cards keep their own buttons for all of this; the menu just puts everything in one place,
 reachable from the keyboard without scrolling.

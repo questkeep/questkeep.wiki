@@ -86,6 +86,9 @@ Stores whose launcher can be closed also have **Close {store} after playing**: *
 
 Store plugins can add their own options.
 
+**Excluded games** (below the stores) lists the store games you removed with **Don't import again
+when syncing**; **Import again** brings one back. See [Excluded games](Stores#excluded-games).
+
 ## Scripts
 
 Scripts that run before and after games, and actions: three lists (**Before a game starts**, **After a game closes**, **Actions**) with **Add pre script**, **Add post script** and **Add action**. Drag rows, or use Alt+Up / Alt+Down, to change the order; the striped **Game's own pre scripts** / **post scripts** row marks where the scripts of each game's Edit dialog run. See [Game scripts](Game-Scripts).

@@ -138,8 +138,11 @@ The scripts that belong to this game ([pre, post and action scripts](Game-Script
   and the tray. It's still in the **Hidden** view and in **Find a game**. Hide demos, tools you
   never use, or games you finished for good.
 - **Remove from library…** deletes the entry from Questkeep, with its running time, categories and
-  notes. The game itself stays installed. A store game comes back with the next sync, as a new
-  entry, so for those, hiding is usually what you want.
+  notes, and every store copy of a combined game. The game itself stays installed. For store games
+  the confirmation has **Don't import again when syncing**, ticked by default: syncs then skip the
+  game until you bring it back under [Settings → Stores and accounts → Excluded games](Stores#excluded-games).
+  Untick it and the game comes back with the next sync, as a new entry. To keep a game's running
+  time and notes but not see it, hide it instead.
 - **Uninstall…** hands the uninstall to the store's app, which asks to confirm.
 
 ## Games and apps
