@@ -257,7 +257,8 @@ impl Provider for Nebula {
   seconds) for a process whose executable is inside the install folder and tracks it until it
   ends. `TrackingMode::Directory` says so explicitly; `Default` does the same for URIs. Other
   modes: `Process` (the started process and its children), `OriginalProcess`, `Name` (a process
-  by executable name, in `tracking_path`).
+  by executable name, in `tracking_path`), `CommandLine` (a process that runs in the folder or
+  names it in its arguments, for games started through a shared program such as Java).
 - **Playtime and last played** from the store are merged with Questkeep's own: the higher
   playtime and the later date win, so nothing is lost either way.
 - **`launcher()`** makes Nebula appear among the store clients in the tray and the apps menu, and

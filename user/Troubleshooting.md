@@ -59,6 +59,8 @@ copy has its own. Sign in again in that copy.
 - Check **Record running time of games started outside Questkeep** (Settings → General) if you
   start the game elsewhere, and the same option in the game's **Edit → Running time tracking**.
 - Sessions shorter than a minute are ignored when the game was started outside Questkeep.
+- A game started outside Questkeep keeps running as long as any program runs from or works in its
+  install folder, for example a terminal or editor opened there. Close it to end the session.
 - Games started through a store are recognized by a program running from the game's **install
   folder**. If the game runs from somewhere else, create a [launch profile](Managing-Games#launch-profiles)
   based on its executable.

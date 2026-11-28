@@ -108,7 +108,7 @@ What to look at:
 | "network error: the plugin has no permission to request …" | The host is not in `permissions.http` (exact host, or `*.domain` for subdomains). "may only be requested over https" means the URL is `http:` but only https is declared. |
 | A redirect answer (`301`/`302`) | Redirects are not followed: request the final URL. |
 | Games start nothing / the wrong thing | Play actions need real paths on the PC, not sandbox paths like `/store/…`. |
-| Playtime is not tracked for a URI launch | Questkeep waits 90 s for a process in the install folder: set `install_dir`, or use `TrackingMode::Name` with the executable's file name. |
+| Playtime is not tracked for a URI launch | Questkeep waits 90 s for a process in the install folder: set `install_dir`, or use `TrackingMode::Name` with the executable's file name. A game run by a shared program (Java, an emulator) that starts it in its folder: `TrackingMode::CommandLine` with that folder. |
 | A setting has no effect after a timeout | After a call is stopped, the store starts fresh with the last `configure` replayed: keep state only from `configure`. |
 | Covers don't appear | Image file candidates must be under `/plugin`, `/data` or a read mount; URLs must be reachable. Covers are fetched in the background, give it a moment. |
 | Metadata is not refreshed after a change | Metadata is fetched once for new games. Right-click a game → **Refresh metadata**. |

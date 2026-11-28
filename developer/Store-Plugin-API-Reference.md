@@ -152,7 +152,7 @@ All in `questkeep_plugin_sdk::model`, serde-serializable.
 | `args` | `Option<String>` | Command line arguments |
 | `working_dir` | `Option<String>` | |
 | `tracking` | `TrackingMode` | How Questkeep decides the game is still running |
-| `tracking_path` | `Option<String>` | For `Directory` (a folder) and `Name` (an executable file name) |
+| `tracking_path` | `Option<String>` | For `Directory` and `CommandLine` (a folder) and `Name` (an executable file name) |
 
 `PlayAction::file(path)` and `PlayAction::uri(uri)` create one.
 
@@ -163,6 +163,7 @@ All in `questkeep_plugin_sdk::model`, serde-serializable.
 | `OriginalProcess` | only the started process runs |
 | `Directory` | any process whose executable is under `tracking_path` (or the install folder) |
 | `Name` | any process whose executable file name equals `tracking_path` |
+| `CommandLine` | any process that runs in `tracking_path` (or the install folder) or below, names it in a command-line argument, or runs a program from it. For programs that share one executable, such as Minecraft started by a launcher in its instance folder (`javaw.exe`, `--gameDir <folder>`) |
 
 URI launches wait up to 90 seconds for a matching process to appear. Questkeep polls every 2
 seconds while a game runs.

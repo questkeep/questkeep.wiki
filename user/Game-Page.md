@@ -39,8 +39,10 @@ open in the background counts too.
   a program in the game's install folder (Questkeep waits up to 90 seconds for it to appear).
 - **Games started elsewhere** (from the store's app, a desktop shortcut, a mod manager) are counted
   too, as long as **Record running time of games started outside Questkeep** is on (Settings → General,
-  on by default). Sessions shorter than a minute are ignored, so a quick launcher update or settings
-  tool doesn't count.
+  on by default). A game counts as running while a program runs from its install folder or works
+  in it, so Minecraft instances from Prism Launcher, Modrinth or CurseForge are recognized too.
+  Sessions shorter than a minute are ignored, so a quick launcher update or settings tool doesn't
+  count.
 - **Playtime from the stores** (Steam, Epic, GOG Galaxy, Xbox, Lutris, and plugin stores that
   report it, such as Prism Launcher) is imported on every
   sync. Questkeep keeps whichever is higher, its own count or the store's, so time played on
