@@ -24,6 +24,22 @@ view, hidden games and apps included. Press **Ctrl+K** from anywhere to jump int
 - A game that no saved view contains opens in [Explore](Browsing-Your-Library#explore) instead,
   with Explore's filters reset.
 
+### Commands
+
+Under the games, up to three **commands** that match what you type, so the box also runs app
+actions without the mouse. The games always come first.
+
+- **Go to …**: Home, Statistics, Explore, each saved view and each plugin page.
+- **Settings › …**: every settings page ("Settings › Appearance") and the parts of a page with
+  several ("Settings › Organizing › Categories").
+- Everything in the Questkeep menu, with its submenu in front: **Sync all**, **Sync › Steam**,
+  **Open launcher › GOG**, **Add game › Compare on › …**, **Edit views**, **Activity**, plugin
+  entries, **Exit Questkeep**.
+- **Show notifications**, and **Run: {name}** for the action scripts of the selected game.
+
+Every word you type has to appear in a command, so "sync steam" finds **Sync › Steam**. Up and
+Down move from the games into the commands; **Enter** runs the chosen one.
+
 In a narrow window the box becomes a magnifier button that opens it as a popup.
 
 ![Find a game](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/find-a-game.png)

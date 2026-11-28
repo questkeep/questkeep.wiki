@@ -6,7 +6,7 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 
 | Keys | Action |
 |---|---|
-| **Ctrl+K** | Find a game (search the whole library) |
+| **Ctrl+K** | Find a game (search the whole library) or run a command |
 | **Alt+Left** / **Alt+Right** | Back / Forward (also the mouse's back and forward buttons) |
 | **Esc** | Close the open menu, popup or dialog |
 | **Tab** / **Shift+Tab** | Move between controls |
@@ -19,7 +19,7 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 | Keys | Action |
 |---|---|
 | **Up** / **Down** | Choose a result |
-| **Enter** | Open the game's page |
+| **Enter** | Open the game's page, or run the chosen command |
 | **Ctrl+Enter** | Play, or Start for an app (or install) |
 | **Esc** | Close |
 
