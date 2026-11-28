@@ -63,14 +63,20 @@ layout, or full size.
 
 ### The header
 
-- The **background image**, **cover**, **name**, first developer and release year.
+- The **background image**, with the game's **store(s)** in its top left corner and, for Steam
+  games, the number of players **playing now** in its top right corner.
+- The **cover**, the **name** (the game's **Logo** instead, when it has one), first developer and
+  release year.
 - **Play** / **Install** (with the arrow for other stores and profiles).
-- A strip with **Playing now** (players online, for Steam games), **Last started**, **Running time**,
-  **Status** (the [completion status](Categories#completion-statuses); click to change it) and the
-  **store(s)**.
-- **Favorite** (star), **Hide**, **Edit** (F2) and **More actions**,
-- your [action scripts](Game-Scripts#actions) as buttons (up to two, with the icon you chose; the
-  rest are under **More scripts**).
+- A strip with **Last started**, **Running time** and **Status** (the
+  [completion status](Categories#completion-statuses); click to change it).
+- The buttons **Favorite** (star), **Hide** (eye), **Edit** (pencil, F2) and **More actions** (…).
+  When the page is too narrow to keep them beside the strip, Favorite, Hide and Edit move into
+  **More actions**.
+- your [tools](Managing-Games#tools) and [action scripts](Game-Scripts#actions) as buttons right
+  next to Play: tools first, then scripts. With room they show their icon and name; with less room
+  only their icon (the name shows when you point at it); when even that doesn't fit, the last ones
+  move into a **…** menu beside them.
 
 More actions:
 
@@ -83,9 +89,10 @@ More actions:
 | Combine with another game… | Combines it with the same game from another store |
 | Categories | Tick or untick your categories, as in the Library card; the menu stays open |
 | Open all news ↗ | The store's news page for the game, as at the bottom of the News card (only when there is news) |
+| Open manual | Opens the game's manual: a file (a relative path starts in the game's folder) or a web link. Only when the game has one ([Edit → Details](Managing-Games#details)) |
 | Open install folder | Opens the folder in your file manager |
 | Show in {store} | Opens the game in the store's app |
-| Your action scripts | Any action beyond the first two buttons |
+| Your tools and action scripts | Any beyond the first two buttons |
 | **Stores** (combined games only) | One submenu per store copy (the first one marked *preferred*): **Use this store first** and **Separate** (*Its own game again*), the same as the copy's button in the Library card |
 | Uninstall… | Hands the uninstall to the store's app, which asks to confirm |
 | Remove from library… | Removes the entry from Questkeep (the game stays installed); store games can be kept out of later syncs |
@@ -111,7 +118,8 @@ own. Extra links collapse into **+N more**. Hide links or add your own in
 | **Achievements** | How many you have, the newest ones and the rarest one you have (Steam, Xbox) |
 | **Running time** | The **Running time per week** over the last 12 weeks, this week, and the number of sessions |
 | **News** | The latest news items, from the store (Steam) |
-| **Details** | Release date, developers, publishers, series, platforms, game modes, perspectives, themes, age ratings, install size, date added, **Times started**, **Game ID** (its copy button copies the ID, the start link or the start command, see [Starting games from outside](Links-and-Command-Line)). Click a value to see all games with it. **Edit sessions…** next to Times started opens the game's sessions: add one Questkeep did not record, change when one started or how many minutes it counts, or remove one. Running time, times started and last started follow. |
+| **Trailer** / **Trailers** | Only when the game has trailers. Steam trailers play in the page after you click the poster (**HD** for high quality, arrows for more trailers). For a game without Steam trailers, and with [IGDB set up](Settings-Reference#metadata), IGDB's YouTube videos: on Windows they play in YouTube's privacy-enhanced player after a click, on Linux **Watch on YouTube** opens your browser. Nothing is loaded from YouTube before you click. Trailers are fetched while the page is open and remembered for a few hours. |
+| **Details** | Release date, developers, publishers, series, platforms, **Region**, **Version**, **Manual**, game modes, perspectives, themes, age ratings, install size, date added, **Times started**, **Game ID** (its copy button copies the ID, the start link or the start command, see [Starting games from outside](Links-and-Command-Line)). Click a value to see all games with it. **Edit sessions…** next to Times started opens the game's sessions: add one Questkeep did not record, change when one started or how many minutes it counts, or remove one. Running time, times started and last started follow. |
 | **Library** | Your categories for the game (add or remove them right here), and each store copy with its install state and running time |
 | **Recent activity** | The last three changes and sessions from the game's [activity log](Activity): who changed what, and when. **Show all** opens the whole log in a panel from the right. |
 

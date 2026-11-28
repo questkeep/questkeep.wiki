@@ -70,7 +70,7 @@ Everything in Questkeep can be done with the keyboard. On a Mac keyboard layout,
 | **Right** / **Left** | Open / close a submenu |
 | **Enter** | Choose |
 | Typing | Narrows search pickers (stores, categories, columns, groups, filter fields) |
-| **Alt+Up** / **Alt+Down** | Move the focused item in reorderable lists: views and sections (Edit views), columns, stores, categories, completion statuses, source priority, the script lists in Settings → Scripts, Quick launch and the title bar's Quick access in Settings → Window and tray |
+| **Alt+Up** / **Alt+Down** | Move the focused item in reorderable lists: views and sections (Edit views), a game's tools (Edit → Launch), columns, stores, categories, completion statuses, source priority, the script lists in Settings → Scripts, Quick launch and the title bar's Quick access in Settings → Window and tray |
 
 ## Dropdowns
 

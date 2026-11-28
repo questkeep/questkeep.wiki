@@ -7,7 +7,7 @@ Right-click a game (or press the Menu key or Shift+F10) for everything you can d
 **Play** (or Install), **Play with** (other profiles; **Start** and **Start with** for an app) · **Add to favorites**,
 **Completion status**, **Categories**, **Edit…** (F2) · **Refresh metadata**, **Edit sessions…**,
 **Activity…** (the game's [activity](Activity#a-games-activity)), **Combine with another game…**, **Mark as app**, **Hide** (Del) · **Actions** (your [scripts](Game-Scripts#actions)) · **Open install folder**, **Show in {store}**,
-**Uninstall…**, **Remove from library…**
+**Open manual** (only when the game has one), **Create shortcut** (a submenu), **Uninstall…**, **Remove from library…**
 
 Plugins can add their own entries.
 
@@ -39,7 +39,7 @@ Store plugins can offer their own way to add games in the **+** menu's **Add** s
 
 ## Editing a game
 
-**Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has seven sections: General, Details, Links, Launch profiles, Running time tracking, Images
+**Edit** on the game page, **F2**, or **Edit…** in the game menu. The dialog has seven sections: General, Details, Links, Launch profiles (with the game's tools), Running time tracking, Images
 and Scripts (games added by hand also have **Setup**: executable, arguments, working directory and
 the metadata match; games from a store have a **Metadata** section instead, to pick the right IGDB
 game when the details on the game page are from the wrong one: the details IGDB provides then come
@@ -73,7 +73,10 @@ stores, the whole value goes on the combined entry.
 ### Details
 
 Critic and community score, time to beat, install size, and the lists: developers, publishers,
-genres, series, tags, features, platforms, age ratings, game modes, perspectives, themes.
+genres, series, tags, features, platforms, **Region**, age ratings, game modes, perspectives, themes.
+Below them are **Version** (text, e.g. "1.2.3") and **Manual**: a file path or a web link, with
+**Browse…** for a file. The game page's **Open manual** opens it (see [The header](Game-Page#the-header)).
+A relative path starts in the game's folder.
 
 Every field shows where its value comes from ("from Steam", "from IGDB", "edited by you", …).
 **Whatever you change stays**, also through every metadata refresh. **Use {source} value** goes
@@ -88,8 +91,10 @@ link**).
 
 Profiles are ways to start the game. The **default** one runs on Play (Start for an app) and from
 the tray; all of them are in the menu next to Play. Each profile has a name and is based on a **store copy** (with
-optional extra arguments, if the store can pass them; Steam can) or on **the executable** (path,
-arguments, working directory). Drag to reorder, **Make default**, **Duplicate**, or **Use
+optional extra arguments, if the store can pass them; Steam can), on **the executable** (path,
+arguments, working directory) or on a **Link**: a web address or URI (`https://…`, `steam://…`)
+that Play opens instead of starting a program. The running time of a link profile is tracked
+through the game's folder, as for games started through a store. Drag to reorder, **Make default**, **Duplicate**, or **Use
 automatic** to let Play start the first installed store again.
 
 Examples: a "Windowed" profile with `-windowed`, a "Modded" profile that starts a mod loader's
@@ -101,6 +106,25 @@ One*, see [A game in several stores](#a-game-in-several-stores)); names you type
 are. The [tray popup](Tray-and-Startup#the-tray-menu) offers every profile on a game's
 right-click menu.
 
+#### Tools
+
+Under the profiles, **Tools** lists programs and links that are shown as buttons next to **Play** on
+the game page: a config tool, a mod manager, a wiki. They start without running time tracking and
+without scripts. **Add tool** opens a form:
+
+- **Tool name**: empty means the program's file name, or the link's site.
+- **Type**: **Program** (with arguments and working directory; a relative path starts in the game's
+  folder) or **Link**.
+- **Icon**: **From a file…** picks a picture (PNG, JPG, WebP, GIF, ICO or SVG) or a program, whose
+  icon is used; **Search the web…** opens the image search with the tool's name. **Use default** goes back to the automatic icon: a program's own icon (Windows), or the
+  website's icon for a link. Until a tool is saved, a new tool shows a program or globe symbol.
+
+Drag the grip to reorder (Alt+Up / Alt+Down on a focused tool does too). The **…** menu has
+**Edit**, **Duplicate** and **Delete**. A program that Windows says needs administrator rights is
+started elevated, so the UAC prompt appears.
+
+![The Tools list in Edit > Launch with the Add tool form open](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/edit-game-tools.png)
+
 ### Running time tracking
 
 - **Record running time when started outside Questkeep**, per game.
@@ -111,9 +135,11 @@ right-click menu.
 
 ### Images
 
-**Cover** (grid and game page), **Background** (behind the game page's header) and **Icon** (list,
+**Cover** (grid and game page), **Background** (behind the game page's header), **Logo** (the game's
+title as artwork; the game page's header shows it instead of the name) and **Icon** (list,
 tray and Find a game). For each: **Pick image…**, **Choose file…** (PNG, JPG, WebP; icons also ICO,
-EXE or DLL), **Reset**, **Remove**. Your images are never replaced by downloads.
+EXE or DLL), **Reset**, **Remove**. Your images are never replaced by downloads. Questkeep fetches covers, backgrounds and logos from
+Steam, and from SteamGridDB with a key.
 
 **Pick image…** opens a picker with images from all sources: the game's stores, IGDB,
 SteamGridDB (with a key) and a **Web** image search. Choose one and **Use this image**.
@@ -130,6 +156,27 @@ The scripts that belong to this game ([pre, post and action scripts](Game-Script
   game's own scripts among them.
 - **Open in Settings** opens Settings → Scripts. With unsaved changes, Questkeep asks first: **Save
   and open**, **Discard and open** or **Cancel**.
+
+## Shortcuts
+
+**Create shortcut** in a game's menu has a submenu: **On the desktop**, **In the Start menu** or
+**Both**. For many games, select them (Ctrl+A for all), then press **Create shortcuts** on the
+multi-select page, or use the same submenu in their context menu.
+
+A shortcut runs Questkeep with `--start <game id>` (see [Links and Command
+Line](Links-and-Command-Line)), so it works like **Play**: running time tracking, scripts and the
+default profile. Start menu shortcuts go in a folder called **Questkeep Games**. On Linux, the Start
+menu means the applications menu (`~/.local/share/applications`) and the desktop is your desktop
+folder. Creating a shortcut again updates the one Questkeep made instead of making a second.
+
+The icon is the game's executable icon when the game starts a program directly, otherwise its icon
+image.
+
+Questkeep can also do this for new installs: **Settings → General → Shortcuts for newly installed
+games** (see [Settings](Settings-Reference#general)). Shortcuts are removed when the game is removed
+from the library, but only if they still point at that game; ones you renamed, moved or changed stay.
+
+![A game's menu with the Create shortcut submenu open](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/create-shortcut-menu.png)
 
 ## Favorites, hiding and removing
 
@@ -196,8 +243,8 @@ of them, with their covers, how many are installed, their total running time and
 
 - **Change all**: completion status, favorite, type, hidden, and categories (add or take off one
   category for all),
-- **Install all**, **Refresh metadata**, **Combine into one game…**, **Remove from library…**.
+- **Install all**, **Refresh metadata**, **Combine into one game…**, **Create shortcuts**, **Remove from library…**.
 
-The game menu works on the whole selection too, and **Del** hides (or unhides) all of them.
+The game menu works on the whole selection too, with the same **Create shortcut** submenu, and **Del** hides (or unhides) all of them.
 
 ![Several games selected](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/multi-select.png)

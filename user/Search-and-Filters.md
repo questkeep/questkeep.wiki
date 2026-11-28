@@ -82,8 +82,8 @@ Below the quick filters: **Games must match all / any of these**, then your own 
 
 | Section | Filters |
 |---|---|
-| **Text** | Any text (name, description, notes), Name, Sorting name, Description, Notes, Developer, Publisher, Series, Genre, Tags, Feature, Platform, Age rating, Game mode, Theme, Perspective, Install folder, Store game ID, Launch path or link, Launch arguments |
-| **About the game** | Genre, Tags, Features, Series, Developer, Publisher, Platform, Age rating, Game mode, Theme, Perspective, Release year |
+| **Text** | Any text (name, description, notes), Name, Sorting name, Description, Notes, Developer, Publisher, Series, Genre, Tags, Feature, Platform, Region, Version, Age rating, Game mode, Theme, Perspective, Install folder, Store game ID, Launch path or link, Launch arguments |
+| **About the game** | Genre, Tags, Features, Series, Developer, Publisher, Platform, Region, Age rating, Game mode, Theme, Perspective, Release year |
 | **Scores & length** | Critic score, Community score, Time to beat |
 | **You** | Store, Category, Completion status, Your score, Running time, Times started, Last started, Date added, Install size |
 

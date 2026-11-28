@@ -4,6 +4,9 @@ Every game has a link and a command line that start it, so a Stream Deck button,
 shortcut, Steam's "Add a non-Steam game" or another launcher can start it through Questkeep (with
 your launch profiles, game scripts and running time tracking, as if you clicked Play).
 
+Desktop and Start menu shortcuts that Questkeep creates use this command line too, see
+[Shortcuts](Managing-Games#shortcuts).
+
 ## Getting a game's link
 
 On the [game page](Game-Page), the **Details** card ends with **Game ID**. The copy button next to

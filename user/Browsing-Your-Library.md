@@ -103,7 +103,7 @@ name ([Editing games](Managing-Games#general)).
 **Group by** splits the view into groups:
 
 - **Store**, **Category**, **Genre**, **Completion status**,
-- **About the game**: Tag, Feature, Series, Platform, Age rating, Developer, Publisher, Game mode,
+- **About the game**: Tag, Feature, Series, Platform, Region, Age rating, Developer, Publisher, Game mode,
   Theme, Perspective,
 - **Time and numbers**: Release year, Running time (Never started, Under 1 hour, 1–10 hours, …),
   Last started (Today, This week, This month, This year, Over a year ago), Install size, Critic score.
@@ -142,7 +142,7 @@ grouping, are also listed in [Settings → Organizing → Combined groups](Setti
 The name column always comes first. The default columns are Source, Install state, Running time,
 Last started and Release year; available are also Release date, Date added, Times started, Completion
 status, Your score, Critic score, Community score, Time to beat, Install size, Favorite,
-Categories, Developers, Publishers, Series, Genres, Tags, Features, Platforms, Game modes, Themes,
+Categories, Developers, Publishers, Series, Genres, Tags, Features, Platforms, Regions, Version, Game modes, Themes,
 Perspectives, Age ratings and Install folder.
 
 - **Right-click the column header** (or Shift+F10 on it) to choose columns, reorder them, or

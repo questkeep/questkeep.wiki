@@ -23,6 +23,7 @@ Plugins with settings add a page of their own, named after the plugin.
 | Sync stores automatically | Every 15 minutes | Off, every few minutes, or every hour. Runs in the background without a message, and waits while a game is running |
 | Download missing covers | On | |
 | Download store metadata | On | Descriptions, genres, release dates, backgrounds |
+| Shortcuts for newly installed games | Don't create | **Don't create**, **On the desktop**, **In the Start menu** or **On the desktop and in the Start menu**. Only for games that become installed from then on (a store's very first sync doesn't count), not for apps or hidden games; the shortcuts go away when the game is uninstalled. For games you already have, use [Create shortcuts](Managing-Games#shortcuts) |
 | **Running time** | | |
 | Record running time of games started outside Questkeep | On | See [running time tracking](Game-Page#running-time-tracking) |
 | **Notifications** | | See [Notifications](Notifications) |
