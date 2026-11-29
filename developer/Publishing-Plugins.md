@@ -154,7 +154,9 @@ files. Its CI validates the files and downloads each new version to check the ha
 To start a new plugin rather than read an example, use the
 [questkeep/plugin-template](https://github.com/questkeep/plugin-template) repository: its release
 workflow prints this entry too, and can open the pull request for you with a GitHub App or a
-`REGISTRY_TOKEN` secret (see [Start from the template](Plugin-Basics#start-from-the-template)).
+`REGISTRY_TOKEN` secret (see [Start from the template](Plugin-Basics#start-from-the-template)). That pull request is described with this repository's pull request template, with
+the items the workflow could check already ticked; write why your plugin needs its permissions in
+`registry/permissions.md` of your repository and it goes in too.
 
 ### Review
 
