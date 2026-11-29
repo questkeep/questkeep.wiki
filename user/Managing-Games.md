@@ -228,7 +228,7 @@ It suggests sensible defaults (the entry with the longest running time as the ba
 categories and notes kept).
 
 On the game page's **Library** card, each store copy has a menu: **Use this store first** (which
-copy Play starts) and **Separate** (make it its own game again). The same choices are in the game
+copy Play starts) and **Separate** (make it its own game again; it keeps the combined game's categories). The same choices are in the game
 page's **More actions** menu, under **Stores**: one submenu per copy.
 
 Two copies from the same store are told apart as **Store · qualifier**: the copy's own name (e.g.

@@ -68,7 +68,7 @@ take its store: `qk play "Hades" --copy epic`.
 | `qk game prefer <game> <store>` | Plays this copy by default |
 | `qk game open-folder <game>` | Opens the install folder |
 | `qk play <game> [--copy <store>]` | Starts a game, as if you clicked Play |
-| `qk install <game>`, `qk uninstall <game>` | Asks the game's store to install or uninstall it |
+| `qk install <game>`, `qk uninstall <game>` | Opens the game's store app (or its uninstaller) to install or uninstall it; you finish there |
 | `qk running` | The games running now |
 | `qk scan [store]` | Syncs all stores, or one (`qk store list` shows their IDs) |
 | `qk store list` | Stores, whether their app is installed, and their accounts |
@@ -181,5 +181,8 @@ Other MCP clients: run `qk mcp` as a stdio server.
   game starts.
 - **Asking first:** the tools tell the client which ones change or remove things, and MCP clients
   ask you before they use them (removing games, deleting categories or play sessions, uninstalling).
+- **On your screen:** playing, installing and uninstalling happen on your PC, not only in the
+  library: the game or the store's app opens (Steam's install dialog, the Microsoft Store page, …)
+  and you finish installs and uninstalls there. Agents are told to use these only when you ask.
 - **Another library:** add `"--data-dir", "<folder>"` to the arguments, e.g. for a portable copy.
 - Changes an agent makes show in [Activity](Activity) under **Command line**.
