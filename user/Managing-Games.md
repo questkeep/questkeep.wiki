@@ -2,14 +2,17 @@
 
 ## The game menu
 
-Right-click a game (or press the Menu key or Shift+F10) for everything you can do with it:
+Right-click a game (or press the Menu key or Shift+F10) for everything you can do with it. The
+game page's **More actions** menu and the menu of several selected games have the same order:
 
-**Play** (or Install), **Play with** (other profiles; **Start** and **Start with** for an app) · **Add to favorites**,
-**Completion status**, **Categories**, **Edit…** (F2) · **Refresh metadata**, **Edit sessions…**,
-**Activity…** (the game's [activity](Activity#a-games-activity)), **Combine with another game…**, **Mark as app**, **Hide** (Del) · **Actions** (your [scripts](Game-Scripts#actions)) · **Open install folder**, **Show in {store}**,
-**Open manual** (only when the game has one), **Create shortcut** (a submenu), **Uninstall…**, **Remove from library…**
-
-Plugins can add their own entries.
+1. **Play** (or **Install**), **Play with** (other profiles; **Start** and **Start with** for an app)
+2. **Add to favorites**, **Hide** (Del), **Completion status**, **Categories**, **Edit…** (F2)
+3. **Open install folder**, **Open manual** (only when the game has one), **Show in {store}** (a
+   **Show in store** submenu when several of its stores can show it), **Create shortcut** (a submenu)
+4. **Actions** (your [scripts](Game-Scripts#actions)), entries of plugins, and **Manage**: the
+   rarely needed **Refresh metadata**, **Refetch artwork**, **Edit sessions…**, **Activity…** (the
+   game's [activity](Activity#a-games-activity)), **Combine with another game…** and **Mark as app**
+5. **Uninstall…**, **Remove from library…**
 
 ## Adding a game by hand
 
@@ -195,7 +198,7 @@ from the library, but only if they still point at that game; ones you renamed, m
 ## Games and apps
 
 Software that isn't a game (tools, emulators, mod managers, benchmarks) can be marked **as an
-app** (game menu → **Mark as app**, or Edit → General → Type). Apps:
+app** (game menu → **Manage** → **Mark as app**, or Edit → General → Type). Apps:
 
 - are left out of views (unless a view's **Type** filter includes them), the start page and the
   statistics,
@@ -217,7 +220,7 @@ store, **Play** starts the installed copy, and the running time of all copies ad
   the Year Edition", "GOTY", "Definitive Edition", "Director's Cut", …) or how a number is
   written ("Final Fantasy VII" and "Final Fantasy 7"). Subtitles count: "Batman" and "Batman:
   Arkham City" are not suggested.
-- **By hand:** **Combine with another game…** in the game menu or on the game page, then pick the
+- **By hand:** **Combine with another game…** under **Manage** in the game menu or on the game page, then pick the
   other game. For several selected games: **Combine into one game…**.
 
 ![Combining games](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/combine-dialog.png)
@@ -245,6 +248,8 @@ of them, with their covers, how many are installed, their total running time and
   category for all),
 - **Install all**, **Refresh metadata**, **Combine into one game…**, **Create shortcuts**, **Remove from library…**.
 
-The game menu works on the whole selection too, with the same **Create shortcut** submenu, and **Del** hides (or unhides) all of them.
+The game menu works on the whole selection too, with the same **Create shortcut** submenu and
+**Manage** (**Refresh metadata**, **Combine into one game…**, **Mark all as apps**), and **Del**
+hides (or unhides) all of them.
 
 ![Several games selected](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/multi-select.png)

@@ -98,12 +98,12 @@ lists update by themselves when something new is recorded.
 | The [notification bell](Notifications): **Show all activity** at the bottom | The Activity page |
 | The message after a sync you started: **Details** | The Library part, filtered to that sync (for one store; for several, the whole list with the syncs on top) |
 | **Settings → Plugins**, a plugin's **Activity** button | Both parts filtered to that plugin |
-| A game: **Show all** on the **Recent activity** card, **Activity…** in **More actions** or in its right-click menu | The game's activity drawer (below) |
+| A game: **Show all** on the **Recent activity** card, **Manage** → **Activity…** in **More actions** or in its right-click menu | The game's activity drawer (below) |
 
 ### A game's activity
 
 The game page has a **Recent activity** card with the last three changes and sessions.
-**Show all** opens the game's whole log in a panel from the right. **Activity…** in the page's
+**Show all** opens the game's whole log in a panel from the right. **Manage** → **Activity…** in the page's
 **More actions** menu and in the game's right-click menu open the same panel.
 
 ![The Recent activity card](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/activity-card.png)

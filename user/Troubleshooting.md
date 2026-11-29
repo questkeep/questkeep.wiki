@@ -69,8 +69,8 @@ copy has its own. Sign in again in that copy.
 
 ## Covers and details
 
-- **No cover or an ugly one:** add a SteamGridDB key (Settings → Artwork), then **Refetch artwork**
-  in the game's More actions. Or pick one: **Edit → Images → Pick image…**.
+- **No cover or an ugly one:** add a SteamGridDB key (Settings → Artwork), then **Manage** →
+  **Refetch artwork** in the game's menu. Or pick one: **Edit → Images → Pick image…**.
 - **No description or genres:** add an IGDB key (Settings → Metadata), then **Refresh metadata for
   all games**. IGDB matches names exactly: if you renamed a game (or the store calls it something
   odd), give it its proper name and **Refresh metadata**.

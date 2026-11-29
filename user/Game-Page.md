@@ -78,28 +78,37 @@ layout, or full size.
   only their icon (the name shows when you point at it); when even that doesn't fit, the last ones
   move into a **…** menu beside them.
 
-More actions:
+More actions, in the same order as the [game menu](Managing-Games#the-game-menu) (Play, the status
+and, with room, Favorite, Hide and Edit are on the page already):
 
 | More actions | Does |
+|---|---|
+| Add to favorites, Hide, Edit… | Only when the page is too narrow for their buttons |
+| Categories | Tick or untick your categories, as in the Library card; the menu stays open |
+| Open install folder | Opens the folder in your file manager |
+| Open manual | Opens the game's manual: a file (a relative path starts in the game's folder) or a web link. Only when the game has one ([Edit → Details](Managing-Games#details)) |
+| Show in {store} | Opens the game in the store's app (a **Show in store** submenu when several of its stores can) |
+| Create shortcut | A shortcut on the desktop, in the Start menu or both |
+| Open all news ↗ | The store's news page for the game, as at the bottom of the News card (only when there is news) |
+| **Stores** (combined games only) | One submenu per store copy (the first one marked *preferred*): **Use this store first** and **Separate** (*Its own game again*), the same as the copy's button in the Library card |
+| Your tools and action scripts | Any beyond the first two buttons |
+| **Manage** | The rarely needed ones, below |
+| Uninstall… | Hands the uninstall to the store's app, which asks to confirm |
+| Remove from library… | Removes the entry from Questkeep (the game stays installed); store games can be kept out of later syncs |
+
+| Manage | Does |
 |---|---|
 | Refresh metadata | Fetches the game's details again |
 | Refetch artwork | Replaces cover and background with new ones from SteamGridDB (needs a key) |
 | Edit sessions… | The game's sessions, as from the Details card |
 | Activity… | The game's [activity](Activity#a-games-activity): every change and session, in a panel from the right |
 | Combine with another game… | Combines it with the same game from another store |
-| Categories | Tick or untick your categories, as in the Library card; the menu stays open |
-| Open all news ↗ | The store's news page for the game, as at the bottom of the News card (only when there is news) |
-| Open manual | Opens the game's manual: a file (a relative path starts in the game's folder) or a web link. Only when the game has one ([Edit → Details](Managing-Games#details)) |
-| Open install folder | Opens the folder in your file manager |
-| Show in {store} | Opens the game in the store's app |
-| Your tools and action scripts | Any beyond the first two buttons |
-| **Stores** (combined games only) | One submenu per store copy (the first one marked *preferred*): **Use this store first** and **Separate** (*Its own game again*), the same as the copy's button in the Library card |
-| Uninstall… | Hands the uninstall to the store's app, which asks to confirm |
-| Remove from library… | Removes the entry from Questkeep (the game stays installed); store games can be kept out of later syncs |
+| Mark as app | Makes it an [app](Managing-Games#games-and-apps) (**Mark as game** for an app) |
 
 The cards keep their own buttons for all of this; the menu just puts everything in one place,
 reachable from the keyboard without scrolling.
 
+<!-- SCREENSHOT: images/game-page-more.png — the More actions menu of a combined game in the new order: Categories, Open install folder, Show in store, Create shortcut, the Stores section, Manage, Uninstall…, Remove from library… -->
 ![The More actions menu of a combined game, with the Stores section](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/game-page-more.png)
 
 ### Links
