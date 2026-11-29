@@ -108,8 +108,7 @@ and, with room, Favorite, Hide and Edit are on the page already):
 The cards keep their own buttons for all of this; the menu just puts everything in one place,
 reachable from the keyboard without scrolling.
 
-<!-- SCREENSHOT: images/game-page-more.png — the More actions menu of a combined game in the new order: Categories, Open install folder, Show in store, Create shortcut, the Stores section, Manage, Uninstall…, Remove from library… -->
-![The More actions menu of a combined game, with the Stores section](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/game-page-more.png)
+![The More actions menu of a combined game, with the Stores section and the Manage submenu open](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/game-page-more.png)
 
 ### Links
 
