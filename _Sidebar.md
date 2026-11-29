@@ -8,6 +8,7 @@
 - [Search and filters](Search-and-Filters)
 - [Game page](Game-Page)
 - [Links and command line](Links-and-Command-Line)
+- [Command line (qk)](Command-Line-qk)
 - [Managing games](Managing-Games)
 - [Game scripts](Game-Scripts)
 - [Categories](Categories)

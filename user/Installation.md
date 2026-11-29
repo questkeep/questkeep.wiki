@@ -68,6 +68,12 @@ Good to know:
   exception: they live in the data folder, so a portable copy needs its own sign-in for those.
 - `portable.txt` works with every copy, not just the portable exe.
 
+## Command line
+
+The installers also install `qk`, Questkeep's [command line](Command-Line-qk); the Windows
+installer adds it to your PATH. For a portable copy, put `qk.exe` from the release's
+`qk_<version>_x64.zip` next to the portable exe.
+
 ## Where Questkeep keeps its data
 
 | System | Folder |

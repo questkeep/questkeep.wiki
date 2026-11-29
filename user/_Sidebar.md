@@ -10,6 +10,7 @@
 - [Search and filters](Search-and-Filters)
 - [Playing and the game page](Game-Page)
 - [Starting games from outside](Links-and-Command-Line)
+- [Command line (qk)](Command-Line-qk)
 - [Managing games](Managing-Games)
 - [Game scripts](Game-Scripts)
 - [Categories](Categories)

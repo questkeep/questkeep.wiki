@@ -7,6 +7,9 @@ your launch profiles, game scripts and running time tracking, as if you clicked 
 Desktop and Start menu shortcuts that Questkeep creates use this command line too, see
 [Shortcuts](Managing-Games#shortcuts).
 
+To manage the library from a terminal or a script (list, edit, sync, add playtime, ...), use
+[qk, the command line](Command-Line-qk).
+
 ## Getting a game's link
 
 On the [game page](Game-Page), the **Details** card ends with **Game ID**. The copy button next to

@@ -99,6 +99,18 @@ minimized to the tray** (Settings → Window and tray).
 Only one Questkeep runs at a time; starting it again brings the running one to the front. If
 that's a different copy, choose **Exit** in its tray menu first.
 
+### "Another Questkeep is already using this library"
+
+Only one Questkeep at a time can use a data folder. The message names the copy that has it open
+(its version and program file): close that one (**Exit** in its tray menu), then start again. To
+run two copies side by side, give one its own data folder with [portable mode](Installation#portable-mode).
+
+### "This library was last used by a newer version of Questkeep"
+
+A newer Questkeep has opened this data folder (or you restored a backup made by one), and this
+older version can't read it. **Download update** opens the release page; install the new version
+and start it.
+
 ### My settings were reset
 
 A damaged `settings.json` is replaced by the defaults so that Questkeep still starts (the log says

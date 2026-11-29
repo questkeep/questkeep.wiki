@@ -39,9 +39,11 @@ and the reasons behind choices are in
 | `crates/questkeep-stores` | The list of built-in stores; only the app depends on it. |
 | `crates/questkeep-plugins` | The plugin host: `plugin.json`, installing, loading and watching plugins, running store components in wasmtime with WASI mounts, the http and log host functions, deadlines and memory limits. |
 | `crates/questkeep-plugin-sdk` | The SDK for store plugins: `Provider`, `export_provider!`, `http`, `log`, the WIT interface and the wire format. |
+| `crates/questkeep-ipc` | The local pipe between the app and `qk`: which data folder a program uses, the pipe of a data folder (also the lock that keeps a second process off a library), the messages. |
+| `crates/questkeep-cli` | `qk`, the command line: a thin client of the running app; it never opens the library itself. |
 | `crates/questkeep-imaging` | Icon decoding and scaling. |
 | `crates/questkeep-tray-popup` | The Windows tray popup: Win32 + Direct2D, with accessibility. |
-| `src-tauri` | The shell: one thin wrapper per command, setup, the tray, store login windows, updates, serving plugin files (`qkplugin://`). |
+| `src-tauri` | The shell: one thin wrapper per command, setup, the tray, store login windows, updates, serving plugin files (`qkplugin://`), the pipe server `qk` talks to (`cli_server.rs`). |
 | `ui` | The interface. `lib/api.ts` is the only module that calls commands; `lib/store.ts` holds app state and handles core events; `lib/extensions/` is the extension host; `lib/themes.ts` the theme registry. |
 
 ## Principles
