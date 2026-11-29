@@ -66,7 +66,9 @@ layout, or full size.
 - The **background image**, with the game's **store(s)** in its top left corner and, for Steam
   games, the number of players **playing now** in its top right corner.
 - The **cover**, the **name** (the game's **Logo** instead, when it has one), first developer and
-  release year.
+  release year. A logo that hardly shows on the page's background (a dark logo in a dark theme,
+  a white one in a light theme) gets a light or dark glow around it; one in nearly the
+  background's own color is replaced by the name.
 - **Play** / **Install** (with the arrow for other stores and profiles).
 - A strip with **Last started**, **Running time** and **Status** (the
   [completion status](Categories#completion-statuses); click to change it).
