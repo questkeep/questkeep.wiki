@@ -23,8 +23,8 @@ says so and exits with code 3. It may wait in the tray.
 |---|---|
 | Windows installer | `bin\qk.exe` in Questkeep's install folder, which the installer adds to your PATH. Open a new terminal after installing. |
 | Linux deb/rpm | `/usr/bin/qk` |
-| Portable exe (Windows) | Download `qk_<version>_x64.zip` from the [release](https://github.com/questkeep/questkeep/releases/latest) and put `qk.exe` next to the portable exe. |
-| AppImage | Download `qk_<version>_x86_64.tar.gz` from the release and put `qk` anywhere on your PATH. |
+| Portable exe (Windows) | Download `qk_<version>_windows_x64.zip` from the [release](https://github.com/questkeep/questkeep/releases/latest) and put `qk.exe` next to the portable exe. |
+| AppImage | Download `qk_<version>_linux_x86_64.tar.gz` from the release and put `qk` anywhere on your PATH. |
 
 `qk --version` prints `qk <version> (Questkeep CLI)`. Other tools named `qk` exist; if that line
 doesn't say Questkeep CLI, a different `qk` comes first on your PATH.

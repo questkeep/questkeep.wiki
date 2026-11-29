@@ -72,7 +72,7 @@ Good to know:
 
 The installers also install `qk`, Questkeep's [command line](Command-Line-qk); the Windows
 installer adds it to your PATH. For a portable copy, put `qk.exe` from the release's
-`qk_<version>_x64.zip` next to the portable exe.
+`qk_<version>_windows_x64.zip` next to the portable exe.
 
 ## Where Questkeep keeps its data
 
