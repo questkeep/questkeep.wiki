@@ -2,8 +2,8 @@
 
 `qk` manages your library from a terminal: list and filter games, start, install and edit them,
 sync stores, sort games into categories, add playtime, and follow what happens. It is made for
-your own scripts, for AI agents that look after your library, and for other programs that want
-Questkeep's data: every command can answer in JSON.
+your own scripts, for AI agents that look after your library (also as an [MCP server](#ai-agents-mcp)),
+and for other programs that want Questkeep's data: every command can answer in JSON.
 
 ```
 qk game list --installed --sort playtime --limit 10
@@ -85,6 +85,7 @@ take its store: `qk play "Hades" --copy epic`.
 | `qk stats` | Library statistics |
 | `qk watch` | Follows what happens until you stop it (Ctrl+C): games started and stopped, syncs, changes |
 | `qk info`, `qk where` | The running Questkeep, and which one qk talks to |
+| `qk mcp [--read-only]` | Serves the library to AI agents, see [below](#ai-agents-mcp) |
 
 `qk help <command>` (or `--help` after any command) lists every option.
 
@@ -143,3 +144,42 @@ code 7 unless you add `--yes` (`-y`).
 
 Changes made with `qk` appear in [Activity](Activity) under **Command line**, so you can see
 what a script or agent did, and filter for it with **Who**.
+
+## AI agents (MCP)
+
+`qk mcp` is an [MCP](https://modelcontextprotocol.io) server: AI apps such as Claude Desktop and
+Claude Code start it and get tools for your library (list, show and count games, play, install,
+edit, categories, play sessions, syncs, metadata, views, statistics). Like every `qk` command it
+works on the running Questkeep; when Questkeep isn't running, the tools say so and the agent can
+ask you to start it.
+
+**Claude Desktop:** Settings → Developer → Edit Config, then add to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "questkeep": {
+      "command": "C:\\Users\\<you>\\AppData\\Local\\Questkeep\\bin\\qk.exe",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+The full path works even when the app was started before `qk` was on your PATH. On Linux use
+`"command": "qk"`.
+
+**Claude Code:**
+
+```
+claude mcp add questkeep -- qk mcp
+```
+
+Other MCP clients: run `qk mcp` as a stdio server.
+
+- **Only looking:** `qk mcp --read-only` offers only the tools that read; nothing changes and no
+  game starts.
+- **Asking first:** the tools tell the client which ones change or remove things, and MCP clients
+  ask you before they use them (removing games, deleting categories or play sessions, uninstalling).
+- **Another library:** add `"--data-dir", "<folder>"` to the arguments, e.g. for a portable copy.
+- Changes an agent makes show in [Activity](Activity) under **Command line**.
