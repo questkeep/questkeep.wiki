@@ -66,11 +66,12 @@ an **extension** (plain JavaScript) or a **theme** (CSS).
 
 1. On GitHub, click **Use this template** (**Create a new repository**), then clone the new
    repository. Run `mise install` in it ([mise](https://mise.jdx.dev) sets up
-   Node.js 26 and, for a store, Rust with the `wasm32-wasip2` target).
+   Node.js 26, pnpm and, for a store, Rust with the `wasm32-wasip2` target), then `pnpm install`
+   (the release tooling).
 2. Run init in the clone, with the id, the display name and the kinds:
 
    ```sh
-   npm run init -- my-cool-plugin "My Cool Plugin" --kinds store,extension
+   pnpm run init my-cool-plugin "My Cool Plugin" --kinds store,extension
    # or: node scripts/init.mjs my-cool-plugin "My Cool Plugin" --kinds store,extension
    ```
 
@@ -83,7 +84,7 @@ an **extension** (plain JavaScript) or a **theme** (CSS).
    `git add -A && git commit -m "chore: initialise the plugin"`.
 
 From there, develop it as described below: **Install from folder…** in **Settings → Plugins**, with
-**Reload on change** turned on. A store needs `npm run build` after each change to its Rust code.
+**Reload on change** turned on. A store needs `pnpm build` after each change to its Rust code.
 The template's release workflow builds the zip and prints the registry entry; see
 [Publishing plugins](Publishing-Plugins).
 

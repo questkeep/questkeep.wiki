@@ -67,7 +67,9 @@ every key. To add a language, add it to `ui/src/i18n/index.ts` and to every file
 ## Releases
 
 Releases are cut by the maintainer with the manual Release workflow, which turns the pending
-changesets into the version and the release notes. See
+changesets into the version and the release notes. The `changeset` command is the
+[@questkeep/changeset](https://github.com/questkeep/changeset) package, which the plugin template
+and the plugins use too; changes to the tool go to that repository. See
 [`docs/RELEASING.md`](https://github.com/questkeep/questkeep/blob/main/docs/RELEASING.md).
 
 ## License
