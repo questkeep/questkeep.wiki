@@ -59,7 +59,6 @@ If a game's running time isn't recorded, see
 The game page shows everything about a game. You see it in the details panel, in the details
 layout, or full size.
 
-<!-- SCREENSHOT: images/game-page.png — a game page whose link chips show site favicons (demo library) -->
 ![A game page](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/game-page.png)
 
 ### The header
@@ -116,7 +115,7 @@ reachable from the keyboard without scrolling.
 ### Links
 
 A row of links from the stores and IGDB (store page, website, wiki, community, news, …) plus your
-own, each with the favicon of its site (fetched once per site and kept); hovering a link shows its address. Extra links collapse into **+N more**. Hide links or add your own in
+own, each with the favicon of its site (fetched once per site and kept); hovering a link shows its address. Extra links collapse into **+N more**. For a game combined from several stores, the links of the first copy (and your own) are the chips; links that only another copy brings are in the **More links** menu, listed under that copy's name. Hide links or add your own in
 [Edit → Links](Managing-Games#links).
 
 ### The cards
