@@ -58,6 +58,8 @@ the store. Steam's collections or GOG Galaxy's tags then match your categories.
   for GOG Galaxy).
 - Steam's dynamic collections, "Favorites" and "Hidden" are never touched. Collections that don't
   exist yet are created.
+![The Write categories to Steam button in Settings](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/write-categories.png)
+
 - Nothing is written automatically. From a terminal: `qk store write-categories steam`.
   Store plugins can offer the button too.
 
