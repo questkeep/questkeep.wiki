@@ -310,7 +310,6 @@ above the submenus: choose them under
 [Settings → Window and tray → Title bar](Settings-Reference#window-and-tray). By default that's
 **Add a game…**.
 
-<!-- SCREENSHOT: images/add-game-menu.png — the + menu with "Add a game…" and "Activate on Steam" on top and the Buy from submenu open (demo library) -->
 ![The + menu with its submenus](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/add-game-menu.png)
 
 Where each store's entries open:

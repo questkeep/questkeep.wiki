@@ -25,7 +25,6 @@ Every step can be skipped, and everything can be changed later in Settings.
    Without an IGDB key, Questkeep asks once more ("Continue without IGDB?") and lists what stays
    empty.
 
-<!-- SCREENSHOT: images/first-run.png — the setup dialog's new Plugins step (demo state) -->
 ![The setup dialog](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/first-run.png)
 
 ### Coming from another PC or a reinstall
