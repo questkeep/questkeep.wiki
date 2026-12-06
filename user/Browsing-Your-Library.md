@@ -51,7 +51,11 @@ Right-click a view for **Rename**, **Change icon**, **Duplicate** and **Delete v
 - drag views and sections to reorder them, or move views between sections (Alt+Up/Down with the
   keyboard),
 - rename views and sections in place,
-- add a **New section**, delete views and sections.
+- add a **New section**, delete views and sections,
+- move the pages Home, Statistics and those of plugins: they sit in the main section at the top
+  (the one without a title, which can't be moved, renamed or deleted and holds pages only), and you
+  can drag each of them into any other section, next to the views, and rename them in place.
+  Typing the page's own title again brings the original name back.
 
 Click **Done** when you're finished. Every change is saved right away. The last view can't be
 deleted.

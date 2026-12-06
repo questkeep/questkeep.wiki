@@ -1,8 +1,9 @@
 # Settings reference
 
 **Settings** (the gear in the title bar) has a list of pages on the left, grouped under **App**,
-**Library** and **System**; one page is shown at a time. The search box next to the title finds pages and settings by name: results drop down under it, the arrow keys move through them, Enter opens one, and the setting flashes on its page. Most settings take effect immediately.
-Plugins with settings add a page of their own, named after the plugin.
+**Library**, **System** and **Plugins**; one page is shown at a time. The search box next to the title finds pages and settings by name: results drop down under it, the arrow keys move through them, Enter opens one, and the setting flashes on its page. Most settings take effect immediately.
+Plugins with settings add a page of their own, named after the plugin, in the **Plugins** group below
+**System**. In the plugin list, a plugin with settings has a **Settings** button that opens its page.
 
 **App:** [General](#general) · [Appearance](#appearance) · [Window and tray](#window-and-tray)
 
