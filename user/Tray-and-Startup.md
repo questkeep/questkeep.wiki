@@ -28,19 +28,22 @@ In [Settings → Window and tray → When a game starts](Settings-Reference#wind
 
 ## The tray menu
 
-<!-- SCREENSHOT: images/tray-popup.png — the Windows tray popup; first heading "Recently started" -->
+<!-- SCREENSHOT: images/tray-popup.png — the Windows tray popup; bar on top, Favorites on the left, Quick launch above Recently started -->
 ![The tray popup on Windows](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/tray-popup.png)
 
 On **Windows**, right-clicking the tray icon opens a popup with:
 
-- **Recently started**: covers of your last started games (up to 8); click one to start it. Apps
-  are not listed here, as on the start page,
-- **Favorites**: your favorite games (scroll for more),
+- a **bar** with **Open Questkeep** on the left and icon buttons on the right: **Update**
+  (a download arrow, only when an update is available) and **Exit** (a power symbol). The bar is at
+  the top of the popup, or at the bottom when the taskbar is at the top of the screen (Windows 10
+  lets you move the taskbar; Windows 11 keeps it at the bottom), so it is always on the side away
+  from the taskbar,
+- **Favorites**: your favorite games in a column on the left, bottom aligned (scroll for more). The
+  column is left out when you have no favorites,
 - **Quick launch**: a strip of store launchers and apps (see below); entries beyond the chosen
   number of rows are in the **More** menu behind the last tile,
-- **Update to X.Y.Z** when an update is available, **Open Questkeep** and **Exit**.
-
-It works with the keyboard (arrow keys, Tab, Enter, Esc) and with screen readers.
+- **Recently started**: covers of your last started games (up to 8), below the launchers; click one
+  to start it. Apps are not listed here, as on the start page.
 
 What you can do with a game in the popup (under Recently started or Favorites):
 
@@ -74,7 +77,7 @@ arrange it, it shows every installed store launcher, in store order. To arrange 
   entries do not fit, the last tile is **More** (...) and opens a menu with the rest,
 - drag an entry by its handle to move it (Alt+Up / Alt+Down on the focused entry works too),
 - **Remove** takes an entry out,
-- **Add to quick launch** picks an app to add,
+- **Add to quick launch** adds the launcher or app you pick (it is added at once),
 - **Reset to all store launchers** goes back to the automatic list.
 
 The Linux tray menu's **Quick launch** submenu lists the same entries.
