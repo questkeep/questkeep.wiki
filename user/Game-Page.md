@@ -59,6 +59,7 @@ If a game's running time isn't recorded, see
 The game page shows everything about a game. You see it in the details panel, in the details
 layout, or full size.
 
+<!-- SCREENSHOT: images/game-page.png — a game page whose link chips show site favicons (demo library) -->
 ![A game page](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/game-page.png)
 
 ### The header

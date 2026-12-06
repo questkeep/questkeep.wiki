@@ -49,6 +49,7 @@ theme defaults** all of them. Options are remembered per theme.
 **Create theme…** (or **Customize…** on any theme) opens the **theme editor**, a panel next to
 the app. The app stays usable while it's open, and every change shows at once.
 
+<!-- SCREENSHOT: images/theme-editor.png — the theme editor with the new dev tools button -->
 ![The theme editor](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/theme-editor.png)
 
 - **Developer tools** (in the editor's title bar) opens the web inspector in its own window: pick

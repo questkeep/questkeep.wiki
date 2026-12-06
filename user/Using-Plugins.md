@@ -140,6 +140,7 @@ Questkeep copies the plugin into its data folder, so you can delete the download
 
 ## Managing plugins
 
+<!-- SCREENSHOT: images/settings-plugins.png — the plugin list with the new Settings button, and the Plugins group in Settings -->
 ![Settings → Plugins](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/settings-plugins.png)
 
 Each plugin's row shows what it is (Store, Extension, Theme) and its state (**Loaded**,
