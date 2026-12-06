@@ -60,7 +60,6 @@ Right-click a view for **Rename**, **Change icon**, **Duplicate** and **Delete v
 Click **Done** when you're finished. Every change is saved right away. The last view can't be
 deleted.
 
-<!-- SCREENSHOT: images/sidebar-edit.png — Edit views with the untitled main section on top (Home, Statistics, plugin pages) and a page renamed in its name field (demo library) -->
 ![Editing views](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/sidebar-edit.png)
 
 ## Layouts

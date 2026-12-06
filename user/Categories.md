@@ -54,7 +54,6 @@ A category can fill itself: give it a **filter**, and every game that matches ge
    the right shows which games match, live.
 3. **Save and apply**.
 
-<!-- SCREENSHOT: images/auto-category.png — an automatic category with the new option to drop games that no longer match -->
 ![An automatic category](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/auto-category.png)
 
 - Matching games get the category **now**, and **later** whenever games are added or updated (a
