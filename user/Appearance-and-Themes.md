@@ -46,26 +46,36 @@ theme defaults** all of them. Options are remembered per theme.
 
 ## Making your own theme
 
-**Create theme…** (or **Customize…** on any theme) opens the **theme editor**, a panel next to
-the app. The app stays usable while it's open, and every change shows at once.
+**Create theme…** (or **Customize…** on any theme) opens the **theme editor** in a window of its
+own, with its own title bar. The app stays usable behind it, and every change shows at once. Drag the
+editor to another screen if you like. Choosing **Customize…** or **Edit** on another theme while it
+is open edits that theme in the same window.
 
 ![The theme editor](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/theme-editor.png)
 
-- **Developer tools** (in the editor's title bar) opens the web inspector in its own window: pick
-  elements to find the selectors and variables that style them, and try CSS before copying it into
-  your theme.
-- **Name** and **Based on**: your theme starts as a copy of another theme, options included.
-- **Mode being edited**: Light or Dark. By default, colors and shadows change in that mode only and
-  everything else in both; **Changes apply to** overrides this.
-- The **variables** are grouped: Surfaces, Text, Accent, Status, Charts, Game cards and overlays,
+The title bar shows the theme's name (with **Unsaved** while there are changes) and keeps
+**Discard changes** and **Save** within reach. **Developer tools** opens the web inspector in its own
+window: pick elements to find the selectors and variables that style them, and try CSS before
+copying it into your theme. Three tabs hold the rest:
+
+- **Variables**: grouped as Surfaces, Text, Accent, Status, Charts, Game cards and overlays,
   Typography, Shape and spacing, Shadows, Motion, and Component sizes (advanced). **Search
-  variables** finds them by name. Changed ones are marked and have **Reset**. Values are any CSS
-  that fits: `#aabbcc`, `rgb(…)`, `12px`, `calc(…)`; in number fields, Arrow Up/Down step the
-  value.
+  variables** finds them by name. Each variable is a small tile with its value; changed ones are
+  marked and have a reset button. Values are any CSS that fits: `#aabbcc`, `rgb(…)`, `12px`,
+  `calc(…)`; in number fields, Arrow Up/Down step the value. **Mode being edited** is Light or
+  Dark. By default, colors and shadows change in that mode only and everything else in both.
+  The crosshair button on a tile (**Show where it is used**) outlines an element of the app that uses
+  the variable, scrolled into view. Click again for the next one. Hover it to see which parts of the app
+  use the variable. If nothing that uses it is on screen right now, open the page that does and try
+  again.
 - **Custom CSS** is for anything variables can't do. It only applies while your theme is active.
-- **Save**, **Save as copy** or **Discard changes**. Nothing is saved until you save; closing the
-  editor puts the previous look back.
-- Drag the editor by its header, or dock it left or right.
+  The editor shows line numbers and CSS syntax highlighting, suggests properties and values as you
+  type, and the Tab key indents (press Esc, then Tab, to leave the field with the keyboard).
+- **Theme**: the **Name**, **Based on** (your theme starts as a copy of another theme, options
+  included), **Changes apply to** (overrides where a change goes), **Save as copy** and **Export as
+  plugin…**.
+
+Nothing is saved until you save; closing the editor puts the previous look back.
 
 Your themes appear in the theme list with **Edit**, **Duplicate**, **Delete** and **Export…**. They
 are stored as files in the `themes` folder of Questkeep's data folder.
