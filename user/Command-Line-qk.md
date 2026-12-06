@@ -72,6 +72,7 @@ take its store: `qk play "Hades" --copy epic`.
 | `qk running` | The games running now |
 | `qk scan [store]` | Syncs all stores, or one (`qk store list` shows their IDs) |
 | `qk store list` | Stores, whether their app is installed, and their accounts |
+| `qk store write-categories <store>` | Gives Steam or GOG Galaxy your categories of its games (the store's app must be closed; fails otherwise) |
 | `qk exclusion list`, `qk exclusion remove <store> <store game id>` | Games kept out of the library |
 | `qk category list\|create\|rename\|delete\|merge` | [Categories](Categories) |
 | `qk duplicates list`, `qk duplicates dismiss <game> <game>...` | Possible duplicates |

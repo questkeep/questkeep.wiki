@@ -47,19 +47,19 @@ category again. A deleted synced category comes back with the next sync.
 
 #### Writing your categories back
 
-Steam and GOG Galaxy can also receive your Questkeep categories. Turn on **Write categories to
-Steam** (or **GOG Galaxy**) under Settings → Stores and accounts → the store. Adding or removing a
-category on a game then changes the store's own grouping too: Steam collections, GOG Galaxy tags.
+Steam and GOG Galaxy can also receive your Questkeep categories. Edit your categories as you like,
+then press **Write categories to Steam** (or **GOG Galaxy**) under Settings → Stores and accounts →
+the store. Steam's collections or GOG Galaxy's tags then match your categories.
 
-- It is written only while the store's client is **not running** (Steam and GOG Galaxy rewrite
-  their files on exit). If it runs, a notification says the categories wait, and they are written
-  after you close it.
+- The store's app must be **closed** (Steam and GOG Galaxy rewrite their files while they run). If
+  it is running, Questkeep asks you to close it; press **Try again** afterwards.
 - Before the first change Questkeep keeps a copy of the file next to it
   (`cloud-storage-namespace-1.json.questkeep-backup` for Steam, `galaxy-2.0.db.questkeep-backup`
   for GOG Galaxy).
 - Steam's dynamic collections, "Favorites" and "Hidden" are never touched. Collections that don't
   exist yet are created.
-- The option is off by default. Store plugins can offer it too.
+- Nothing is written automatically. From a terminal: `qk store write-categories steam`.
+  Store plugins can offer the button too.
 
 ## Automatic categories
 

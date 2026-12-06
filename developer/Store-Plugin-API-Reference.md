@@ -82,8 +82,8 @@ the answers. The id, name and icon are fixed while the plugin is loaded.
 | `scan_owned(&config) -> Result<Vec<ImportedGame>>` | `Unsupported` | All owned games, installed or not (`installed: false` for the latter). `NotConfigured` silently falls back to installed games only. |
 | `has_owned_source(&config) -> bool` | `false` | Whether owned games can be read without the client (a key in `config`, a cache file). |
 | `scan_categories(&config) -> Result<Option<HashMap<String, Vec<String>>>>` | `Ok(None)` | The user's own grouping in the store: store game id → category names. Synced into categories of the same name. |
-| `can_write_categories() -> bool` | `false` | Whether `write_categories` can work on this PC. When true, Settings → Stores and accounts shows the option **Write categories to {store}** (off by default). |
-| `write_categories(&config, &desired: &HashMap<String, Vec<String>>) -> Result<()>` | `Unsupported` | Makes the store's own grouping match: for every game in `desired` (store game id → category names, empty for none) the store's categories become exactly these. Called after changes, only when the user turned the option on and only while the store's launcher is not running (see `launcher_process`). Needs a writable folder (`write` in [`permissions.folders`](Plugin-Manifest-Reference#folders)); keep a backup of what you overwrite. |
+| `can_write_categories() -> bool` | `false` | Whether `write_categories` can work on this PC. When true, Settings → Stores and accounts shows the button **Write categories to {store}**. |
+| `write_categories(&config, &desired: &HashMap<String, Vec<String>>) -> Result<()>` | `Unsupported` | Makes the store's own grouping match: for every game in `desired` (store game id → category names, empty for none) the store's categories become exactly these. Called when the user presses the button, and only while the store's launcher is not running (see `launcher_process`; otherwise the user is asked to close it). Needs a writable folder (`write` in [`permissions.folders`](Plugin-Manifest-Reference#folders)); keep a backup of what you overwrite. |
 
 What a sync does with the results:
 
