@@ -3,7 +3,7 @@
 ## The setup dialog
 
 The first time you start Questkeep, it already looks for installed stores and imports their
-games in the background, and a short dialog **Set up Questkeep** walks you through three steps.
+games in the background, and a short dialog **Set up Questkeep** walks you through four steps.
 Every step can be skipped, and everything can be changed later in Settings.
 
 1. **Welcome to Questkeep**: what's about to happen. **Get started**, **Skip setup**, or
@@ -11,7 +11,9 @@ Every step can be skipped, and everything can be changed later in Settings.
 2. **Your stores**: the same list as Settings → Stores and accounts. Sign in to the stores whose
    *owned* games you want to see too (installed games are found without signing in). See
    [Connecting your stores](Stores).
-3. **Richer game details (optional)**: keys for two free services that add details your stores
+3. **Plugins (optional)**: **Browse plugins…** opens the plugin browser, to install extra stores,
+   themes and features right away. See [Using plugins](Using-Plugins).
+4. **Richer game details (optional)**: keys for two free services that add details your stores
    don't have:
    - **IGDB** (recommended): time to beat, wiki and social links, series, age ratings, game modes,
      themes, and details for games your stores know little about (Ubisoft, EA, Battle.net, games

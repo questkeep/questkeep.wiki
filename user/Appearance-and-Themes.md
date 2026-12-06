@@ -51,6 +51,9 @@ the app. The app stays usable while it's open, and every change shows at once.
 
 ![The theme editor](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/theme-editor.png)
 
+- **Developer tools** (in the editor's title bar) opens the web inspector in its own window: pick
+  elements to find the selectors and variables that style them, and try CSS before copying it into
+  your theme.
 - **Name** and **Based on**: your theme starts as a copy of another theme, options included.
 - **Mode being edited**: Light or Dark. By default, colors and shadows change in that mode only and
   everything else in both; **Changes apply to** overrides this.
