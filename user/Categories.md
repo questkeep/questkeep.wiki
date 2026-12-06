@@ -45,6 +45,22 @@ combine store groupings, **merge** their categories: "Couch" from Steam and "cou
 can both feed your "Couch co-op". **Separate {store}'s "…"** gives a store grouping its own
 category again. A deleted synced category comes back with the next sync.
 
+#### Writing your categories back
+
+Steam and GOG Galaxy can also receive your Questkeep categories. Turn on **Write categories to
+Steam** (or **GOG Galaxy**) under Settings → Stores and accounts → the store. Adding or removing a
+category on a game then changes the store's own grouping too: Steam collections, GOG Galaxy tags.
+
+- It is written only while the store's client is **not running** (Steam and GOG Galaxy rewrite
+  their files on exit). If it runs, a notification says the categories wait, and they are written
+  after you close it.
+- Before the first change Questkeep keeps a copy of the file next to it
+  (`cloud-storage-namespace-1.json.questkeep-backup` for Steam, `galaxy-2.0.db.questkeep-backup`
+  for GOG Galaxy).
+- Steam's dynamic collections, "Favorites" and "Hidden" are never touched. Collections that don't
+  exist yet are created.
+- The option is off by default. Store plugins can offer it too.
+
 ## Automatic categories
 
 A category can fill itself: give it a **filter**, and every game that matches gets the category.

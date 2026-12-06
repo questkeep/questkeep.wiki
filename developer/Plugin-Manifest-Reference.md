@@ -181,10 +181,11 @@ what the folder is. The user is asked for it in the install dialog, so declare a
 | `hint` | no | One sentence of help under the label, in the install dialog and in Settings → Plugins. |
 | `as` | yes | Where the stores see the folder: an absolute path such as `/instances`. The same rules as `read` apply (not `/plugin`, `/data` or below them), and the name must be unique across `read` and `folders`. |
 | `default` | no | The folder used until the user chooses one, shown as **Default: <path>** in the install dialog. `%NAME%` (an environment variable) and a leading `~` (the home folder) are expanded, as in `read` paths. Must not be blank when given. |
+| `write` | no | `true` lets the plugin change files in the folder (default: read-only). The install dialog and Settings → Plugins say so. Meant for `write_categories`. |
 
 The folder a store sees is the user's choice, or else the expanded `default`:
 
-- It is mounted **read-only** at `as`, and only when that folder exists. Otherwise nothing is
+- It is mounted **read-only** at `as` (read-write with `write`), and only when that folder exists. Otherwise nothing is
   mounted: the stores see no `/instances`, the same as for a missing `read` folder, and
   Settings → Plugins says "This folder was not found, so the plugin cannot see it."
 - If `default` uses a variable that is not set, the default counts as not set, and Settings →
