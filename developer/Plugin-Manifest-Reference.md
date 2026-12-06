@@ -230,7 +230,7 @@ Redirects are not followed. Answers can be up to 16 MB; requests time out after 
 |---|---|
 | `main` | The ES module Questkeep imports into its window. It exports `activate(api)`. |
 | `styles` | Optional. Style sheets loaded with the extension and removed with it. |
-| `settings` | Optional. Settings the app draws in Settings, in a section named after the plugin. |
+| `settings` | Optional. Settings the app draws in Settings, on a page named after the plugin (group **Plugins**). |
 
 ### Declared settings
 

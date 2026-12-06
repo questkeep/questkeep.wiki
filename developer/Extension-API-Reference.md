@@ -71,9 +71,13 @@ reload.
 |---|---|---|
 | `addTitleBarButton(button)` | `Disposable & { refresh() }` | A button in the title bar, left of Settings. |
 | `addMenuItems(location, items)` | `Disposable` | Entries in one of the app's menus. See [menus](#menus). |
-| `addPage(page)` | `Disposable & { open() }` | A page, listed in the sidebar under "Plugins". |
+| `addPage(page)` | `Disposable & { open() }` | A page, listed in the sidebar's main section (users can move it in Edit views). |
 | `addSettingsSection(section)` | `Disposable` | Own UI in the plugin's section of Settings, below its declared settings. |
 | `showDialog(dialog)` | `{ close() }` | A modal dialog. |
+| `mountSelect(container, options)` | `Disposable & { update(options) }` | The app's own dropdown (not a native <select>) inside `container`: `{ value, options: [{ value, label }], onChange, placeholder?, ariaLabel?, disabled?, class? }`. `update` changes the given fields. |
+| `showPopover(anchor, render)` | `{ close() }` | A popover with your own content under an element: `render(container, close)` fills it. A click outside or Escape closes it; one is open at a time. |
+| `mountGameIcon(container, game)` | `Disposable` | The game's small icon, or its initials on a colored square. |
+| `mountCover(container, game)` | `Disposable` | The game's cover as the app draws it, with the placeholder when there is none. Give `container` a size. |
 | `showMenu(anchor, items)` | — | A popup menu under an element, or at `{ x, y }` in the window. |
 | `toast(message, kind?)` | — | A short message in the corner; `kind` is `"info"` (default) or `"error"`. |
 | `addStyles(css)` | `Disposable` | CSS text added to the page. (Files belong in `extension.styles`.) |

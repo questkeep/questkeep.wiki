@@ -318,7 +318,7 @@ Also add this line, so a game deleted from the library leaves the list too:
 ## 7. Settings
 
 Settings that are simple values don't need any code: declare them in `plugin.json`, and Questkeep
-draws them in **Settings**, in a section named after the plugin. Extend the `extension` object:
+draws them in **Settings**, on a page named after the plugin (group **Plugins** in the settings list). Extend the `extension` object:
 
 ```json
 "extension": {
