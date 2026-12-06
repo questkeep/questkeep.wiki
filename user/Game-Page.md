@@ -115,7 +115,7 @@ reachable from the keyboard without scrolling.
 ### Links
 
 A row of links from the stores and IGDB (store page, website, wiki, community, news, …) plus your
-own. Extra links collapse into **+N more**. Hide links or add your own in
+own, each with the favicon of its site (fetched once per site and kept); hovering a link shows its address. Extra links collapse into **+N more**. Hide links or add your own in
 [Edit → Links](Managing-Games#links).
 
 ### The cards

@@ -58,7 +58,8 @@ A category can fill itself: give it a **filter**, and every game that matches ge
 
 - Matching games get the category **now**, and **later** whenever games are added or updated (a
   new purchase, new metadata).
-- A game **keeps** the category when it stops matching.
+- A game **loses** the category again when it stops matching, unless you added it **by hand**.
+  Turn on **Keep games in the category when they stop matching** in the dialog to keep them.
 - You can still add games **by hand**.
 - A game you **take the category off** is not given it again.
 
