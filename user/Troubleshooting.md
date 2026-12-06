@@ -119,7 +119,28 @@ so). Restore your last [backup](Backups-and-Data#restoring-a-backup) to get your
 ### A plugin misbehaves
 
 Disable it in Settings → Plugins and restart Questkeep. If the problem is gone, tell the plugin's
-author.
+author. If Questkeep crashes or is unusable before you can get there, use
+[safe mode](#questkeep-crashes-or-is-unusable-safe-mode).
+
+### Questkeep crashes or is unusable (safe mode)
+
+Safe mode starts Questkeep with **all plugins switched off** and the **default theme**, so a
+plugin that crashes the app or a theme that makes it unreadable cannot get in the way. A banner
+at the top says that safe mode is on, with a **Manage plugins** button. Nothing is changed or
+deleted: the plugins you had switched on stay switched on (their status reads "Off (safe mode)"),
+and your theme is still selected. Switch off or remove the plugin that causes the problem, choose
+another theme if needed, then restart Questkeep normally.
+
+Start it with `--safe-mode`, for example from a shortcut or a terminal:
+
+```powershell
+questkeep.exe --safe-mode
+```
+
+Questkeep also offers it by itself: when it was started and closed (or crashed) three times
+within a few minutes, a message box asks whether to **start in safe mode**. Choosing **Start
+normally** keeps everything as it is. If Questkeep is already running, `--safe-mode` cannot switch
+it over: choose **Exit** in the tray menu first.
 
 ## Still stuck?
 
