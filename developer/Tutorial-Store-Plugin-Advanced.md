@@ -107,7 +107,7 @@ Nebula keeps its folder in a fixed place, so `read` is the right choice here.
 
 **`permissions.http`** lists the hosts the store may request, over https. `*.example.com` covers
 every subdomain; `http://localhost` would also allow plain http for that host. Redirects are not
-followed, and answers may be up to 16 MB.
+followed, and answers may be up to 16 MB. Image addresses (covers, backgrounds, icons) are used only when their host is listed here too. Plain `http://` is only allowed for this PC and the local network (`localhost`, loopback and private addresses).
 
 The install dialog shows both lists to the user, and **Details** in the plugin's row shows them
 later. Ask for as little as you can.

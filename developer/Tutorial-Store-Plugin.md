@@ -439,6 +439,11 @@ use questkeep_plugin_sdk::ImageCandidate;
   a URL Questkeep downloads, or a file the plugin can see (`/data/…`, `/plugin/…` or a read
   mount). Questkeep caches the first one that works. `background_candidates` (wide images) and
   `icon_candidates` (small square ones) work the same way.
+- **Image hosts must be declared.** Questkeep only downloads an image address whose host is
+  listed in `permissions.http` of the manifest; any other address is dropped. If your covers come
+  from `https://example.com/…`, add `"example.com"` to `http` (the
+  [example store](https://github.com/questkeep/questkeep/tree/main/examples/plugins/example-store)
+  does that). Files below `/data` or `/plugin` need no host.
 
 Also give the store a logo, shown wherever Questkeep shows store icons. It is a monochrome SVG
 drawn with `currentColor`:
