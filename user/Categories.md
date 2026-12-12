@@ -51,16 +51,26 @@ Steam and GOG Galaxy can also receive your Questkeep categories. Edit your categ
 then press **Write categories to Steam** (or **GOG Galaxy**) under Settings → Stores and accounts →
 the store. Steam's collections or GOG Galaxy's tags then match your categories.
 
+A category synced with the store keeps the store's name there: if your "RPG" is synced with
+Steam's "Role-Playing", Steam gets "Role-Playing", not a new "RPG" collection. A category merged
+from several of the store's groupings writes all of them, so a game in your "Couch co-op" lands in
+both "Couch" and "couch co-op". Categories not synced with the store are written under their own
+name.
+
 - The store's app must be **closed** (Steam and GOG Galaxy rewrite their files while they run). If
   it is running, Questkeep asks you to close it; press **Try again** afterwards.
-- Before the first change Questkeep keeps a copy of the file next to it
-  (`cloud-storage-namespace-1.json.questkeep-backup` for Steam, `galaxy-2.0.db.questkeep-backup`
-  for GOG Galaxy).
+- Before each change Questkeep keeps a copy of the store's data as it was, replacing the copy of
+  the previous write (`cloud-storage-namespace-1.json.questkeep-backup` for Steam,
+  `galaxy-2.0.db.questkeep-backup` for GOG Galaxy). **Restore backup**, next to the button, puts
+  that copy back after asking, so the store's collections or tags are as they were before the
+  last write; what you changed in the store since then is lost. Your Questkeep categories stay as
+  they are. The store's app must be closed for this too.
 - Steam's dynamic collections, "Favorites" and "Hidden" are never touched. Collections that don't
   exist yet are created.
-![The Write categories to Steam button in Settings](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/write-categories.png)
+![The Write categories to Steam and Restore backup buttons in Settings](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/write-categories.png)
 
-- Nothing is written automatically. From a terminal: `qk store write-categories steam`.
+- Nothing is written automatically. From a terminal: `qk store write-categories steam` and
+  `qk store restore-categories steam`.
   Store plugins can offer the button too.
 
 ## Automatic categories
