@@ -220,7 +220,8 @@ api.events.on("*", (event) => api.log.debug(event.type, event));
 | Event | Fields | When |
 |---|---|---|
 | `gamesChanged` | `ids` | Games were added or changed (also by a sync, metadata, covers) |
-| `gameRemoved` | `id` | A game was removed from the library |
+| `gamesRemoved` | `ids` | Games were removed from the library: once for each removal, with the ids of all of them |
+| `gameRemoved` | `id` | A game was removed from the library. Still comes once per game, after `gamesRemoved` |
 | `categoriesChanged` | | Categories were added, renamed, merged or deleted |
 | `pluginsChanged` | | A plugin was installed, reloaded, enabled, disabled or removed |
 | `scansQueued`, `scanStarted` | | Syncs were queued / one started |
