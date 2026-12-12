@@ -46,6 +46,11 @@ restores with an empty one. Your backup settings stay as they are.
 API keys and sign-ins are not touched. A backup from a newer Questkeep version can't be restored
 into an older one.
 
+A restore is crash-safe. If Questkeep or the PC stops halfway, the next start finishes the
+restore, or puts your library back as it was. The data a restore replaces is kept until the
+restore has finished. While an unfinished restore remains, Questkeep does not open the library
+(it shows the error instead of starting with an empty library); start it again and it goes on.
+
 Separately, before an update changes the library's database format, Questkeep saves a copy of the
 database next to the backups (`library-<date>-schema<N>.sqlite`, the last 5 kept).
 
