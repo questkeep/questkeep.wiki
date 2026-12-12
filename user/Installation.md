@@ -17,8 +17,11 @@ Questkeep runs on **Windows 10 and 11** (64-bit) and **Linux** (64-bit). Downloa
 The `.sig` files and `latest.json` next to them are for the automatic updates; you don't need
 them.
 
-Windows may show a SmartScreen warning for a new download ("Windows protected your PC"). Click
-**More info** → **Run anyway** if you downloaded the file from the release page above.
+The Windows installers and the portable exe are **not signed with a code-signing certificate**, so
+Windows SmartScreen may show "Windows protected your PC" the first time you start one. Click
+**More info**, then **Run anyway**, if you downloaded the file from the release page above.
+Questkeep's own updates are still verified: the app only installs an update that is signed with
+the project's update key.
 
 ### Linux: the keyring
 
