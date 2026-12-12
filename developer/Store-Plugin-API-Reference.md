@@ -385,7 +385,7 @@ the source, so keep them readable for users.
 | Files | `/plugin` (the installed plugin, read-only), `/data` (`<data>/plugin-data/<id>/`, read-write, kept across updates), declared `read` mounts and the `folders` the user chose (both read-only). Nothing else. |
 | Whole file system | With `permissions.filesystem: "read"`: every file of the PC, read-only, below `/host` (`C:\Games` is `/host/c/Games`, `/home/me` is `/host/home/me`). `known_folder(…)` and `host_path(…)` find and convert paths. |
 | Registry | With `permissions.registry: "read"`: `registry::read`, `subkeys`, `uninstall_entries()`, `appx_packages()` (Windows; empty elsewhere). |
-| Databases | With `filesystem`: `sqlite::query(path, sql, params)`, one read-only `SELECT`/`WITH`/`VALUES` on another program's SQLite database (locked ones work). |
+| Databases | With `filesystem`: `sqlite::query(path, sql, params)`, one read-only `SELECT`/`WITH`/`VALUES` on another program's SQLite database. The query stops at the plugin call's deadline. Each value (text or blob) and the whole answer are capped at 16 MiB, and an answer has at most 200,000 rows; over a cap the call fails with an error. A database that is busy or locked is read from a copy (up to 2 GiB, with its `-wal` file). |
 | Secrets | `secrets::get/set/delete(key)`: the system keyring, under the plugin's own name. Keep tokens there, never in `/data` (other plugins can read it). Limited to 1200 characters per value. |
 | Network | Only `http`, only declared hosts. No sockets. |
 | Environment | No environment variables, arguments, stdin/stdout. No threads. |
