@@ -56,7 +56,8 @@ Ubuntu and then builds the app. Run it before every commit.
 
 Cargo never cleans `target/` by itself, so it keeps every old build and can grow to hundreds of
 GB. With [cargo-sweep](https://github.com/holmgr/cargo-sweep) installed, `pnpm check` ends by
-removing build output of uninstalled toolchains and anything no build used for 7 days; run
+removing build output of uninstalled toolchains and anything no build used for 7 days, in
+`target/`, `target/agent`, `target/hidden` and the example store's build folder; run
 `pnpm clean:stale` to do only that. Debug builds also keep debug info small: file and line
 numbers for Questkeep's own crates, none for dependencies.
 
@@ -66,6 +67,10 @@ numbers for Questkeep's own crates, none for dependencies.
 AppImage, deb and rpm on Linux. Updater artifacts (signed for auto-update) are only produced by
 the release workflow, which has the signing key; local builds don't need it. See
 [`docs/RELEASING.md`](https://github.com/questkeep/questkeep/blob/main/docs/RELEASING.md).
+
+The Windows release build also writes debug symbols, `questkeep.pdb` and `qk.pdb` (line tables
+for crash dumps; the exes themselves stay without debug info). They are attached to each GitHub
+release next to the installers.
 
 ## Debugging the running app
 
