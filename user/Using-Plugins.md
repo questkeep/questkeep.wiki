@@ -60,7 +60,7 @@ badge. Installing the newest version lifts the pin.
 
 **Data backups**: before Questkeep switches a registry plugin to another version, it copies the
 plugin's own data folder to a backup folder (`<data>/plugin-data-backup/<id>/<old version>/`). It
-keeps the last 3 backups per plugin. These are plugin data copies, separate from Questkeep's own
+keeps the last 3 backups per plugin. The same backup is made before an install from a file or folder replaces a plugin. These are plugin data copies, separate from Questkeep's own
 backups described in [Backups and data](Backups-and-Data).
 
 **Offline**: if the registry cannot be reached, the browser shows the last list it received, with
@@ -95,7 +95,7 @@ When updates are found:
   each update first, then asks you once to confirm, and installs them one after the other. A failure
   does not stop the others, and the dialog lists the result for each plugin.
 - An update that asks for more than the version you have installed is marked **Needs your review:
-  asks for …**. It asks for a new web address, a folder you choose, an extension or another store.
+  asks for …**. It asks for a new web address, a link type it may open, a folder you choose, an extension or another store.
   **Update all** leaves it out. Its own **Update** button opens the normal install dialog, which
   shows the new permissions.
 - A plugin that **Needs your review** is skipped by **Update all**. Its row has its own **Update**
@@ -121,6 +121,18 @@ installed from a folder or a file, are never offered updates.
 3. The dialog shows what the plugin is: its name, version, author, what it brings, and the
    folders and websites a store may access. If the plugin asks for a folder, choose it there
    (see [Folders a plugin asks for](#folders-a-plugin-asks-for)). Read it, then click **Install**.
+
+The dialog's permission lists can include **Talks to programs on this PC or your local network**
+(the plugin may contact programs on your own PC or network, not the internet) and **May open these
+kinds of links** (for example `curseforge://`: the plugin's games may start or install through
+that launcher's links; ordinary web links need no permission).
+
+If the plugin has the **same id as one you already have**, from the plugin registry or the other
+way round, the dialog says *"This replaces {name} {version} from the plugin registry. It keeps that
+plugin's data and saved sign-ins. A backup of its data is made first."* (for a plugin installed
+from a file or folder it says which one it replaces instead). Folders the old plugin could change
+are listed under **Approve again**: tick them to keep them, otherwise the folder goes back to the
+plugin's default. The install button then says **Replace and install**.
 
 A **store** or **extension** plugin that does not come from the plugin registry has not been
 reviewed by anyone, so the dialog shows a warning (theme-only plugins do not get one): *"This plugin does not come from the plugin registry, so nobody has
@@ -148,7 +160,7 @@ and in the install dialog.
 
 | Button | Does |
 |---|---|
-| **Details** | Where it was installed from, its stores, and the folders and websites they may access |
+| **Details** | Where it was installed from, its stores, and the folders and websites they may access. **Folders the plugin does not get** lists folders it asked for that Questkeep refuses: its own data folder, or one that contains it. |
 | **Disable** / **Enable** | Turns the plugin off and on. Its files and settings are kept. |
 | **Reload** | Copies the plugin from where it was installed from again and restarts it |
 | **Reload on change** | For plugin authors: reloads whenever the source folder changes |
