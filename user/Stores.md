@@ -58,6 +58,9 @@ authentication); the window closes by itself and Questkeep imports your library 
 - The login window is a private browser window: it has no access to Questkeep, and nothing you
   type there is seen by Questkeep. Questkeep only receives the sign-in code the store hands out at
   the end.
+- **Sign out** of Amazon Games or Epic Games also ends the sign-in at the store (for Amazon, the PC
+  is removed from your devices). That is done on a best-effort basis: if the store can't be
+  reached, you are still signed out in Questkeep.
 - Sign-in tokens are stored in your **system's credential store** (Windows Credential Manager, the
   Linux keyring), not in Questkeep's data folder.
 - Steam, Battle.net and EA only offer a website sign-in. For these, Questkeep keeps the browser
@@ -179,6 +182,8 @@ SteamVR) are left out; software is marked as an app.
 - **Option: Launch GOG games through GOG Galaxy.** Galaxy adds cloud saves, its overlay and
   playtime tracking. Off by default: games start directly.
 - **Install** opens Galaxy's install dialog; **Uninstall** runs the game's own uninstaller.
+- A game that starts through a link in its game folder opens that link only if it is a web
+  (https) address. Any other link opens the game's page in GOG Galaxy, which starts it.
 
 ## Xbox / Microsoft Store
 
@@ -236,7 +241,9 @@ need to be running).
 **Windows** (Amazon Games app) and **Linux** (Heroic).
 
 - **Owned games:** on Windows **Sign in** (this registers your PC as an Amazon Games device);
-  on Linux Heroic's library is used. Prime Gaming in-game loot is left out.
+  on Linux Heroic's library is used. Prime Gaming in-game loot is left out. Questkeep sends Amazon
+  only a value derived from your PC's Windows ID, so after an update of Questkeep, signing in again
+  registers your PC as a new device.
 - No game details from Amazon: IGDB and SteamGridDB fill in.
 - **Uninstall** runs the game's own Amazon uninstaller, which asks to confirm (if it can't be
   found, Questkeep opens the Amazon Games app instead).
