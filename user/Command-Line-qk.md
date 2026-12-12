@@ -114,7 +114,7 @@ take its store: `qk play "Hades" --copy epic`.
 
 `--json` (anywhere on the line) prints the answer as JSON: the same data Questkeep's interface
 works with, field names in camelCase (`playtimeSeconds`, `lastPlayed`, `copies`, ...). Commands
-that only do something print `{"ok": true}`. `qk watch --json` prints one event per line.
+that only do something print `{"ok": true}`. `qk watch --json` prints one event per line. When games are removed it prints `{"type":"gamesRemoved","ids":[…]}` once for the removal, followed by one `{"type":"gameRemoved","id":…}` per game, as before.
 
 Errors go to stderr, as JSON with `--json`:
 
