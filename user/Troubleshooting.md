@@ -115,6 +115,8 @@ and start it.
 
 A damaged `settings.json` is replaced by the defaults so that Questkeep still starts (the log says
 so). Restore your last [backup](Backups-and-Data#restoring-a-backup) to get your settings back.
+If you edit `settings.json` by hand, quit Questkeep first: while it runs, edits have no effect and
+are overwritten.
 
 ### A plugin misbehaves
 

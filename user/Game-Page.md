@@ -12,6 +12,8 @@ Start a game with any of these:
 
 While a game runs, its Play button says **Running…** and a ring marks its card. When it stops,
 Questkeep adds the session to its running time, times started and last started.
+Starting a game that is already starting or running again does nothing but show
+"<name> is already running."
 
 A game that isn't installed has **Install** instead of Play: Questkeep hands the install to the
 store's app, then notices when it's done ("{name} is installed").
@@ -47,8 +49,9 @@ open in the background counts too.
   report it, such as Prism Launcher) is imported on every
   sync. Questkeep keeps whichever is higher, its own count or the store's, so time played on
   another PC or a Steam Deck shows up too.
-- Sessions survive crashes: if Questkeep or your PC goes down while you play, the session is
-  closed with the last time the game was seen running.
+- Sessions survive crashes: while a game runs, its play time is saved every 30 seconds. If
+  Questkeep or your PC goes down while you play, the session is closed with the last time the game
+  was seen running, so at most the last 30 seconds are lost.
 
 If a game's running time isn't recorded, see
 [Troubleshooting](Troubleshooting#running-time-isnt-recorded) and the

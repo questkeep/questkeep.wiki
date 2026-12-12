@@ -215,3 +215,6 @@ Settings are saved in `settings.json` in the [data folder](Backups-and-Data#the-
 keys (Steam, IGDB, SteamGridDB) and sign-ins are kept in your system's credential store instead.
 A broken `settings.json` is replaced by the defaults (and noted in the log), so Questkeep always
 starts.
+
+Quit Questkeep before you edit `settings.json` by hand. While Questkeep runs, changes you make to
+the file have no effect and are overwritten the next time Questkeep saves a setting.
