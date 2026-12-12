@@ -71,6 +71,8 @@ copying it into your theme. Three tabs hold the rest:
 - **Custom CSS** is for anything variables can't do. It only applies while your theme is active.
   The editor shows line numbers and CSS syntax highlighting, suggests properties and values as you
   type, and the Tab key indents (press Esc, then Tab, to leave the field with the keyboard).
+  `url()` works only with `data:` addresses (and `#id`); other addresses, like web images, are
+  dropped.
 - **Theme**: the **Name**, **Based on** (your theme starts as a copy of another theme, options
   included), **Changes apply to** (overrides where a change goes), **Save as copy** and **Export as
   plugin…**.

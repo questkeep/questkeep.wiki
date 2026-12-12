@@ -155,9 +155,10 @@ A plugin lists its themes in `themes` in [`plugin.json`](Plugin-Manifest-Referen
   theme's id (`questkeep`, `midnight`, `fjord`, `ember`, `forest`, `orchid`, `contrast`,
   `console`) and must not start with `user-` (user themes from the editor).
 - **Files.** Relative `url(…)` in the CSS (`url("fonts/arcade.woff2")`, `url(../img/bg.png)`) is
-  resolved against the CSS file's folder and loaded from the plugin. `data:`, `https:`, absolute
-  paths and `#fragments` are left as they are. `@font-face` and `@keyframes` work. `@import` of a
-  relative file does **not**: put everything into one file.
+  resolved against the CSS file's folder and loaded from the plugin. A `url()` may point only at
+  the plugin's own files (relative), `data:` and `#id`; every other reference (`https:`,
+  absolute paths, files of other plugins or of the app) is dropped. `@font-face` and
+  `@keyframes` work. `@import` does nothing: put everything into one file.
 - **Size.** At most 1 MiB of CSS per theme.
 - **Live reload.** With **Reload on change**, saving the CSS or `plugin.json` replaces the theme in
   place within a moment; the chosen theme and its parameter values stay. User themes based on it
@@ -178,7 +179,8 @@ start a hand-written theme: export, then keep editing the files.
 
 In the editor's custom CSS, rules are nested inside `:root[data-theme="<id>"] { … }`, so write
 plain selectors (`.btn { … }`) and `&[data-scheme="dark"] .tile { … }` for one mode. Because of
-the nesting, `@keyframes`, `@font-face` and `@import` don't work there (they do in plugin themes).
+the nesting, `@keyframes`, `@font-face` and `@import` don't work there (they do in plugin themes,
+except `@import`). There, `url()` works only with `data:` addresses (and `#id`); other addresses are dropped.
 
 ## Accessibility
 

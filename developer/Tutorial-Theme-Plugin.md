@@ -256,9 +256,10 @@ Rules like this one go beyond variables: they use the app's class names (`.title
 names are not a stable interface the way variables are: after a Questkeep update, such a rule may
 need adjusting. Prefer variables wherever one exists.
 
-> **Limits.** The CSS file can be at most 1 MiB. `@import` of other files does not work: put
-> everything into one CSS file. `@font-face` and `@keyframes` do work. `url()` with `data:` or
-> `https:` addresses are left alone.
+> **Limits.** The CSS file can be at most 1 MiB. `@import` does nothing: put
+> everything into one CSS file. `@font-face` and `@keyframes` do work. `url()` may point only at
+> the plugin's own files (relative paths), `data:` addresses and `#id` references; any other
+> address, such as `https:`, is dropped.
 
 ## 8. Swatches for the theme picker
 
