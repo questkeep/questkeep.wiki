@@ -122,6 +122,11 @@ Folders the stores may read, mounted read-only in the sandbox.
 A folder that does not exist, or that uses a variable that is not set, is not mounted. Use that
 to declare a folder per system and check in the store which one exists.
 
+A folder that **is, contains or lies in Questkeep's data folder** (or its `plugins` or
+`plugin-compiled` folders) is never mounted: Questkeep skips it, logs it and lists it in the
+plugin's details under "Folders the plugin does not get". This also applies to chosen folders and
+`folders` defaults. The whole-drive `filesystem: "read"` is not affected.
+
 Besides these, every store sees `/plugin` (the installed plugin, read-only) and `/data` (its own
 folder `<data>/plugin-data/<id>/`, read-write).
 
@@ -131,7 +136,7 @@ folder `<data>/plugin-data/<id>/`, read-write).
 "permissions": {
   "filesystem": "read",
   "registry": "read",
-  "launcher": { "processNames": ["steam.exe"] },
+  "launcher": { "processNames": ["steam.exe"], "uriSchemes": ["steam"] },
   "login": {
     "title": "Sign in to Example",
     "url": "https://auth.example.com/login",
@@ -148,11 +153,12 @@ folder `<data>/plugin-data/<id>/`, read-write).
 | `filesystem` | `"read"`: every file of the PC, read-only, below `/host` (Windows: `C:\Games` is `/host/c/Games`). Shown in the install dialog as "Can read every file on this PC". |
 | `registry` | `"read"`: the registry host functions (Windows). |
 | `launcher.processNames` | Executable names Questkeep may close after a game (when the user enabled "Close launcher after playing") and press keys in when the user picks an add-game option with launcher keys. Without it the store has no launcher process and no keys are pressed. |
+| `launcher.uriSchemes` | The link schemes the store's play, install, uninstall and launcher actions open (`curseforge`): lowercase names without the colon, matching `[a-z][a-z0-9+.-]*`. Questkeep opens a link action of a plugin only if its scheme is listed here or the link is `https` (https links always open). `launcher` may hold only `uriSchemes`. Schemes that open files, run scripts, search the PC or change settings are refused when the manifest is checked: `file`, `javascript`, `vbscript`, `data`, `blob`, `about`, `search`, `search-ms`, `shell`, every `ms-…` scheme, `mk`, `its`, `res`, `hcp`, `help`, `jar`, `smb`, `nfs`, `ftp`, `sftp`, `telnet`, `ssh`, `ldap`, `mailto`, `tel`, `callto`, and `http`/`https` (web links need no declaration). The install dialog lists the schemes as "May open these kinds of links". |
 | `login` | The sign-in window: `title`, `url`, `domains` (hosts the windows may visit, subdomains included; any other navigation is blocked), an optional `capture` (`param` of the redirect to `urlPrefix`), `userAgent`, a `script` file, and a website `session` (`url`, `script`, optional `renewUrl`). Every address must be https on one of the `domains`. |
 
 Everything a store reads can only leave the PC through its `http` hosts and sign-in `domains`,
 which the install dialog lists; the plugin registry reviews them (no wildcards or shared-hosting
-domains). Updates that add any of these are never installed by "Update all". Older Questkeep
+domains). Updates that add any of these (including a link scheme) are never installed by "Update all". Older Questkeep
 versions ignore these fields: set `minApp` in the registry.
 
 ### `folders`
@@ -214,8 +220,22 @@ Hosts the stores may send requests to through the SDK's `http` module.
 | `api.example.com` | https to exactly that host |
 | `*.example.com` | https to every subdomain of `example.com` |
 | `http://localhost` | plain http (and https) to that host |
+| `http://127.0.0.1:8080`, `http://[::1]:9000` | plain http to that address, on that port only |
+
+Plain `http://` rules are only for this PC and the local network: `localhost`, loopback
+addresses, private IPv4 ranges (`10.x`, `172.16–31.x`, `192.168.x`), `::1` and `fc00::/7`. The
+port is optional. A `http://` rule for an internet host is refused when the plugin is loaded; use
+https there.
+
+Image addresses (covers, backgrounds, logos, icons, news images, achievement icons) are used only
+when their host is listed in `http`. Declare the hosts of your images too.
 
 Redirects are not followed. Answers can be up to 16 MB; requests time out after 20 seconds.
+
+### Resource limits
+
+Each plugin instance is limited: 256 MiB of memory, 16 memories, 32 tables, 100,000 table
+elements and 64 instances. Normal plugins stay far below this.
 
 ## Extension
 
