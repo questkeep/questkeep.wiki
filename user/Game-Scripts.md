@@ -60,14 +60,16 @@ Actions are listed with the game's own first, then the global and filtered ones 
 
 - **Program**: a **Program** (**Browse…**), **Arguments** and a **Working folder** (the game's
   install folder if empty). Under the arguments, a preview shows the full command line and working
-  folder as they would be for a game you choose, with a button to copy it.
+  folder as they would be for a game you choose, with a button to copy it. Each placeholder stays
+  one argument, even if its value has spaces or quotes, so don't put quotes around it.
 - **Script**: write the script in the dialog, with highlighting and suggestions for the language
   and the `QK_` variables. Pick the **Runtime**, and add **Arguments for the script** if you need
   any. The script is saved in Questkeep's library (in the data folder). **Import file…** loads a
   file into the editor (it asks before replacing what's there).
 - **Linked script file**: a script file on your PC that Questkeep uses where it is, so changes to the
   file count at once. **Browse…** picks it; **Run with** is chosen from the file extension and can
-  be changed. **Import a copy** turns it into a normal **Script**.
+  be changed. **Import a copy** turns it into a normal **Script**: it opens the file dialog at the
+  linked file, and you pick the file to import.
 
 ### Runtimes
 
@@ -78,7 +80,7 @@ Only the runtimes found on your PC are offered:
 | **PowerShell 7** | PowerShell 7 (`pwsh`) |
 | **Windows PowerShell 5.1** | Comes with Windows |
 | **Bash** | [Git for Windows](https://gitforwindows.org) on Windows (WSL's `bash` is not used); `/bin/bash` on Linux |
-| **Command Prompt** | Windows only |
+| **Command Prompt** | Windows only. The script must be a `.bat` or `.cmd` file. |
 | **Python** | The Python launcher (`py`) or a Python on the PATH, on Linux `python3`. The Microsoft Store's `python` stub is ignored. |
 
 PowerShell 7 and Windows PowerShell 5.1 are separate choices: most PCs only have 5.1. If a script's
@@ -140,10 +142,15 @@ the two forms.
 Good to know:
 
 - **Lists are joined with `;`**, for example `Action;Adventure`.
-- **Placeholders are inserted exactly as they are.** Put quotes around them yourself where the
-  program needs them (`"{InstallDir}"`). For free text like names, prefer the environment
-  variables: there is no quoting to get wrong, and nothing in a game's name can end up as part of
-  a command line.
+- **A placeholder in Arguments is always one argument**, even if the value has spaces or quotes.
+  Don't put quotes around it: write `{InstallDir}`, not `"{InstallDir}"`. The script can also
+  read every value from its `QK_` environment variable, which has no quoting to get wrong; for
+  free text like names, prefer that.
+- **Command Prompt (`cmd`) is the exception.** When the program is `cmd` or `cmd.exe`, it
+  splits its command line by its own rules, so a placeholder value with `&`, `|`, `<`, `>`,
+  `^`, `%`, `"`, `!` or a line break is refused and the script doesn't start. The error
+  tells you to read the value from `%QK_…%` instead. The same goes for a `.bat` or `.cmd`
+  script whose arguments can't be passed safely.
 - **`QK_GAME_JSON`** is the path to a temporary JSON file with the complete game record (including
   description and links, which have no variable of their own) and the launch and session. Use it
   to get at everything; it is removed afterwards.
@@ -338,6 +345,6 @@ An action with **What it runs → Program**:
 | Field | Value |
 |---|---|
 | **Program** | `explorer.exe` |
-| **Arguments** | `"{InstallDir}"` |
+| **Arguments** | `{InstallDir}` |
 
-The quotes are yours to add: Questkeep puts the folder in exactly as it is.
+No quotes needed: the folder stays one argument, even with spaces in its path.
