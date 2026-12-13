@@ -131,6 +131,12 @@ Good to know:
 - [Post scripts](Game-Scripts) run before the wait starts.
 - If closing fails, a warning lands in the [notification bell](Notifications).
 
+## Links a store game opens
+
+A store game's actions (Play, Install, Show in the store) open only the kinds of links that store
+uses, and `https:` links. Anything else is refused with **Could not open '<link>': <reason>**.
+See [Links that open](Managing-Games#links-that-open) for the full rules.
+
 ---
 
 ## Steam

@@ -90,8 +90,8 @@ and, with room, Favorite, Hide and Edit are on the page already):
 |---|---|
 | Add to favorites, Hide, Edit… | Only when the page is too narrow for their buttons |
 | Categories | Tick or untick your categories, as in the Library card; the menu stays open |
-| Open install folder | Opens the folder in your file manager |
-| Open manual | Opens the game's manual: a file (a relative path starts in the game's folder) or a web link. Only when the game has one ([Edit → Details](Managing-Games#details)) |
+| Open install folder | Opens the folder in your file manager. It opens only folders, never a program or a shortcut |
+| Open manual | Opens the game's manual: a file (a relative path starts in the game's folder) or a web link. Documents (PDF, text, Markdown, HTML, RTF and pictures) open in their program; any other file is shown in File Explorer instead of being opened. Only when the game has one ([Edit → Details](Managing-Games#details)) |
 | Show in {store} | Opens the game in the store's app (a **Show in store** submenu when several of its stores can) |
 | Create shortcut | A shortcut on the desktop, in the Start menu or both |
 | Open all news ↗ | The store's news page for the game, as at the bottom of the News card (only when there is news) |

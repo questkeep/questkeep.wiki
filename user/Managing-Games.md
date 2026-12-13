@@ -103,6 +103,22 @@ automatic** to let Play start the first installed store again.
 Examples: a "Windowed" profile with `-windowed`, a "Modded" profile that starts a mod loader's
 executable, a "VR" profile.
 
+#### Links that open
+
+Questkeep opens a link (a link profile, a link tool, a store's play action) only after one check:
+
+- These are **never opened as links**: `file:`, `javascript:`, `vbscript:`, `data:`,
+  `search-ms:`, `search:`, `ms-msdt:`, `ms-appinstaller:`, `ms-officecmd:`, network paths
+  (`\\host\…`) and plain file paths. To start a program, use an executable profile or a
+  **Program** tool instead.
+- `shell:` links open only as `shell:AppsFolder\<app>` entries (a Store app's start entry).
+- A **store game** opens only its own store's kinds of links (`steam://…` for Steam, say) and
+  `https:` links.
+- Links you type yourself (a game added by hand, a link profile, a link tool) may use any other
+  scheme, except Windows pages (`ms-…`).
+
+A refused link starts nothing and shows **Could not open '<link>': <reason>**.
+
 A profile without a name of its own is named after its store copy. For a combined game with two
 copies from the same store, that name carries the copy's qualifier (*Steam · Half-Life 2: Episode
 One*, see [A game in several stores](#a-game-in-several-stores)); names you typed stay as they
@@ -123,7 +139,7 @@ without scripts. **Add tool** opens a form:
   website's icon for a link. Until a tool is saved, a new tool shows a program or globe symbol.
 
 Drag the grip to reorder (Alt+Up / Alt+Down on a focused tool does too). The **…** menu has
-**Edit**, **Duplicate** and **Delete**. A program that Windows says needs administrator rights is
+**Edit**, **Duplicate** and **Delete**. A link tool opens under the [rules for links](#links-that-open). A program that Windows says needs administrator rights is
 started elevated, so the UAC prompt appears.
 
 ![The Tools list in Edit > Launch with a link tool's form open, showing its icon](https://raw.githubusercontent.com/wiki/questkeep/questkeep/images/edit-game-tools.png)
