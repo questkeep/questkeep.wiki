@@ -42,6 +42,8 @@ Questkeep does:
 
 `qk where` shows the folder it found, how, and whether Questkeep runs there.
 
+Only your own Questkeep answers: `qk` refuses a library pipe that a program running as another user serves. The app keeps its side bounded too: a request over 4 MiB is refused, at most 32 clients are connected at once, and a client has to say hello within 10 seconds. `qk watch` is dropped when it falls 1,000 events behind; start it again.
+
 ## Naming games
 
 A game is named by its **ID** or its **exact name** (upper and lower case don't matter):
@@ -83,7 +85,7 @@ take its store: `qk play "Hades" --copy epic`.
 | `qk metadata refresh <game>\|--all` | Fetches details again (in the background) |
 | `qk metadata sources`, `qk metadata search <source> <text>` | Where details come from, and searching there |
 | `qk metadata link <game> <source> <id>`, `qk metadata unlink <game>` | Picks the right game at a source |
-| `qk view list`, `qk view games <view>` | Your saved views, and the games one shows |
+| `qk view list`, `qk view games <view> [--search <text>] [--limit <n>]` | Your saved views, and the games one shows (at most n with `--limit`) |
 | `qk stats` | Library statistics |
 | `qk watch` | Follows what happens until you stop it (Ctrl+C): games started and stopped, syncs, changes |
 | `qk info`, `qk where` | The running Questkeep, and which one qk talks to |
@@ -109,7 +111,7 @@ take its store: `qk play "Hades" --copy epic`.
 | `--desc`, `--asc` | Order (every sort but name starts with the biggest or latest) |
 | `--view <view>` | Starts from a saved view's filters and sort; the other options add to them |
 | `--filter <json>` | Further filters as the library's filter group (the `filter` of `qk --json view list`) |
-| `--limit <n>` | At most n games |
+| `--limit <n>` | At most n games (the app stops at n; it doesn't send the rest) |
 
 ## JSON
 
@@ -185,6 +187,8 @@ Other MCP clients: run `qk mcp` as a stdio server.
   ask you before they use them (removing games, deleting categories or play sessions, uninstalling).
 - **On your screen:** playing, installing and uninstalling happen on your PC, not only in the
   library: the game or the store's app opens (Steam's install dialog, the Microsoft Store page, …)
-  and you finish installs and uninstalls there. Agents are told to use these only when you ask.
+  and you finish installs and uninstalls there. `play_game`, `install_game` and `uninstall_game` are marked as acting outside the library for this reason. Agents are told to use these only when you ask.
+- **Only the first games:** `list_games` and `view_games` read only the first games (50 unless the agent asks for more, at most 5000) and report the total, so a big library doesn't flood the agent.
+- **Programs:** `add_game` registers a program that `play_game` will start, with the arguments you give; agents are told to add only programs you asked for.
 - **Another library:** add `"--data-dir", "<folder>"` to the arguments, e.g. for a portable copy.
 - Changes an agent makes show in [Activity](Activity) under **Command line**.
