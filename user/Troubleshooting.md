@@ -124,6 +124,14 @@ Disable it in Settings → Plugins and restart Questkeep. If the problem is gone
 author. If Questkeep crashes or is unusable before you can get there, use
 [safe mode](#questkeep-crashes-or-is-unusable-safe-mode).
 
+### A page or dialog says "couldn't load"
+
+When the data of a page or dialog can't be loaded, it shows "<name> couldn't load" (for example
+"Game page couldn't load", or the name of a plugin page or the script editor), the reason, "The
+details are in the notification bell." and a **Retry** button. Press **Retry** to load it again.
+If it keeps failing, open the [notification bell](Notifications) for the details, and look in the
+[log file](#the-log-file).
+
 ### Questkeep crashes or is unusable (safe mode)
 
 Safe mode starts Questkeep with **all plugins switched off** and the **default theme**, so a
