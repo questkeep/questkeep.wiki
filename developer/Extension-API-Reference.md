@@ -181,9 +181,15 @@ Keep state that should survive a reload or restart here.
 | Function | Meaning |
 |---|---|
 | `api.games.list()` | Promise of every library entry (games and apps, hidden ones too), sorted by name. |
-| `api.games.get(id)` | Promise of one entry, or `undefined`. |
-| `api.games.selected()` | The games selected in the open library view (empty when none). |
-| `api.games.onSelectionChange((games) => …)` | Called when the selection changes. Returns a `Disposable`. |
+| `api.games.get(id)` | Promise of one entry, or `undefined`. A whole game. |
+| `api.games.selected()` | The games selected in the open library view (empty when none). List entries, see below. |
+| `api.games.onSelectionChange((games) => …)` | Called when the selection changes, with list entries. Returns a `Disposable`. |
+
+`games.list()` and `games.get()` give whole games. `selected()`, the selection changes and the
+`game` and `games` menu contexts give the library's **list entries**: the same fields, without the
+long ones that only the game page shows (`description`, notes, links, field sources, `extra`, the
+play action and launch detection). Ask `api.games.get(id)` when you need one of those. The
+`gameMore` menu gets whole games.
 | `api.games.open(id)` | Shows the game's page. |
 
 The most useful fields of a `Game`:
@@ -221,6 +227,7 @@ api.events.on("*", (event) => api.log.debug(event.type, event));
 |---|---|---|
 | `gamesChanged` | `ids` | Games were added or changed (also by a sync, metadata, covers) |
 | `gamesRemoved` | `ids` | Games were removed from the library: once for each removal, with the ids of all of them |
+| `imagesChanged` | `ids` | The cover, background, logo or icon of these games changed (sent together with `gamesChanged`) |
 | `gameRemoved` | `id` | A game was removed from the library. Still comes once per game, after `gamesRemoved` |
 | `categoriesChanged` | | Categories were added, renamed, merged or deleted |
 | `pluginsChanged` | | A plugin was installed, reloaded, enabled, disabled or removed |
@@ -283,7 +290,7 @@ Some useful ones:
 
 ## `fetch`
 
-`fetch` reaches `https:` addresses and the plugin's own files (`api.plugin.url(…)`).
+`fetch` reaches the plugin's own files (`api.plugin.url(…)`) and the app itself. It can't fetch remote addresses: the window's `connect-src` allows only `'self'`, `ipc:` and `qkplugin:`, so a request to a web address is blocked. An extension that needs data from the web uses a [store plugin](Plugin-Basics) with declared hosts and gets what it needs from there.
 
 ## Styling
 
